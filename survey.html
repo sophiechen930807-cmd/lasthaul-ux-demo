@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LastHaul v3 体验说明与反馈</title>
 <meta name="color-scheme" content="light">
+<title>LastHaul 首次试玩反馈</title>
 <style>
-  :root{
+  :root {
     --bg:#f4efe6;
     --paper:#fffcf7;
     --ink:#1c1916;
@@ -20,591 +20,484 @@
     --shadow:0 1px 2px rgba(28,25,22,.06),0 8px 24px rgba(28,25,22,.05);
     --radius:14px;
   }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  * {box-sizing:border-box}
+  [hidden] {display:none!important}
+  html,body {
+    margin:0;padding:0;background:var(--bg);color:var(--ink);
     font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
-    -webkit-text-size-adjust:100%}
-  body{padding:24px 16px 80px}
-  .wrap{max-width:680px;margin:0 auto}
-  header.hero{margin-bottom:24px}
-  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:650;margin:0 0 8px}
-  h1{font-size:1.55rem;line-height:1.3;margin:0 0 8px;letter-spacing:-.02em}
-  .lead{color:var(--muted);margin:0 0 16px}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;margin:0 0 16px;box-shadow:var(--shadow)}
-  h2{font-size:1.12rem;margin:0 0 10px}
-  h3{font-size:1rem;margin:18px 0 8px}
-  ol.steps,ul{margin:0;padding-left:1.2em}
-  ol.steps li,ul li{margin:0 0 6px}
-  kbd{display:inline-block;min-width:1.4em;padding:0 .35em;border:1px solid #cfc6b8;border-bottom-width:2px;border-radius:5px;background:#fff;font:600 13px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#3b332c}
-  .note{background:var(--accent-soft);color:#5a2414;border-radius:10px;padding:10px 12px;margin:12px 0 0;font-size:15px}
-  .oknote{background:var(--ok-soft);color:#14352a;border-radius:10px;padding:10px 12px;margin:12px 0 0;font-size:15px}
-  .proto{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  a.btn,button.btn{appearance:none;border:none;border-radius:10px;padding:10px 14px;font:650 15px/1.2 inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-  a.btn,button.primary{background:var(--accent);color:#fff}
-  a.btn:hover,button.primary:hover{filter:brightness(1.05)}
-  button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-  a.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-  .task-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 8px;margin-right:6px;vertical-align:2px}
-  .box{background:#f8f4ee;border:1px dashed #d9cfc2;border-radius:10px;padding:12px 14px;margin:10px 0}
-  .box strong{display:block;font-size:12px;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
-  fieldset{border:0;margin:14px 0 0;padding:0}
-  legend,label.q{display:block;font-weight:650;margin:0 0 8px}
-  .seg{display:flex;flex-wrap:wrap;gap:8px}
-  .seg label{margin:0;font-weight:500}
-  .seg input{position:absolute;opacity:0;pointer-events:none}
-  .seg span{display:inline-block;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:15px;line-height:1.2}
-  .seg input:focus-visible + span{outline:2px solid var(--focus);outline-offset:2px}
-  .seg input:checked + span{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .likert{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-  .likert label{display:block;margin:0}
-  .likert span{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;padding:6px 0;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:700;cursor:pointer}
-  .likert input{position:absolute;opacity:0;pointer-events:none}
-  .likert input:checked + span{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .likert input:focus-visible + span{outline:2px solid var(--focus);outline-offset:2px}
-  .ends{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:6px 0 0}
-  .checks label{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px;font-weight:500}
-  .checks input{margin-top:4px;accent-color:var(--accent);width:18px;height:18px;flex:none}
-  input[type=text],textarea,select{
-    width:100%;font:16px/1.5 inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)
+    -webkit-text-size-adjust:100%;
   }
-  textarea{min-height:96px;resize:vertical}
-  input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-  .row2{display:grid;gap:10px}
-  @media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
-  footer.cta{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,var(--bg) 28%);padding:20px 0 8px;margin-top:8px}
-  .cta-inner{display:flex;flex-wrap:wrap;gap:8px}
-  #out{width:100%;min-height:160px;margin-top:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
-  #copyMsg{min-height:1.4em;margin:8px 0 0;color:var(--ok);font-weight:650}
-  .tiny{font-size:13px;color:var(--muted)}
-  @media(max-width:520px){
-    .likert{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-    .likert span{min-height:40px;font-size:14px;padding:4px 0}
-    body{padding:16px 12px 80px}
-    .card{padding:16px 14px}
+  body {padding:24px 16px 80px}
+  .wrap {max-width:680px;margin:0 auto}
+  header.hero {margin-bottom:24px}
+  .eyebrow {display:inline-block;font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:650;margin:0 0 8px}
+  h1 {font-size:1.55rem;line-height:1.3;margin:0 0 8px;letter-spacing:-.02em}
+  .lead {color:var(--muted);margin:0 0 16px}
+  .card {background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px;margin:0 0 16px;box-shadow:var(--shadow)}
+  h2 {font-size:1.12rem;margin:0 0 10px}
+  ol.steps {margin:0;padding-left:1.2em}
+  ol.steps li {margin:0 0 6px}
+  .oknote {background:var(--ok-soft);color:#14352a;border-radius:10px;padding:10px 12px;margin:12px 0 0;font-size:15px}
+  .proto,.cta-inner {display:flex;flex-wrap:wrap;gap:8px}
+  .proto {margin-top:12px}
+  a.btn,button.btn {
+    appearance:none;border:0;border-radius:10px;padding:10px 14px;min-height:44px;
+    font-family:inherit;font-size:15px;font-weight:650;line-height:1.25;cursor:pointer;
+    text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
   }
-  @media print{
-    body{background:#fff;padding:0}
-    .card{box-shadow:none;break-inside:avoid}
-    footer.cta,.proto,button.ghost,#copyMsg{display:none}
-    #out{min-height:auto}
+  a.btn,button.primary {background:var(--accent);color:#fff}
+  a.btn:hover,button.primary:hover {filter:brightness(1.05)}
+  button.ghost {background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .task-tag {display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 8px;margin-right:6px;vertical-align:2px}
+  .box {background:#f8f4ee;border:1px dashed #d9cfc2;border-radius:10px;padding:12px 14px;margin:10px 0}
+  .box strong {display:block;font-size:12px;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+  fieldset {border:0;margin:14px 0 0;padding:0;min-width:0}
+  legend,label.q {display:block;font-weight:650;margin:0 0 8px;padding:0}
+  .seg {display:flex;flex-wrap:wrap;gap:8px}
+  .seg label,.likert label {position:relative;display:block;margin:0;font-weight:500}
+  .seg input,.likert input {position:absolute;width:1px;height:1px;opacity:0}
+  .seg span,.likert span {
+    display:flex;align-items:center;justify-content:center;min-height:44px;
+    border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;
+  }
+  .seg span {padding:8px 11px;font-size:15px;line-height:1.35}
+  .seg input:focus-visible + span,.likert input:focus-visible + span {outline:2px solid var(--focus);outline-offset:2px}
+  .seg input:checked + span,.likert input:checked + span {background:var(--ink);color:#fff;border-color:var(--ink)}
+  .likert {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .likert span {width:100%;padding:6px 0;font-weight:700}
+  .ends {display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:6px 0 0}
+  .extra {margin-top:10px}
+  input[type=text],textarea {
+    width:100%;font-family:inherit;font-size:16px;line-height:1.5;padding:10px 12px;
+    border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);
+  }
+  textarea {min-height:96px;resize:vertical}
+  input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible {outline:2px solid var(--focus);outline-offset:2px}
+  .nav {display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .tiny {font-size:13px;color:var(--muted)}
+  #out {min-height:180px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+  #copyMsg {margin:8px 0;color:var(--ok);font-weight:650}
+  #copyMsg:empty {margin:0}
+  #preview {margin-top:12px}
+  @media(max-width:520px) {
+    body {padding:16px 12px 48px}
+    .card {padding:16px 14px}
+    .likert {gap:4px}
+    .likert span {font-size:14px;padding:4px 0}
+  }
+  @media print {
+    body {background:#fff;padding:0}
+    .card {box-shadow:none;break-inside:avoid}
+    .nav,.proto,.cta-inner,#copyMsg {display:none}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
   <header class="hero">
-    <p class="eyebrow">知微 · 请你指教</p>
-    <h1>LastHaul 特勤局 / 交易行<br>v3 体验说明与反馈</h1>
-    <p class="lead">这是一份给体验者看的说明。大约 10–15 分钟，一共 4 个小任务，做完后有几道短题。没有对错，卡住或点错对我们同样有帮助。本页<strong>不会上传任何数据</strong>；填完请生成一段文字，复制发给知微或秀惠，也可以做完后口头说明。</p>
+    <p class="eyebrow">LastHaul 交互体验 · 请你指教</p>
+    <h1>LastHaul 首次试玩反馈</h1>
+    <p class="lead">大约 15–20 分钟。我们想知道界面哪里讲清楚了、哪里还要靠猜。你可以随时停下，结果会去掉身份后汇总。</p>
   </header>
 
-  <section class="card" id="start">
-    <h2>开始之前</h2>
+  <section class="card" aria-labelledby="startTitle">
+    <h2 id="startTitle">开始之前</h2>
     <ol class="steps">
-      <li>请尽量用<strong>电脑</strong>打开原型。这是桌面游戏界面，在手机上几乎不好操作。本说明和填表可以在手机上完成。</li>
-      <li>这是可点击的交互原型，不是成品，部分数字（手续费等）之后还可能调整。</li>
-      <li>请把你当成<strong>第一次</strong>进入特勤局和交易行的玩家。想到什么就点什么，不必猜测「设计应该怎样」。</li>
-      <li>每个任务开始前，请按下面的「起点」把场景重置一遍，避免上一题的进度影响到下一题。</li>
+      <li>请用<strong>电脑浏览器</strong>操作原型。问卷也可以用手机填写。</li>
+      <li>点每道任务的「打开本题起点」，在新标签页里像平时玩游戏一样操作。<strong>打开新的题目链接会重置原型进度；在同一原型标签页刷新会保留进度。</strong></li>
+      <li>做到了，或到了你平时会停下来的地方，就回问卷回答。找不到、没看清、做了一半，都可以照实写。请按当时看到的情况作答，不用回头试出正确答案。</li>
+      <li>时间到了，可以在任务状态里选「时间到了，结束操作」，直接去填总评。也可以随时在页末生成已有反馈。</li>
     </ol>
-    <div class="oknote">打开场景面板：先点一下原型页面的空白处，再按键盘 <kbd>`</kbd>（在 Esc 下方，和 <kbd>~</kbd> 是同一个键）。再按一次或点关闭即可收起。</div>
-    <div class="proto">
-      <a class="btn" id="protoLink" href="index.html" target="_blank" rel="noopener">打开原型</a>
-      <span class="tiny" id="protoHint">按钮会在新标签页打开同一站点上的交互原型。填完后请回到本页生成反馈文字。</span>
+    <p class="oknote">本页不会上传数据，也不收集邮箱。填完请生成反馈文字，复制后回复到邀请你的那条消息下。最后可以自愿留下 Google Chat 名字，方便追问。</p>
+  </section>
+
+  <noscript><p class="card">请启用浏览器的 JavaScript，以显示题目并在本机生成反馈文字。</p></noscript>
+
+  <section class="card" id="questionCard" aria-labelledby="questionTitle" hidden>
+    <h2 id="questionTitle" tabindex="-1"></h2>
+    <div id="taskIntro"></div>
+    <div id="questionBody"></div>
+    <nav class="nav" aria-label="问卷翻页">
+      <button type="button" class="btn ghost" id="backBtn">上一题</button>
+      <button type="button" class="btn primary" id="nextBtn">下一题</button>
+    </nav>
+  </section>
+
+  <footer class="card" id="feedback" hidden>
+    <h2>生成反馈文字</h2>
+    <p class="tiny">可以先预览，再复制回复到邀请你的那条消息下。未作答的题目会写作「未答」。</p>
+    <div class="cta-inner">
+      <button type="button" class="btn primary" id="genBtn">生成反馈文字</button>
+      <button type="button" class="btn ghost" id="copyBtn" hidden>一键复制</button>
+      <button type="button" class="btn ghost" id="clearBtn">清空填写</button>
     </div>
-  </section>
-
-  <!-- 任务 1 -->
-  <section class="card" id="t1">
-    <h2><span class="task-tag">任务 1</span>给仓库提交已有材料</h2>
-    <div class="box"><strong>起点</strong>按 <kbd>`</kbd> 打开场景面板 → 在「预设」里点「完整示例」→ 如有确认请确认 → 关闭面板。此时应在「特勤局」，左侧是设施列表。</div>
-    <div class="box"><strong>请你做</strong>在左侧列表里找到「仓库」，看看它升级还缺什么，把<strong>已经有的材料</strong>提交给仓库。提交前请读一下主按钮上的文字，然后提交一次即可。不必继续升级，也不必去购买。</div>
-    <div class="box"><strong>怎样算做完</strong>材料已经交到仓库，或你已经点过一次提交。提交后不能撤销，这是原型本身的设定，不是操作失败。</div>
-
-    <fieldset>
-      <legend>完成情况</legend>
-      <div class="seg" data-name="t1_done">
-        <label><input type="radio" name="t1_done" value="独立完成"><span>独立完成</span></label>
-        <label><input type="radio" name="t1_done" value="看了提示后完成"><span>看了提示后完成</span></label>
-        <label><input type="radio" name="t1_done" value="没完成"><span>没完成</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>操作过程大概是</legend>
-      <div class="seg" data-name="t1_steps">
-        <label><input type="radio" name="t1_steps" value="一次就到"><span>一次就到</span></label>
-        <label><input type="radio" name="t1_steps" value="试了几次"><span>试了几次</span></label>
-        <label><input type="radio" name="t1_steps" value="绕了比较远或中途放弃"><span>绕了比较远或中途放弃</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>总体来说，这个任务容易完成吗？</legend>
-      <div class="likert" data-name="t1_seq">
-        <label><input type="radio" name="t1_seq" value="1"><span>1</span></label>
-        <label><input type="radio" name="t1_seq" value="2"><span>2</span></label>
-        <label><input type="radio" name="t1_seq" value="3"><span>3</span></label>
-        <label><input type="radio" name="t1_seq" value="4"><span>4</span></label>
-        <label><input type="radio" name="t1_seq" value="5"><span>5</span></label>
-        <label><input type="radio" name="t1_seq" value="6"><span>6</span></label>
-        <label><input type="radio" name="t1_seq" value="7"><span>7</span></label>
-      </div>
-      <div class="ends"><span>1 非常困难</span><span>7 非常容易</span></div>
-    </fieldset>
-    <fieldset>
-      <label class="q" for="t1_stuck">卡在哪里，或有什么犹豫？（选填）</label>
-      <textarea id="t1_stuck" placeholder="例如：一时没找到仓库、不确定该不该提交、没注意到按钮上的字…"></textarea>
-    </fieldset>
-    <fieldset>
-      <legend>做完后可勾选你注意到的（选填，没注意到也完全没关系）</legend>
-      <div class="checks">
-        <label><input type="checkbox" name="t1_p" value="看到按钮上提示其他设施会缺材料">看到按钮上提示其他设施会缺材料</label>
-        <label><input type="checkbox" name="t1_p" value="理解提交后不能取回">理解提交后不能取回</label>
-        <label><input type="checkbox" name="t1_p" value="曾经想找撤销">曾经想找撤销</label>
-      </div>
-    </fieldset>
-  </section>
-
-  <!-- 任务 2 -->
-  <section class="card" id="t2">
-    <h2><span class="task-tag">任务 2</span>缺料时把材料补齐</h2>
-    <div class="box"><strong>起点</strong>请再次重置：场景面板 →「完整示例」→ 确认 → 关闭面板，然后在特勤局选中「仓库」。不要沿用任务 1 已经提交过的状态。</div>
-    <div class="box"><strong>请你做</strong>仓库升级还缺一些仓库里没有的材料（例如继电器）。请用界面上的能力把缺的材料补上。如果看到「买齐后直接提交到仓库」，按你自己的理解决定要不要勾选，然后完成购买（若你勾了，提交也会一起完成）。</div>
-    <div class="box"><strong>怎样算做完</strong>缺的材料已经买到。如果你勾选了直接提交，材料应变到仓库里；如果你有意取消勾选，只买不交也算完成。</div>
-
-    <fieldset>
-      <legend>完成情况</legend>
-      <div class="seg" data-name="t2_done">
-        <label><input type="radio" name="t2_done" value="独立完成"><span>独立完成</span></label>
-        <label><input type="radio" name="t2_done" value="看了提示后完成"><span>看了提示后完成</span></label>
-        <label><input type="radio" name="t2_done" value="没完成"><span>没完成</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>操作过程大概是</legend>
-      <div class="seg" data-name="t2_steps">
-        <label><input type="radio" name="t2_steps" value="一次就到"><span>一次就到</span></label>
-        <label><input type="radio" name="t2_steps" value="试了几次"><span>试了几次</span></label>
-        <label><input type="radio" name="t2_steps" value="绕了比较远或中途放弃"><span>绕了比较远或中途放弃</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>总体来说，这个任务容易完成吗？</legend>
-      <div class="likert" data-name="t2_seq">
-        <label><input type="radio" name="t2_seq" value="1"><span>1</span></label>
-        <label><input type="radio" name="t2_seq" value="2"><span>2</span></label>
-        <label><input type="radio" name="t2_seq" value="3"><span>3</span></label>
-        <label><input type="radio" name="t2_seq" value="4"><span>4</span></label>
-        <label><input type="radio" name="t2_seq" value="5"><span>5</span></label>
-        <label><input type="radio" name="t2_seq" value="6"><span>6</span></label>
-        <label><input type="radio" name="t2_seq" value="7"><span>7</span></label>
-      </div>
-      <div class="ends"><span>1 非常困难</span><span>7 非常容易</span></div>
-    </fieldset>
-    <fieldset>
-      <label class="q" for="t2_stuck">卡在哪里，或有什么犹豫？（选填）</label>
-      <textarea id="t2_stuck" placeholder="例如：不知道从哪里补、没看到勾选项、不确定会不会多买…"></textarea>
-    </fieldset>
-    <fieldset>
-      <legend>关于「买齐后直接提交」（选填）</legend>
-      <div class="checks">
-        <label><input type="checkbox" name="t2_p" value="看到并理解这个选项">看到并理解这个选项</label>
-        <label><input type="checkbox" name="t2_p" value="有意保持勾选">有意保持勾选</label>
-        <label><input type="checkbox" name="t2_p" value="有意取消勾选">有意取消勾选</label>
-        <label><input type="checkbox" name="t2_p" value="点确认前看过按钮上的件数和去向">点确认前看过按钮上的件数和去向</label>
-      </div>
-    </fieldset>
-  </section>
-
-  <!-- 任务 3 -->
-  <section class="card" id="t3">
-    <h2><span class="task-tag">任务 3</span>工作台刚建成，看它解锁了什么</h2>
-    <div class="box"><strong>起点</strong>场景面板 →「设施解锁与列表（新范围）」→「工作台刚解锁」。</div>
-    <div class="box"><strong>请你做</strong>工作台刚刚建成。请弄清楚它解锁了什么，进入生产相关的界面，看一看新出现的配方。不必真的开始生产。</div>
-    <div class="box"><strong>怎样算做完</strong>你能指出至少一个新解锁的配方，或能说明自己是在哪里看到「新配方」的。</div>
-
-    <fieldset>
-      <legend>完成情况</legend>
-      <div class="seg" data-name="t3_done">
-        <label><input type="radio" name="t3_done" value="独立完成"><span>独立完成</span></label>
-        <label><input type="radio" name="t3_done" value="看了提示后完成"><span>看了提示后完成</span></label>
-        <label><input type="radio" name="t3_done" value="没完成"><span>没完成</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>操作过程大概是</legend>
-      <div class="seg" data-name="t3_steps">
-        <label><input type="radio" name="t3_steps" value="一次就到"><span>一次就到</span></label>
-        <label><input type="radio" name="t3_steps" value="试了几次"><span>试了几次</span></label>
-        <label><input type="radio" name="t3_steps" value="绕了比较远或中途放弃"><span>绕了比较远或中途放弃</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>总体来说，这个任务容易完成吗？</legend>
-      <div class="likert" data-name="t3_seq">
-        <label><input type="radio" name="t3_seq" value="1"><span>1</span></label>
-        <label><input type="radio" name="t3_seq" value="2"><span>2</span></label>
-        <label><input type="radio" name="t3_seq" value="3"><span>3</span></label>
-        <label><input type="radio" name="t3_seq" value="4"><span>4</span></label>
-        <label><input type="radio" name="t3_seq" value="5"><span>5</span></label>
-        <label><input type="radio" name="t3_seq" value="6"><span>6</span></label>
-        <label><input type="radio" name="t3_seq" value="7"><span>7</span></label>
-      </div>
-      <div class="ends"><span>1 非常困难</span><span>7 非常容易</span></div>
-    </fieldset>
-    <fieldset>
-      <label class="q" for="t3_stuck">卡在哪里，或有什么犹豫？（选填）</label>
-      <textarea id="t3_stuck" placeholder="例如：不知道新配方在哪、没注意到提示、进错了页签…"></textarea>
-    </fieldset>
-    <fieldset>
-      <legend>你是在哪里看到新配方的？（选填，可多选）</legend>
-      <div class="checks">
-        <label><input type="checkbox" name="t3_p" value="设施列表或卡片上的「新配方」标记">设施列表或卡片上的「新配方」标记</label>
-        <label><input type="checkbox" name="t3_p" value="完工或解锁的说明">完工或解锁的说明</label>
-        <label><input type="checkbox" name="t3_p" value="待办或铃铛">待办或铃铛</label>
-        <label><input type="checkbox" name="t3_p" value="生产页的配方列表或引导">生产页的配方列表或引导</label>
-        <label><input type="checkbox" name="t3_p" value="一时没看到">一时没看到</label>
-      </div>
-    </fieldset>
-  </section>
-
-  <!-- 任务 4 -->
-  <section class="card" id="t4">
-    <h2><span class="task-tag">任务 4</span>搜索目标，并看清「隐藏」</h2>
-    <p class="tiny">这一题有 A、B 两步，大约 3 分钟。找到即可，不必下单。</p>
-
-    <h3>A. 搜索</h3>
-    <div class="box"><strong>起点</strong>场景面板 →「搜索无结果」。此时在交易行，搜索框里可能已经有「急救针」。</div>
-    <div class="box"><strong>请你做</strong>找到你可能想买的对应物品。原型里的正式名称是「肾上腺素针剂」。可以改搜索词（中文、拼音或英文），也可以用页面给出的建议。</div>
-    <div class="box"><strong>怎样算做完</strong>选中了「肾上腺素针剂」，或通过页面上的建议到达了这件物品。</div>
-    <fieldset>
-      <legend>A 完成情况</legend>
-      <div class="seg" data-name="t4a_done">
-        <label><input type="radio" name="t4a_done" value="独立完成"><span>独立完成</span></label>
-        <label><input type="radio" name="t4a_done" value="看了提示后完成"><span>看了提示后完成</span></label>
-        <label><input type="radio" name="t4a_done" value="没完成"><span>没完成</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>总体来说，搜索这一步容易完成吗？</legend>
-      <div class="likert" data-name="t4a_seq">
-        <label><input type="radio" name="t4a_seq" value="1"><span>1</span></label>
-        <label><input type="radio" name="t4a_seq" value="2"><span>2</span></label>
-        <label><input type="radio" name="t4a_seq" value="3"><span>3</span></label>
-        <label><input type="radio" name="t4a_seq" value="4"><span>4</span></label>
-        <label><input type="radio" name="t4a_seq" value="5"><span>5</span></label>
-        <label><input type="radio" name="t4a_seq" value="6"><span>6</span></label>
-        <label><input type="radio" name="t4a_seq" value="7"><span>7</span></label>
-      </div>
-      <div class="ends"><span>1 非常困难</span><span>7 非常容易</span></div>
-    </fieldset>
-    <fieldset>
-      <label class="q" for="t4a_stuck">A 卡在哪里（选填）</label>
-      <textarea id="t4a_stuck" placeholder="例如：以为只能在当前分类搜、没看到建议、不知道正式名称…"></textarea>
-    </fieldset>
-    <fieldset>
-      <legend>搜索时你用了什么（选填）</legend>
-      <div class="checks">
-        <label><input type="checkbox" name="t4a_p" value="改了搜索词">改了搜索词</label>
-        <label><input type="checkbox" name="t4a_p" value="用了「你是不是要找」或相关建议">用了「你是不是要找」或相关建议</label>
-        <label><input type="checkbox" name="t4a_p" value="注意到是在全部分类中搜索">注意到是在全部分类中搜索</label>
-      </div>
-    </fieldset>
-
-    <h3>B. 隐藏</h3>
-    <div class="box"><strong>起点</strong>场景面板 →「大量项被隐藏」。</div>
-    <div class="box"><strong>请你做</strong>弄清为什么有些商品没有出现，并把被隐藏的项重新显示出来。</div>
-    <div class="box"><strong>怎样算做完</strong>你能说出隐藏的原因，并恢复了显示（例如点「已隐藏 N 个 · 显示」，或关闭「隐藏暂无在售」，或重置筛选）。</div>
-    <fieldset>
-      <legend>B 完成情况</legend>
-      <div class="seg" data-name="t4b_done">
-        <label><input type="radio" name="t4b_done" value="独立完成"><span>独立完成</span></label>
-        <label><input type="radio" name="t4b_done" value="看了提示后完成"><span>看了提示后完成</span></label>
-        <label><input type="radio" name="t4b_done" value="没完成"><span>没完成</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>总体来说，恢复隐藏这一步容易完成吗？</legend>
-      <div class="likert" data-name="t4b_seq">
-        <label><input type="radio" name="t4b_seq" value="1"><span>1</span></label>
-        <label><input type="radio" name="t4b_seq" value="2"><span>2</span></label>
-        <label><input type="radio" name="t4b_seq" value="3"><span>3</span></label>
-        <label><input type="radio" name="t4b_seq" value="4"><span>4</span></label>
-        <label><input type="radio" name="t4b_seq" value="5"><span>5</span></label>
-        <label><input type="radio" name="t4b_seq" value="6"><span>6</span></label>
-        <label><input type="radio" name="t4b_seq" value="7"><span>7</span></label>
-      </div>
-      <div class="ends"><span>1 非常困难</span><span>7 非常容易</span></div>
-    </fieldset>
-    <fieldset>
-      <label class="q" for="t4b_stuck">B 卡在哪里（选填）</label>
-      <textarea id="t4b_stuck" placeholder="例如：以为这些商品不存在、没找到「已隐藏」入口…"></textarea>
-    </fieldset>
-    <fieldset>
-      <legend>关于隐藏（选填）</legend>
-      <div class="checks">
-        <label><input type="checkbox" name="t4b_p" value="找到了「已隐藏」或筛选入口">找到了「已隐藏」或筛选入口</label>
-        <label><input type="checkbox" name="t4b_p" value="一度以为这些商品不存在">一度以为这些商品不存在</label>
-      </div>
-    </fieldset>
-  </section>
-
-  <!-- 总评 -->
-  <section class="card" id="scale">
-    <h2>全部做完后：总体感受</h2>
-    <p class="tiny">下面 5 题，1 表示非常不同意，7 表示非常同意。</p>
-
-    <fieldset>
-      <legend>这个界面提供的功能，能够满足我完成这些任务的需要。</legend>
-      <div class="likert" data-name="s1">
-        <label><input type="radio" name="s1" value="1"><span>1</span></label>
-        <label><input type="radio" name="s1" value="2"><span>2</span></label>
-        <label><input type="radio" name="s1" value="3"><span>3</span></label>
-        <label><input type="radio" name="s1" value="4"><span>4</span></label>
-        <label><input type="radio" name="s1" value="5"><span>5</span></label>
-        <label><input type="radio" name="s1" value="6"><span>6</span></label>
-        <label><input type="radio" name="s1" value="7"><span>7</span></label>
-      </div>
-      <div class="ends"><span>1 非常不同意</span><span>7 非常同意</span></div>
-    </fieldset>
-    <fieldset>
-      <legend>这个界面使用起来很简单。</legend>
-      <div class="likert" data-name="s2">
-        <label><input type="radio" name="s2" value="1"><span>1</span></label>
-        <label><input type="radio" name="s2" value="2"><span>2</span></label>
-        <label><input type="radio" name="s2" value="3"><span>3</span></label>
-        <label><input type="radio" name="s2" value="4"><span>4</span></label>
-        <label><input type="radio" name="s2" value="5"><span>5</span></label>
-        <label><input type="radio" name="s2" value="6"><span>6</span></label>
-        <label><input type="radio" name="s2" value="7"><span>7</span></label>
-      </div>
-      <div class="ends"><span>1 非常不同意</span><span>7 非常同意</span></div>
-    </fieldset>
-    <fieldset>
-      <legend>我能明白每个页面现在该做什么。</legend>
-      <div class="likert" data-name="s3">
-        <label><input type="radio" name="s3" value="1"><span>1</span></label>
-        <label><input type="radio" name="s3" value="2"><span>2</span></label>
-        <label><input type="radio" name="s3" value="3"><span>3</span></label>
-        <label><input type="radio" name="s3" value="4"><span>4</span></label>
-        <label><input type="radio" name="s3" value="5"><span>5</span></label>
-        <label><input type="radio" name="s3" value="6"><span>6</span></label>
-        <label><input type="radio" name="s3" value="7"><span>7</span></label>
-      </div>
-      <div class="ends"><span>1 非常不同意</span><span>7 非常同意</span></div>
-    </fieldset>
-    <fieldset>
-      <legend>在操作前，我清楚这一步会带来什么后果（例如扣费、提交后不能取回）。</legend>
-      <div class="likert" data-name="s4">
-        <label><input type="radio" name="s4" value="1"><span>1</span></label>
-        <label><input type="radio" name="s4" value="2"><span>2</span></label>
-        <label><input type="radio" name="s4" value="3"><span>3</span></label>
-        <label><input type="radio" name="s4" value="4"><span>4</span></label>
-        <label><input type="radio" name="s4" value="5"><span>5</span></label>
-        <label><input type="radio" name="s4" value="6"><span>6</span></label>
-        <label><input type="radio" name="s4" value="7"><span>7</span></label>
-      </div>
-      <div class="ends"><span>1 非常不同意</span><span>7 非常同意</span></div>
-    </fieldset>
-    <fieldset>
-      <legend>搜索、筛选和隐藏给出的结果，符合我的预期。</legend>
-      <div class="likert" data-name="s5">
-        <label><input type="radio" name="s5" value="1"><span>1</span></label>
-        <label><input type="radio" name="s5" value="2"><span>2</span></label>
-        <label><input type="radio" name="s5" value="3"><span>3</span></label>
-        <label><input type="radio" name="s5" value="4"><span>4</span></label>
-        <label><input type="radio" name="s5" value="5"><span>5</span></label>
-        <label><input type="radio" name="s5" value="6"><span>6</span></label>
-        <label><input type="radio" name="s5" value="7"><span>7</span></label>
-      </div>
-      <div class="ends"><span>1 非常不同意</span><span>7 非常同意</span></div>
-    </fieldset>
-  </section>
-
-  <section class="card" id="open">
-    <h2>最后想请教你</h2>
-    <fieldset>
-      <label class="q" for="q1">1. 整个过程里，哪一步最让你犹豫、卡住，或担心自己会点错？</label>
-      <textarea id="q1" placeholder="请尽量具体到某一步或某一屏。"></textarea>
-    </fieldset>
-    <fieldset>
-      <label class="q" for="q2">2. 有没有哪句按钮或说明让你理解错了？如果有，请尽量写出你当时看到的原话，以及你以为它是什么意思。</label>
-      <textarea id="q2" placeholder="没有的话，写「没有」即可。"></textarea>
-    </fieldset>
-    <fieldset>
-      <label class="q" for="q3">3. 如果这是你第一次玩这款游戏，你还希望界面怎样帮你？也欢迎写下任何你觉得舒服、希望保留的地方。</label>
-      <textarea id="q3" placeholder="选填，想到什么写什么。"></textarea>
-    </fieldset>
-  </section>
-
-  <section class="card" id="about">
-    <h2>关于你（均可选填）</h2>
-    <div class="row2">
-      <fieldset>
-        <label class="q" for="who">怎么称呼（可匿名）</label>
-        <input type="text" id="who" placeholder="昵称或名字，可不填" autocomplete="name">
-      </fieldset>
-      <fieldset>
-        <label class="q" for="role">角色</label>
-        <select id="role">
-          <option value="">不想说 / 其他</option>
-          <option>策划</option>
-          <option>程序</option>
-          <option>美术或 UI</option>
-          <option>测试</option>
-          <option>其他</option>
-        </select>
-      </fieldset>
-      <fieldset>
-        <label class="q" for="prev">是否用过 v1 或 v2 原型</label>
-        <select id="prev">
-          <option value="">未选择</option>
-          <option>没有用过</option>
-          <option>用过 v1</option>
-          <option>用过 v2</option>
-          <option>两版都用过</option>
-        </select>
-      </fieldset>
-      <fieldset>
-        <label class="q" for="device">这次用的设备</label>
-        <select id="device">
-          <option value="">未选择</option>
-          <option>Windows 电脑</option>
-          <option>Mac</option>
-          <option>其他电脑</option>
-          <option>只在手机上看了说明</option>
-        </select>
-      </fieldset>
-    </div>
-  </section>
-
-  <footer class="cta">
-    <div class="card" style="margin:0">
-      <h2>生成反馈文本</h2>
-      <p class="tiny">点下面的按钮后，把文本复制发给知微或秀惠即可。本页不会提交到任何服务器。如果复制不方便，直接口头说也完全可以。</p>
-      <div class="cta-inner">
-        <button type="button" class="btn primary" id="genBtn">生成反馈文本</button>
-        <button type="button" class="btn ghost" id="copyBtn" hidden>复制到剪贴板</button>
-        <button type="button" class="ghost btn" id="clearBtn">清空填写</button>
-      </div>
-      <p id="copyMsg" aria-live="polite"></p>
-      <label class="q" for="out" style="margin-top:8px">反馈文本</label>
-      <textarea id="out" readonly placeholder="点「生成反馈文本」后会出现在这里。"></textarea>
+    <p id="copyMsg" role="status"></p>
+    <div id="preview" hidden>
+      <label class="q" for="out">反馈文字</label>
+      <textarea id="out" readonly spellcheck="false"></textarea>
     </div>
   </footer>
-</div>
+</main>
+
 <script>
-(function(){
-  const $ = (s, r=document) => r.querySelector(s);
-  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-  const val = name => { const el = document.querySelector(`[name="${name}"]:checked`); return el ? el.value : '未填'; };
-  const text = id => ($(id).value || '').trim() || '未填';
-  const boxes = name => $$('input[name="'+name+'"]:checked').map(x => x.value).join('；') || '未勾选';
+(() => {
+  'use strict';
 
-  const proto = $('#protoLink');
-  if(!proto.getAttribute('href') || proto.getAttribute('href').indexOf('{') !== -1){
-    proto.addEventListener('click', function(e){
-      e.preventDefault();
-      $('#protoHint').textContent = '还没有填入可打开的原型链接。请使用秀惠或知微发给你的网页地址，或直接打开他们发给你的 index.html 文件。';
-    });
+  const $ = id => document.getElementById(id);
+  const levels = ['1', '2', '3', '4', '5', '6', '7'];
+  const insufficient = '体验不足，无法评价';
+  const noAttempt = '未尝试';
+  const fault = '技术故障，无法继续';
+  const timeout = '时间到了，结束操作';
+  const statusOptions = [
+    '独立完成', '借助提示或他人完成', '做到一部分', '尝试过，未完成',
+    noAttempt, fault, timeout
+  ];
+  const quoteOptions = [
+    '已调到 4 支，仍在报价页', '已经进入确认页或已经购买',
+    '尝试过，还没到报价位置', noAttempt, '技术故障', timeout
+  ];
+  const canDo = ['能', '不能', '不确定'];
+  const prototypeUrl = 'https://sophiechen930807-cmd.github.io/lasthaul-ux-demo/?mode=participant&task=';
+
+  const tasks = [
+    {
+      id:'T1', title:'仓库扩建',
+      instruction:'你打算扩建仓库。请把手头已有、这次升级用得上的材料都交给这项工程。先不花钱，也不开工。',
+      fields:[
+        ['result', '结果', '停下时，仓库升级里通用建材的进度显示多少？'],
+        ['understanding', '理解', '刚交给仓库升级的材料，现在还能取回来给另一座设施用吗？', canDo]
+      ]
+    },
+    {
+      id:'T2', title:'升级备料',
+      instruction:'你在为仓库升级备货。请买齐眼下短缺的材料，买完就停。',
+      fields:[
+        ['result', '结果', '你最后买到了什么、多少件？请写下最后看到的提示；如果买完还做了别的操作，也请记下。'],
+        ['understanding', '理解', '刚才买到的继电器，在购买成功的那一刻去了哪里？']
+      ]
+    },
+    {
+      id:'T3', title:'第一批弹药',
+      instruction:'新工作台今天刚落成。请选择一款现在就能制作的弹药，让第一批开始生产。',
+      fields:[
+        ['result', '结果', '你选了哪款弹药？停下时，它在界面上显示什么状态？'],
+        ['understanding', '理解', '第一批弹药刚开始制作时，成品处于什么状态？']
+      ]
+    },
+    {
+      id:'T4', title:'买四支针剂',
+      instruction:'队友托你买 4 支他口中的「急救针」。请找到对应商品，把购买数量调到 4。先停在当前报价页，回表单填你预计要付的总价。填完再继续购买。',
+      fields:[
+        ['result', '实际扣款', '这次实际扣了多少基地币？没付款填「未付款」，已付款但没看清填「没看清」。'],
+        ['evidence', '购买凭据', '你买到了什么、多少支？请写下判断实际扣款所依据的页面文字、数字或钱包变化。'],
+        ['quoteBasis', '报价依据', '付款前，你最早是在哪里判断整单总价的？',
+          ['报价页直接看到', '在报价页展开明细后看到', '自己按单价计算', '到了确认页才看到', '付款后才知道', '没找到或记不清']]
+      ]
+    },
+    {
+      id:'T6', title:'处理旧头盔',
+      instruction:'你有两顶 DICH-1 战术头盔。请保留完好的那顶，把磨损的那顶今天就换成基地币。',
+      fields:[
+        ['result', '结果', '你通过哪里处理了头盔？停下时还剩哪一顶，或者钱包发生了什么变化？'],
+        ['understanding', '理解', '刚才那顶磨损的头盔，当时能挂出去卖给其他玩家吗？', canDo],
+        ['notice', '上架提示', '本题操作时，你在原型里见过说明这顶头盔能否上架的提示吗？', ['见过', '没见过', '记不清']]
+      ]
+    },
+    {
+      id:'T7', title:'挂售一件建材',
+      instruction:'这次不急用钱。你想让其他玩家以每件 42 基地币的价格买走 1 件通用建材。请把它挂出去，挂好就停。',
+      fields:[
+        ['result', '结果', '最后出现了什么挂单？请写下物品、数量和单价；没挂成就写停在哪一步。'],
+        ['claimable', '可领金额', '假设刚才这 1 件建材按 42 币成交。成交后，这一笔有多少基地币可以领取？'],
+        ['net', '钱包净增', '从按下上架之前到这笔货款领完之后，你的钱包总共多了多少基地币？'],
+        ['basis', '两笔金额的依据', '刚才两个金额，你分别依据界面上的哪句话或哪个数字？凭印象或自己算的，也请照实写。']
+      ]
+    },
+    {
+      id:'T8', title:'收一笔货款',
+      instruction:'先前有一笔通用建材已经卖出。请只把这一笔货款收进钱包，其他款项留着。',
+      fields:[
+        ['result', '结果', '停下时，你领了哪一笔？其他款项是什么状态？'],
+        ['basis', '到账依据', '你凭什么确认这笔钱到账了？请写你实际看到的变化。没法确认，也请照实写。']
+      ]
+    },
+    {
+      id:'T5', title:'查看弹药目录（选做）',
+      instruction:'如果还有时间，请打开本题起点。你想在当前弹药目录里看到 .357 Magnum JHP，即使今天买不到也想看看它的状态。请把它找回来，停在能看到该商品的目录。时间不够可直接选「未尝试」。',
+      fields:[
+        ['result', '结果', '停下时，目录里这款弹药显示什么状态？如果没找到，请写最后看到的内容。'],
+        ['understanding', '理解', '按你看到的状态，现在能买到一件吗？你是怎么判断的？']
+      ]
+    }
+  ];
+
+  const questions = [];
+  function add(id, title, prompt, settings = {}) {
+    questions.push({id, title, prompt, ...settings});
   }
 
-  function today(){
-    const d = new Date();
-    const z = d.getTimezoneOffset();
-    const local = new Date(d.getTime() - z*60000);
-    return local.toISOString().slice(0,10);
-  }
-
-  function umux(s1,s2){
-    const a = +s1, b = +s2;
-    if(!a || !b) return '（S1、S2 需都填写才能计算）';
-    return Math.round(((a-1)+(b-1))/12*1000)/10 + ' / 100';
-  }
-
-  function build(){
-    const s1=val('s1'), s2=val('s2');
-    return [
-      '【LastHaul v3 体验反馈】',
-      '日期：' + today(),
-      '称呼：' + text('who'),
-      '角色：' + ($('#role').value || '未填'),
-      '是否用过 v1/v2：' + ($('#prev').value || '未填'),
-      '设备：' + ($('#device').value || '未填'),
-      '',
-      '任务1 给仓库提交已有材料',
-      '完成：' + val('t1_done') + '　过程：' + val('t1_steps') + '　SEQ：' + val('t1_seq') + '/7',
-      '卡点：' + text('t1_stuck'),
-      '注意到：' + boxes('t1_p'),
-      '',
-      '任务2 缺料时补齐',
-      '完成：' + val('t2_done') + '　过程：' + val('t2_steps') + '　SEQ：' + val('t2_seq') + '/7',
-      '卡点：' + text('t2_stuck'),
-      '买齐后直接提交：' + boxes('t2_p'),
-      '',
-      '任务3 工作台刚建成',
-      '完成：' + val('t3_done') + '　过程：' + val('t3_steps') + '　SEQ：' + val('t3_seq') + '/7',
-      '卡点：' + text('t3_stuck'),
-      '在哪里看到新配方：' + boxes('t3_p'),
-      '',
-      '任务4A 搜索「急救针」→ 肾上腺素针剂',
-      '完成：' + val('t4a_done') + '　SEQ：' + val('t4a_seq') + '/7',
-      '卡点：' + text('t4a_stuck'),
-      '搜索时：' + boxes('t4a_p'),
-      '',
-      '任务4B 恢复被隐藏的商品',
-      '完成：' + val('t4b_done') + '　SEQ：' + val('t4b_seq') + '/7',
-      '卡点：' + text('t4b_stuck'),
-      '隐藏：' + boxes('t4b_p'),
-      '',
-      '总评（1–7）',
-      'S1 功能满足需要：' + s1,
-      'S2 使用起来很简单：' + s2,
-      'UMUX-Lite 折算：' + umux(s1,s2),
-      'S3 明白该做什么：' + val('s3'),
-      'S4 操作前清楚后果：' + val('s4'),
-      'S5 搜索筛选隐藏符合预期：' + val('s5'),
-      '',
-      '开放题1 最犹豫/卡住/担心点错：',
-      text('q1'),
-      '',
-      '开放题2 被误解的按钮或说明：',
-      text('q2'),
-      '',
-      '开放题3 还希望怎样被帮助 / 希望保留的地方：',
-      text('q3'),
-      '',
-      '——以上由说明页本地生成，未向网络提交。'
-    ].join('\n');
-  }
-
-  $('#genBtn').addEventListener('click', function(){
-    $('#out').value = build();
-    $('#copyBtn').hidden = false;
-    $('#copyMsg').textContent = '已生成。请复制下面的文本发给知微或秀惠。';
-    $('#out').focus();
-    $('#out').select();
+  add('B1', '游戏经历', '过去三个月，你玩撤离类射击游戏的频率是？', {
+    options:['没玩过', '不到每月一次', '每月几次', '每周至少一次']
+  });
+  add('B2', '市场经历', '你在游戏里使用玩家交易市场的经历最接近哪项？', {
+    options:['没用过', '只浏览过', '买过但没挂售过', '挂售过']
+  });
+  add('B3', '操作设备', '你这次用什么设备操作原型？', {
+    options:['台式机或笔记本＋鼠标', '笔记本＋触控板', '其他']
   });
 
-  $('#copyBtn').addEventListener('click', async function(){
-    if(!$('#out').value){ $('#out').value = build(); }
-    const t = $('#out').value;
-    try{
-      await navigator.clipboard.writeText(t);
-      $('#copyMsg').textContent = '已复制到剪贴板，直接粘贴发给知微或秀惠即可。';
-    }catch(e){
-      $('#out').select();
-      $('#copyMsg').textContent = '请手动复制：在文本框里长按或按 Ctrl+C（Mac 上是 Command+C）。';
+  tasks.forEach((task, index) => {
+    const {id, title, fields} = task;
+    const nextTask = tasks[index + 1]?.id || 'U1';
+    const faultId = id + '_fault';
+
+    function afterStatus(value) {
+      if (value === noAttempt) return nextTask;
+      if (value === fault) return faultId;
+      if (value === timeout) return 'U1';
+      return id + '_seq';
+    }
+
+    if (id === 'T4') {
+      add(id, title + ' · 报价进度', '你现在做到哪一步？', {
+        task, options:quoteOptions,
+        next(value) {
+          if (value === quoteOptions[0]) return 'T4_estimate';
+          if (value === noAttempt) return nextTask;
+          if (value === '技术故障') return faultId;
+          if (value === timeout) return 'U1';
+          return 'T4_status';
+        }
+      });
+      add('T4_estimate', title + ' · 报价页预估', '在打开付款确认页之前，按眼前的报价，你预计这 4 支一共要付多少基地币？看不出就填「找不到」。');
+      add('T4_status', title + ' · 操作状态', '刚才这项任务，你做到哪一步？', {
+        note:'回到刚才的原型标签页。如果还没付款，请按你平时的方式尝试买齐 4 支；已经买过就停，不要再买。填过的预估请保留原答。',
+        options:statusOptions, next:afterStatus
+      });
+    } else {
+      add(id, title + ' · 状态', '刚才这项任务，你做到哪一步？', {
+        task, options:statusOptions, next:afterStatus
+      });
+    }
+
+    add(id + '_seq', title + ' · 难易（SEQ）', '总体来说，刚才这项任务做起来有多难或多容易？', {
+      options:levels, ends:['1 非常困难', '7 非常容易']
+    });
+    fields.forEach(([key, label, prompt, options], position) => {
+      add(id + '_' + key, title + ' · ' + label, prompt, {
+        options, next:position === fields.length - 1 ? nextTask : undefined
+      });
+    });
+    add(faultId, title + ' · 技术故障', '出了什么状况？请写下停在哪一页，以及最后看到的提示。', {
+      hint:'可以填「页面未打开」或「记不清」。', next:nextTask
+    });
+  });
+
+  const agreement = {
+    options:[...levels, insufficient],
+    ends:['1 非常不同意', '7 非常同意']
+  };
+  add('U1', '总体感受 · 功能', '请按刚才的体验评价这句话：这个原型的功能能满足我完成这些任务的需要。', agreement);
+  add('U2', '总体感受 · 易用性', '请按刚才的体验评价这句话：这个原型容易使用。', agreement);
+  add('O1', '最不确定的一刻', '哪一刻你最不确定接下来会发生什么？当时在哪一页，看到了什么？', {optional:true, paragraph:true});
+  add('O2', '做决定时的信息', '回想购买页和上架弹窗，哪些信息帮你做了决定？当时还想找什么？只写用过的页面即可。', {optional:true, paragraph:true});
+  add('O3', '最想改的一页', '在特勤局、交易行、仓库、邮件中，你最希望哪一页保留、删减或补充什么？为什么？', {optional:true, paragraph:true});
+  add('C1', '后续联系', '你愿意让我就这次体验追问吗？愿意的话，请留下你的 Google Chat 名字；不愿意可以留空。', {optional:true});
+
+  const byId = new Map(questions.map(q => [q.id, q]));
+  const following = new Map(questions.map((q, i) => [q.id, questions[i + 1]?.id]));
+  const answers = new Map();
+  const history = [];
+  let current = 'B1';
+
+  function nextId(q) {
+    if (typeof q.next === 'function') return q.next(answers.get(q.id));
+    return q.next || following.get(q.id);
+  }
+
+  function element(tag, className, content) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content !== undefined) node.textContent = content;
+    return node;
+  }
+
+  function hidePreview() {
+    $('preview').hidden = true;
+    $('copyBtn').hidden = true;
+    $('out').value = '';
+    $('copyMsg').textContent = '';
+  }
+
+  function save(value) {
+    answers.set(current, value);
+    hidePreview();
+  }
+
+  function choice(q, option) {
+    const label = element('label');
+    const input = element('input');
+    input.type = 'radio';
+    input.name = q.id;
+    input.value = option;
+    input.required = !q.optional;
+    input.checked = answers.get(q.id) === option;
+    input.addEventListener('change', () => save(option));
+    label.append(input, element('span', '', option));
+    return label;
+  }
+
+  function renderChoices(q) {
+    const field = element('fieldset');
+    field.append(element('legend', '', q.prompt));
+    const choices = element('div', q.ends ? 'likert' : 'seg');
+    const mainOptions = q.ends ? levels : q.options;
+    mainOptions.forEach(option => choices.append(choice(q, option)));
+    field.append(choices);
+    if (q.ends) {
+      const ends = element('div', 'ends');
+      ends.id = 'scaleEnds';
+      ends.append(...q.ends.map(value => element('span', '', value)));
+      field.setAttribute('aria-describedby', ends.id);
+      field.append(ends);
+      if (q.options.includes(insufficient)) {
+        const extra = element('div', 'seg extra');
+        extra.append(choice(q, insufficient));
+        field.append(extra);
+      }
+    }
+    return field;
+  }
+
+  function renderText(q) {
+    const group = element('div');
+    const label = element('label', 'q', q.prompt);
+    const input = element(q.paragraph ? 'textarea' : 'input');
+    if (!q.paragraph) input.type = 'text';
+    input.id = 'answer_' + q.id;
+    input.name = q.id;
+    input.required = !q.optional;
+    input.value = answers.get(q.id) || '';
+    label.htmlFor = input.id;
+    input.addEventListener('input', () => {
+      input.setCustomValidity('');
+      save(input.value);
+    });
+    group.append(label, input);
+    if (q.hint) {
+      const hint = element('p', 'tiny', q.hint);
+      hint.id = 'answerHint';
+      input.setAttribute('aria-describedby', hint.id);
+      group.append(hint);
+    }
+    return group;
+  }
+
+  function render(moveFocus = true) {
+    const q = byId.get(current);
+    const number = q.id.split('_')[0];
+    $('questionTitle').replaceChildren(
+      element('span', 'task-tag', number),
+      document.createTextNode(q.title + (q.optional ? '（选填）' : ''))
+    );
+    const intro = $('taskIntro');
+    intro.replaceChildren();
+    if (q.task) {
+      const box = element('div', 'box');
+      box.append(element('strong', '', '请你做'), document.createTextNode(q.task.instruction));
+      const link = element('a', 'btn', '打开本题起点');
+      link.href = prototypeUrl + q.task.id;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.setAttribute('aria-label', '打开本题起点（' + number + '，新标签页）');
+      const links = element('div', 'proto');
+      links.append(link);
+      box.append(links);
+      intro.append(box);
+    }
+    if (q.note) intro.append(element('p', 'box', q.note));
+    $('questionBody').replaceChildren(q.options ? renderChoices(q) : renderText(q));
+    $('backBtn').hidden = history.length === 0;
+    $('nextBtn').textContent = current === 'C1' ? '完成并生成反馈文字' : '下一题';
+    if (moveFocus) $('questionTitle').focus();
+  }
+
+  function showFeedback() {
+    const active = new Set();
+    let id = 'B1';
+    while (id) {
+      const q = byId.get(id);
+      active.add(id);
+      if (!q.optional && !(answers.get(id) || '').trim()) break;
+      id = nextId(q);
+    }
+    const lines = questions.map(q => {
+      const raw = active.has(q.id) ? answers.get(q.id) : '';
+      const value = (raw || '').trim().replace(/\s+/gu, ' ') || '未答';
+      return q.id.split('_')[0] + ' ' + q.title + '：' + value;
+    });
+    $('out').value = ['【LastHaul 首次试玩反馈】', ...lines].join('\n');
+    $('preview').hidden = false;
+    $('copyBtn').hidden = false;
+    $('copyMsg').textContent = '已在本机生成。请复制后回复到邀请你的那条消息下。';
+  }
+
+  $('nextBtn').addEventListener('click', () => {
+    const q = byId.get(current);
+    const input = $('questionBody').querySelector('input,textarea');
+    if (!q.optional && !q.options && !input.value.trim()) {
+      input.setCustomValidity('请填下当时看到的情况，也可以写「不确定」。');
+    }
+    if (!input.reportValidity()) return;
+    const next = nextId(q);
+    if (!next) {
+      showFeedback();
+      $('copyBtn').focus();
+      return;
+    }
+    history.push(current);
+    current = next;
+    render();
+  });
+
+  $('backBtn').addEventListener('click', () => {
+    if (!history.length) return;
+    current = history.pop();
+    render();
+  });
+
+  $('genBtn').addEventListener('click', () => {
+    showFeedback();
+    $('copyBtn').focus();
+  });
+
+  $('copyBtn').addEventListener('click', async () => {
+    const out = $('out');
+    try {
+      await navigator.clipboard.writeText(out.value);
+      $('copyMsg').textContent = '已复制。请粘贴回复到邀请你的那条消息下。';
+    } catch {
+      out.focus();
+      out.select();
+      out.setSelectionRange(0, out.value.length);
+      $('copyMsg').textContent = '请手动复制选中的文字。电脑上按 Ctrl+C（Mac 上按 Command+C），手机上长按并选择「复制」。';
     }
   });
 
-  $('#clearBtn').addEventListener('click', function(){
-    if(!confirm('要清空本页已填写的内容吗？生成过的文本也会被清掉。')) return;
-    $$('input[type=radio],input[type=checkbox]').forEach(el => el.checked = false);
-    $$('textarea,input[type=text]').forEach(el => el.value = '');
-    $$('select').forEach(el => el.selectedIndex = 0);
-    $('#out').value = '';
-    $('#copyBtn').hidden = true;
-    $('#copyMsg').textContent = '已清空。';
+  $('clearBtn').addEventListener('click', () => {
+    if (!window.confirm('清空本页所有回答和生成的反馈文字？')) return;
+    answers.clear();
+    history.length = 0;
+    current = 'B1';
+    hidePreview();
+    render();
+    $('copyMsg').textContent = '已清空。';
   });
+
+  render(false);
+  $('questionCard').hidden = false;
+  $('feedback').hidden = false;
 })();
 </script>
 </body>
