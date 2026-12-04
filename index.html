@@ -711,6 +711,41 @@ body.narrow .prod{grid-template-columns:260px 1fr!important}
 .pr b.poor{color:var(--text3)}
 .link.fold{font-size:14px;align-self:flex-start;margin-top:4px}
 .pends{display:flex;justify-content:space-between;font-size:14px;color:var(--text3);margin:2px 44px 0}
+.participant #toasts{pointer-events:none}
+@media (max-width:850px){
+ .participant #app{height:100dvh;grid-template-rows:auto minmax(0,1fr) auto}
+ .participant .topbar,.participant .pagehead,.participant .res,.participant .fd-foot,.participant .cost,
+ .participant .lvline,.participant .pager,.participant .modal .mf,.participant .batchbar{flex-wrap:wrap}
+ .participant .topbar,.participant .pagehead{padding:8px 12px;gap:8px}
+ .participant .mainnav button{min-width:0;padding:0 14px}
+ .participant .res{gap:4px}
+ .participant .res .pill{padding:0 6px}
+ .participant .topbar>.kbd,.participant .build,.participant .res .pl,.participant #footL,.participant #footC{display:none}
+ .participant .bottombar{padding:4px 12px;justify-content:flex-end}
+ .participant #view{display:block;overflow:auto}
+ .participant .body,.participant body.narrow .body,.participant body.narrow .prod,
+ .participant .lgrid,.participant .sbcols,.participant .rf-sum,.participant .bgrid{grid-template-columns:minmax(0,1fr)!important}
+ .participant .body{padding:0 8px 12px;gap:8px}
+ .participant .body>*{min-width:0}
+ .participant .fac-list .scroll,.participant .rlist,.participant .sgrid,.participant .catalog .grid{flex:auto;max-height:40dvh}
+ .participant .cats{max-height:16dvh}
+ .participant .cats button{flex-shrink:0}
+ .participant .fd-head,.participant .fd-main,.participant .fd-foot{padding:10px}
+ .participant .fd-foot .cta{align-items:flex-start;margin-left:0;max-width:100%}
+ .participant .mat,.participant .rf-row,.participant .lst{grid-template-columns:auto minmax(0,1fr)!important}
+ .participant .fd-foot .cta>div,.participant .pquick,.participant .xacts,.participant .srow2 .acts{flex-wrap:wrap}
+ .participant .btn{white-space:normal}
+ .participant .pager{justify-content:center;gap:6px}
+ .participant .modal{max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}
+ .participant .modal :is(.mh,.mb,.mf){padding:10px}
+ .participant .modal .mf{flex-shrink:0}
+ .participant .modal .mb{min-width:0}
+ .participant .lcol,.participant .sbctl{min-width:0}
+ .participant .ladder .lrow,.participant .ladder .lhead{grid-template-columns:minmax(0,1.4fr) 1fr auto auto}
+ .participant .ladder.pickm .lrow{grid-template-columns:1fr auto}
+ .participant #toasts{top:auto;bottom:46px;right:8px;max-width:calc(100vw - 16px)}
+ .participant .toast{min-width:0;max-width:100%}
+}
 </style></head>
 <body>
 <div id="app">
@@ -946,6 +981,11 @@ const art=(id,style='')=>{const it=I[id];return `<span class="art" style="--rc:$
 
 /* ===== 状态与经济规则（单一账本：预览、扣款、横幅、领取共用） ===== */
 const LSKEY='lasthaul-proto-v3';
+const participantTask=(()=>{
+ const params=new URLSearchParams(location.search),task=params.get('task');
+ return params.get('mode')==='participant'&&/^T[1-8]$/.test(task)?task:null;
+})();
+const participantKey=LSKEY+':participant:'+participantTask;
 let S=null;            // 持久状态
 const U={screen:'facility',fac:{sel:null,tab:'upgrade',filter:'all',sub:'base',recipe:null,sort:'grp',hideMax:false,order:null},
  mkt:{tab:'buy',cat:'collect',sub:'',dur:'',q:'',sq:'',ssort:'def',hideOos:false,saved:null,rar:0,sort:'def',sel:'material',qty:1,ctx:null,stashFilter:'all',selection:[],ladderOpen:false},
@@ -957,8 +997,25 @@ function initLadders(st){st.market.ladders={};for(const id in I)st.market.ladder
 function newState(kind){const T=Date.now();const st=kind==='accept'?presetAccept(T):presetDemo(T);initLadders(st);initSeen(st);st.pins={};st.guide={};st.bigRecipes=false;
  if(kind==='accept'){st.market.ladders.material=[[42,3],[44,5]];}
  return st}
-function save(){try{localStorage.setItem(LSKEY,JSON.stringify({S,settings:U.settings}))}catch(e){}}
-function load(){try{const r=JSON.parse(localStorage.getItem(LSKEY)||'null');if(r&&r.S&&r.S.v===5){S=r.S;Object.assign(U.settings,r.settings||{});return true}}catch(e){}return false}
+// Save page and game state together. Reload resumes this tab, while following
+// a task link (including one opened with a copy of its opener's storage) starts fresh.
+const participantFields=['screen','fac','mkt','wh','rcp','modal','settings','mailSel','mailBack','listReturn','billOpen','buyDet','attrOpen','lastProd','lastScreen','lastStash','quotedAt'];
+function save(){try{
+ if(participantTask){
+  const ui=Object.fromEntries(participantFields.map(k=>[k,U[k]]));
+  sessionStorage.setItem(participantKey,JSON.stringify({S,ui}));return
+ }
+ localStorage.setItem(LSKEY,JSON.stringify({S,settings:U.settings}))
+}catch(e){}}
+function load(){try{
+ if(participantTask){
+  if(performance.getEntriesByType('navigation')[0]?.type!=='reload')return false;
+  const r=JSON.parse(sessionStorage.getItem(participantKey)||'null');
+  if(!r?.ui||r.S?.v!==5)return false;
+  S=r.S;for(const k of participantFields)if(k in r.ui)U[k]=r.ui[k];return true
+ }
+ const r=JSON.parse(localStorage.getItem(LSKEY)||'null');if(r&&r.S&&r.S.v===5){S=r.S;Object.assign(U.settings,r.settings||{});return true}
+}catch(e){}return false}
 /* ---------- 物品与仓库 ---------- */
 const held=id=>(S.stash[id]||{c:0}).c;
 const boundOf=id=>(S.stash[id]||{b:0}).b;
@@ -1251,8 +1308,8 @@ function renderFacility(){
  const q=(k,t)=>`<button data-act="facFilter" data-id="${k}" aria-pressed="${U.fac.filter===k}" data-k="ff-${k}">${t}<b class="num">${counts[k]}</b></button>`;
  const grp=g=>{const l=list.filter(id=>FD(id).g===g);return l.length?`<div class="grp">${g==='prod'?'生产设施':'基础设施'}</div><div data-grid="1">${l.map(facCard).join('')}</div>`:''};
  const td=todoItems().filter(x=>x.k!=='reclaim');const sub=U.fac.sub;
- const banner=td.length?`<button class="todo" data-act="openTodo" data-k="todoBanner" data-a="F10" data-hint="Enter:打开待办">${mi('check')}<span><b>${td.length} 项可领取</b>：${td.slice(0,2).map(x=>x.k==='claim'?`${x.t.split(' · ')[0]}收益 ${fmt(x.amt)}`:x.t).join(' · ')}${td.length>2?' 等':''}</span><span class="kbd">T</span></button>`:'';
- if(!U.fac.sel||!FS(U.fac.sel)){U.fac.sel=defaultFac();U.fac.tab=defaultTab(U.fac.sel)}
+ const banner=!participantTask&&td.length?`<button class="todo" data-act="openTodo" data-k="todoBanner" data-a="F10" data-hint="Enter:打开待办">${mi('check')}<span><b>${td.length} 项可领取</b>：${td.slice(0,2).map(x=>x.k==='claim'?`${x.t.split(' · ')[0]}收益 ${fmt(x.amt)}`:x.t).join(' · ')}${td.length>2?' 等':''}</span><span class="kbd">T</span></button>`:'';
+ if(U.fac.sel?!FS(U.fac.sel):!participantTask){U.fac.sel=defaultFac();U.fac.tab=defaultTab(U.fac.sel)}
  return `<section class="page" aria-labelledby="h1fac">
  <div class="pagehead"><h1 id="h1fac">特勤局</h1><div class="seg" role="tablist" aria-label="特勤局分区"><button role="tab" aria-selected="${sub==='base'}" data-act="facSub" data-id="base" data-k="fs-base">基地设施</button><button role="tab" aria-selected="${sub==='coll'}" data-act="facSub" data-id="coll" data-k="fs-coll">收藏</button></div>
   <span class="desc">升级设施获得能力，在生产设施里制造物资</span>${banner}</div>
@@ -1263,7 +1320,7 @@ function renderFacility(){
    ${FV.stale?`<div class="qnote" style="padding:6px 12px 0">${ic('info')}状态有变化，顺序暂未调整 <button class="link" data-act="facResort" data-k="facResort">重新排序</button></div>`:''}${FV.hidden.length?`<div class="qnote" style="padding:6px 12px 0">${ic('eye')}已隐藏 ${FV.hidden.length} 座已满级的基础设施 <button class="link" data-act="hideMax" data-k="hideMax2">显示</button></div>`:''}
    <div class="scroll" data-scroll="faclist" data-a="F1">${list.length?grp('prod')+grp('base'):`<div class="empty"><div><div class="ico">${ic('check')}</div><h4>没有符合筛选的设施</h4><p>${U.fac.filter==='act'?'现在没有可以立即操作的设施。带回材料或等待完工后会出现在这里。':'当前没有进行中的施工或生产。'}</p><button class="btn" data-act="facFilter" data-id="all" data-k="ff-empty">查看全部设施</button></div></div>`}</div><div id="moreHint"></div>
   </nav>
-  ${list.length?renderFacDetail(U.fac.sel):`<section class="panel empty"><div><div class="ico">${ic('box')}</div><h4>没有选中的设施</h4><p>左侧筛选后没有设施，换个筛选再选。</p></div></section>`}
+  ${list.length&&!U.fac.sel?'<section class="panel empty"><h4>选择设施查看详情</h4></section>':list.length?renderFacDetail(U.fac.sel):`<section class="panel empty"><div><div class="ico">${ic('box')}</div><h4>没有选中的设施</h4><p>左侧筛选后没有设施，换个筛选再选。</p></div></section>`}
  </div>`}</section>`}
 function defaultFac(){let best=FAC_ORDER[0],bp=99;FAC_ORDER.forEach(id=>{const p=facLabel(id).p;if(p<bp){bp=p;best=id}});return best}
 function unlockText(id){const d=FD(id),f=FS(id),nr=(RECIPES[id]||[]).filter(r=>r.lv===f.lv);const eff=f.lv===1?realEff(id,1).filter(x=>!/可生产配方|生产线/.test(x[0])).map(([n,a,b])=>`${n} ${b}`):realEff(id,f.lv).filter(x=>x[0]!=='可生产配方').map(([n,a,b])=>`${n} ${a} → ${b}`);if(f.lv>1&&d.prod){const c=l=>(RECIPES[id]||[]).filter(r=>r.lv<=l).length;eff.unshift(`可生产配方 ${c(f.lv-1)} → ${c(f.lv)}`)}
@@ -1291,7 +1348,7 @@ function costBlock(u,extra){const short=u&&S.player.coins<u.cost;return `<div cl
 function renderUpgrade(id){const d=FD(id),f=FS(id),u=upInfo(id),st=upState(id);
  const doneBar=f.lv>f.seen&&!f.build?`<div class="done-bar" role="status" data-a="F5">${mi('diamond',22)}<span class="grow"><b>${f.lv===1?d.n+" 已建成":d.n+" 已升至 Lv."+f.lv}</b><br><span style="font-size:14px">${unlockText(id)}</span></span>${d.prod&&newRecipes(id).length?`<button class="btn gold" data-act="goNewRecipes" data-id="${id}" data-k="goNew">去看新配方 ${newRecipes(id).length}</button>`:''}</div>`:'';
  if(st.k==='building'){const b=buildState(id),C=2*Math.PI*44;return `<div class="fd-main scroll">${doneBar}<div class="ring" data-a="F5"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" stroke="#24383b" stroke-width="8" fill="none"/><circle cx="52" cy="52" r="44" stroke="var(--blue)" stroke-width="8" fill="none" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-b.pct/100)}" data-ring="${id}"/></svg>
-  <div><div class="muted">升级至 Lv.${b.to} 施工中</div><div class="big num" data-until="${b.end}">${mmss(b.left)}</div><div class="note" style="margin-top:6px">预计 ${clock(b.end)} 完工。施工期间可以离开，完工后自动生效，并在待办和设施列表里提示。</div></div></div>
+  <div><div class="muted">升级至 Lv.${b.to} 施工中</div><div class="big num" data-until="${b.end}">${mmss(b.left)}</div><div class="note" style="margin-top:6px">预计 ${clock(b.end)} 完工。施工期间可以离开，完工后自动生效，并在${participantTask?'设施列表':'待办和设施列表'}里提示。</div></div></div>
   ${effBlock(id)}</div>
   <div class="fd-foot">${costBlock(upDef(id,b.to),'')}<div class="cta"><button class="btn lg" aria-disabled="true" data-act="blocked" data-msg="施工中，预计 ${clock(b.end)} 完工" data-k="cta">施工中 · ${clock(b.end)} 完工</button><div class="why">${mi('info',14)}加速与取消施工需要后端支持，本原型不提供</div></div></div>`}
  if(st.k==='max')return `<div class="fd-main scroll">${doneBar}<div class="empty"><div><div class="ico">${ic('check')}</div><h4>已达最高等级 Lv.${f.lv}</h4><p>该设施没有更高等级。</p></div></div></div>`;
@@ -1344,7 +1401,7 @@ function recipeList(id){const f=FS(id),st=rcpState(id),V=rcpView(id),rs=RECIPES[
 function renderProd(id){const d=FD(id),f=FS(id),rs=RECIPES[id]||[];if(!U.fac.recipe||!rs.find(x=>x.id===U.fac.recipe))U.fac.recipe=pickRecipe(id);const r=rs.find(x=>x.id===U.fac.recipe);
  const V0=rcpView(id);if(V0.vis.length&&!V0.vis.includes(r.id)&&!(f.prod&&f.prod.recipe===r.id)){U.fac.recipe=V0.vis[0];return renderProd(id)}
  if(!V0.vis.length&&!f.prod)return `<div class="fd-main" style="padding-bottom:0"><div class="prod">${recipeList(id)}<div class="empty"><div><div class="ico">${ic('search')}</div><h4>没有选中的配方</h4><p>左侧没有符合条件的配方，清除搜索或筛选后再选。</p></div></div></div></div>`;const wasNew=isNewRecipe(id,r);
- const guide=!(S.guide||{})[id]&&!f.prod?`<div class="banner info guide" data-a="W3">${mi('info',18)}<span class="grow"><b>第一次使用${d.n}</b>：① 左侧选配方（标「新」的是刚解锁的）② 材料不够可一键从交易行补齐 ③ 开始生产，完成后回来领取。每座设施一次生产一单。</span><button class="btn sm" data-act="guideOk" data-id="${id}" data-k="guideOk">知道了</button></div>`:'';
+ const guide=!participantTask&&!(S.guide||{})[id]&&!f.prod?`<div class="banner info guide" data-a="W3">${mi('info',18)}<span class="grow"><b>第一次使用${d.n}</b>：① 左侧选配方（标「新」的是刚解锁的）② 材料不够可一键从交易行补齐 ③ 开始生产，完成后回来领取。每座设施一次生产一单。</span><button class="btn sm" data-act="guideOk" data-id="${id}" data-k="guideOk">知道了</button></div>`:'';
  const ps=prodState(id);let q='';
  if(ps){q=`<div class="queue" data-a="F9">${art(ps.r.out)}<div style="flex:1"><div><b>${I[ps.r.out].n} ×${ps.r.n}</b> ${ps.done?'<span class="chip warn">已完成</span>':'<span class="chip live">生产中</span>'}</div>${ps.done?'<div class="note">产物暂存在产线，领取后进入仓库</div>':`<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><span class="b"><i style="width:${ps.pct}%" data-qbar="${id}"></i></span><span class="num" data-until="${ps.end}">${mmss(ps.left)}</span><span class="note">· ${clock(ps.end)} 完成</span></div>`}</div></div>`}
  const locked=r.lv>f.lv;const miss=r.cons.filter(([m,n])=>held(m)<n);
@@ -1680,6 +1737,7 @@ function flashCoins(){const p=$('#coinPill');if(!p)return;p.classList.remove('fl
 function renderTop(){const facDot=FAC_ORDER.some(id=>facLabel(id).p<=2),mkDot=claimableTotal()>0;
  $('#nav').innerHTML=[['facility','特勤局',facDot],['market','交易行',mkDot]].map(([k,t,d])=>`<button aria-current="${U.screen===k?"page":"false"}" data-act="go" data-id="${k}" data-k="nav-${k}">${t}${d?'<i class="dot" aria-label="有待处理"></i>':''}</button>`).join('');
  $('#lvV').textContent=S.player.lv;$('#coinV').textContent=fmt(S.player.coins);$('#capV').textContent=`${usedCells()} / ${cap()}`;
+ if(participantTask)return;
  const n=bellCount();$('#bellN').textContent=n||'';$('#bellN').style.display=n?'':'none';$('#bellBtn').setAttribute('aria-label',`待办 ${n} 项`)}
 function hintsFor(el){const h=(el&&el.closest&&el.closest('[data-hint]'))?.dataset.hint||'';return h.split('|').filter(Boolean).slice(0,3).map(x=>x.split(':'))}
 const PADMAP={'Enter':'A','Esc':'B','X':'X','Y':'Y','F':'Y','Q':'LB','E':'RB','A':'LT','D':'RT','T':'☰','H':'⧉','Space':'X','G':'R3','←→':'◀▶','↑↓':'▲▼','→':'▶'};
@@ -1688,11 +1746,12 @@ const K=k=>`<span class="kbd ${usePad()&&PADMAP[k]&&PADMAP[k].length<=2?'pad':''
 function renderFoot(){const a=document.activeElement;const ctx=hintsFor(a);const n=bellCount();
  $('#footL').innerHTML=`<span class="hint">${K('Esc')}${U.modal?'关闭':U.mkt.ctx&&U.screen==='market'?'返回设施':'返回'}</span>${U.modal?(U.modal.type==='list'?`<span class="hint">${K('Q')}${K('E')}单价 ∓5 档</span>`:''):`<span class="hint">${K('Q')}${K('E')}切换页面</span><span class="hint">${K('A')}${K('D')}切换分区</span>`}`;
  $('#footC').innerHTML=ctx.map(([k,t])=>`<span class="hint">${K(k)}${t}</span>`).join('')||`<span class="hint dim">${K('↑↓')}移动焦点</span>`;
- $('#footR').innerHTML=`<button class="btn sm" data-act="openTodo" tabindex="-1">${K('T')}待办${n?` <b class="num gold">${n}</b>`:''}</button><button class="btn sm" data-act="anno" aria-pressed="${U.anno}" tabindex="-1">${K('H')}标注</button><button class="btn sm" data-act="openScen" tabindex="-1"><span class="kbd">\`</span>场景</button><button class="btn sm" data-act="settings" tabindex="-1" aria-label="设置">${ic('gear')}</button>`}
+ const settingsButton=`<button class="btn sm" data-act="settings" tabindex="-1" aria-label="设置">${ic('gear')}</button>`;
+ $('#footR').innerHTML=participantTask?settingsButton:`<button class="btn sm" data-act="openTodo" tabindex="-1">${K('T')}待办${n?` <b class="num gold">${n}</b>`:''}</button><button class="btn sm" data-act="anno" aria-pressed="${U.anno}" tabindex="-1">${K('H')}标注</button><button class="btn sm" data-act="openScen" tabindex="-1"><span class="kbd">\`</span>场景</button>${settingsButton}`}
 function render(){const ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.k:null,sel=ae&&ae.selectionStart;const sc={};$$('[data-scroll]').forEach(e=>sc[e.dataset.scroll]=e.scrollTop);
  document.body.classList.toggle('reduce',!!U.settings.reduce);document.documentElement.style.zoom=U.settings.scale/100;document.body.classList.toggle('narrow',innerWidth/(U.settings.scale/100)<1340);
  if(U.lastScreen==='market'&&U.screen!=='market'){U.mkt.q='';U.mkt.sq='';if(U.mkt.saved){Object.assign(U.mkt,U.mkt.saved);U.mkt.saved=null}}U.lastScreen=U.screen;const curProd=U.screen==='facility'&&U.fac.sub==='base'&&U.fac.tab==='prod'&&U.fac.sel&&FD(U.fac.sel).prod&&FS(U.fac.sel).lv>=1?U.fac.sel:null;if(U.lastProd&&U.lastProd!==curProd&&U.rcp&&U.rcp.fid===U.lastProd){U.rcp.shown.forEach(rid=>seeRecipe(U.lastProd,rid));U.rcp.shown=[];U.rcp.sn=U.rcp.sn.filter(rid=>{const r=(RECIPES[U.lastProd]||[]).find(x=>x.id===rid);return r&&isNewRecipe(U.lastProd,r)})}U.lastProd=curProd;
- renderTop();$('#view').innerHTML=renderScreen();renderModal();renderDrawer();renderAnno();
+ renderTop();$('#view').innerHTML=renderScreen();renderModal();if(!participantTask){renderDrawer();renderAnno()}
  const blk=!!(U.modal||U.drawer);$('#view').inert=blk;const tb=$('.topbar');if(tb)tb.inert=blk;
  $$('[data-scroll]').forEach(e=>{if(sc[e.dataset.scroll]!=null)e.scrollTop=sc[e.dataset.scroll]});
  if(U.modal){if(!('_lp' in U.modal))U.modal._lp=U.modal.phase;else if(U.modal.phase!==U.modal._lp){U.modal._lp=U.modal.phase;const sf=$('#modalRoot [data-safe]');U.focusK=sf?sf.dataset.k:null}}
@@ -1708,7 +1767,25 @@ function bindInputs(){const bi=(sel,fn,ev='oninput')=>{const x=$(sel);if(x)x[ev]
  bi('#rsearch',e=>{rcpState(U.fac.sel).q=e.target.value;render()});bi('#rsort',e=>{rcpState(U.fac.sel).sort=e.target.value;render()},'onchange');
  const s=$('#search');if(s)s.oninput=e=>{U.mkt.q=e.target.value;render()};const so=$('#sort');if(so)so.onchange=e=>{U.mkt.sort=e.target.value;savePrefs();render()};const rs=$('#rarSel');if(rs)rs.onchange=e=>{U.mkt.rar=+e.target.value;savePrefs();render()};
  $$('input[data-slide]').forEach(x=>{x.oninput=()=>slideInput(x);x.onchange=()=>{U.focusK=x.dataset.k;render()}});
- $$('[data-in]').forEach(inp=>inp.onchange=e=>{setStep(inp.dataset.in,parseInt(e.target.value)||0,true)});
+ $$('[data-in]').forEach(inp=>{
+  const step=inp.dataset.in;
+  if(step==='lQty'){
+   const listing=U.modal;
+   // As with the quantity slider, update the quote without replacing the editor.
+   // A blur may occur during a click or while the dialog itself is being removed.
+   let lastInput=inp.value;
+   const update=()=>{
+    if(inp.value===lastInput)return;
+    lastInput=inp.value;applyStep(step,parseInt(lastInput)||0,true);livePatch()
+   };
+   inp.oninput=update;
+   inp.onchange=()=>{
+    if(U.modal!==listing)return;
+    update();
+    inp.value=lastInput=String(listing.qty)
+   };
+  }else inp.onchange=()=>setStep(step,parseInt(inp.value)||0,true)
+ });
  $$('.scell.has').forEach(c=>{c.onfocus=c.onmouseenter=()=>{U.mkt.cellFocus=c.dataset.key;const f=$('.stash-foot');if(f)f.innerHTML=stashInfo(c.dataset.key)}})}
 /* stepper 统一入口：act 可能是 'lQty' / 'bPrice:2' 等 */
 const clampN=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
@@ -1862,6 +1939,46 @@ function renderDrawer(){const d=$('#drawer');d.className='drawer '+(U.drawer==='
  <h3>设施解锁与列表（新范围）</h3><div class="row">${b('justBuilt','工作台刚解锁')}${b('manyRecipes','配方很多')}${b('noResult','搜索无结果')}${b('manyHidden','大量项被隐藏')}${b('chainReq','示例：跨设施前置')}</div>
  <h3>自测（经济规则）</h3><div class="row">${b('selftest','运行自测')}</div>${st.length?`<div id="stres">${st.filter(x=>x.ok).length}/${st.length} 通过${st.filter(x=>!x.ok).map(x=>`<div class="red">✗ ${x.name}：得 ${JSON.stringify(x.got)} 期望 ${JSON.stringify(x.exp)}</div>`).join('')}</div>`:''}
  <p class="note">缩放、按键提示、确认方式、减少动画在「设置」（底栏齿轮）。</p></div>`}
+function setWorkbenchStart(){
+ S.chainDemo=false;
+ Object.assign(FS('work'),{lv:1,seen:0,build:null,prod:null,sub:{}});
+ for(const key of Object.keys(S.rseen))if(key.startsWith('work:'))delete S.rseen[key];
+ if(S.guide)delete S.guide.work;
+ U.rcp=null;msg('工作台 建成');
+ U.drawer=null;U.screen='facility';
+ Object.assign(U.fac,{sub:'base',filter:'all',sel:'work',tab:defaultTab('work'),recipe:null});
+}
+function setHiddenAmmoStart(){
+ S.chainDemo=false;
+ for(const id of ['jhp','snake','flech','ps762','ap63','m80','bp545'])S.market.ladders[id]=[];
+ U.drawer=null;U.screen='market';
+ Object.assign(U.mkt,{tab:'buy',ctx:null,q:'',cat:'ammo',hideOos:true,rar:0});
+}
+function startParticipantTask(){
+ // A timed demo listing can refund its deposit while someone is filling in
+ // the questionnaire. Keep unrelated refunds out of the wallet tasks.
+ if(['T4','T6','T7','T8'].includes(participantTask)){
+  S.listings=S.listings.filter(l=>l.status!=='live');
+ }
+ switch(participantTask){
+  case 'T2': U.fac.sel='storage';break;
+  case 'T3': setWorkbenchStart();break;
+  case 'T4': U.screen='market';U.mkt.cat='all';break;
+  case 'T5': setHiddenAmmoStart();break;
+  case 'T6': U.screen='stash';break;
+  case 'T7':
+   U.screen='stash';
+   // Prior sales of the target would reveal the payout before listing it.
+   S.listings=S.listings.filter(l=>l.status!=='sold');
+   S.mails=S.mails.filter(m=>m.status!=='claimable');
+   break;
+  case 'T8':
+   // ensureState already linked each sold listing to its own mail.
+   S.listings=S.listings.filter(l=>l.status==='sold');
+   S.mails=S.mails.filter(m=>m.status==='claimable');
+   break;
+ }
+}
 function scenAct(k,v){const sc=U.scen;
  if(['nextBuy','quote'].includes(k)){sc[k]=v;if(k==='quote'&&U.screen==='market')setTimeout(loadQuote,0)}
  else if(['facErr','mktErr','mktLocked','full'].includes(k))sc[k]=v==='true';
@@ -1871,12 +1988,12 @@ function scenAct(k,v){const sc=U.scen;
  else if(k==='fill'||k==='fillAll'){const l=S.listings.find(x=>x.status==='live');if(!l)return toast('没有在售挂单',{err:true});const x=OP.fill(l.id,k==='fill'?1:l.qty-l.sold);toast(`${I[l.item].n} 成交 ${x.n} 件 · 手续费 ${x.fee}`)}
  else if(k==='expire'){const l=S.listings.find(x=>x.status==='live');l&&OP.expire(l.id)}
  else if(k==='samples'){S.market.samples.material=+v}
- else if(k==='justBuilt'){S.chainDemo=false;const f=FS('work');f.lv=1;f.seen=0;f.build=null;f.prod=null;f.sub={};Object.keys(S.rseen).forEach(x=>{if(x.startsWith('work:'))delete S.rseen[x]});if(S.guide)delete S.guide.work;U.rcp=null;msg('工作台 建成');
-  U.drawer=null;U.screen='facility';U.fac.sub='base';U.fac.filter='all';U.fac.sel='work';U.fac.tab=defaultTab('work');U.fac.recipe=null;U.focusK='cta';toast('工作台 建成 · 解锁生产线与 '+RECIPES.work.filter(r=>r.lv===1).length+' 个配方')}
+ else if(k==='justBuilt'){setWorkbenchStart();
+  U.focusK='cta';toast('工作台 建成 · 解锁生产线与 '+RECIPES.work.filter(r=>r.lv===1).length+' 个配方')}
  else if(k==='manyRecipes'){S.chainDemo=false;S.bigRecipes=true;applyRecipeSet(true);const f=FS('work');f.lv=1;f.seen=1;f.build=null;f.prod=null;RECIPES.work.forEach(r=>{if(r.lv<=1)S.rseen['work:'+r.id]=true});['fmj46','m855'].forEach(x=>delete S.rseen['work:'+x]);S.guide=S.guide||{};S.guide.work=true;U.rcp=null;
   U.drawer=null;U.screen='facility';U.fac.sub='base';U.fac.filter='all';U.fac.sel='work';U.fac.tab='prod';U.fac.recipe=null;U.focusK='rsearch';toast(`工作台共 ${RECIPES.work.length} 个配方（示例）`)}
  else if(k==='noResult'){S.chainDemo=false;U.drawer=null;U.screen='market';U.mkt.tab='buy';U.mkt.ctx=null;U.mkt.q='急救针';U.focusK='search'}
- else if(k==='manyHidden'){S.chainDemo=false;['jhp','snake','flech','ps762','ap63','m80','bp545'].forEach(id=>S.market.ladders[id]=[]);U.drawer=null;U.screen='market';U.mkt.tab='buy';U.mkt.ctx=null;U.mkt.q='';U.mkt.cat='ammo';U.mkt.hideOos=true;U.mkt.rar=0;savePrefs();U.focusK='hideOos';toast('示例：弹药大面积售罄，并开启「隐藏暂无在售」')}
+ else if(k==='manyHidden'){setHiddenAmmoStart();savePrefs();U.focusK='hideOos';toast('示例：弹药大面积售罄，并开启「隐藏暂无在售」')}
  else if(k==='chainReq'){S.chainDemo=true;const t=FS('tech');t.lv=0;t.seen=0;t.build=null;t.prod=null;const w=FS('work');w.lv=1;w.seen=1;S.player.lv=15;U.drawer=null;U.screen='facility';U.fac.sub='base';U.fac.filter='all';U.fac.sel='tech';U.fac.tab='upgrade';U.focusK='cta';toast('示例：技术中心需工作台 Lv.2，工作台再升一级还需行动等级 21。这不是原版数据，只用来演示前置条件的根因展开。')}
  else if(k==='selftest'){U.selfTest=selfTest();toast(`自测 ${U.selfTest.filter(x=>x.ok).length}/${U.selfTest.length} 通过`,{err:U.selfTest.some(x=>!x.ok)})}}
 /* ---- 标注 ---- */
@@ -1928,6 +2045,15 @@ function handleKey(k,e,fresh){const a=document.activeElement;const typing=a&&(a.
   if(a.tagName==='SELECT'&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault&&e.preventDefault();const i=Math.max(0,Math.min(a.options.length-1,a.selectedIndex+(k==='ArrowLeft'?-1:1)));if(i!==a.selectedIndex){a.selectedIndex=i;U.focusK=a.dataset.k;a.dispatchEvent(new Event('change'))}return}
   if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault&&e.preventDefault();moveFocus(k==='ArrowUp'?'up':'down');return}
   if(k==='Enter'&&a.type==='search'){e.preventDefault&&e.preventDefault();const c=firstResult();if(c)c.focus();return}
+  if(k==='Enter'&&a.dataset.in){
+   // The browser commits edited text on Enter. A gamepad has no native key event.
+   if(!e.type){
+    a.blur();
+    const field=$(`[data-k="${CSS.escape(a.dataset.k)}"]`);
+    if(field)field.focus({preventScroll:true})
+   }
+   return
+  }
   if(k==='Enter'&&a.tagName==='INPUT'){a.dispatchEvent(new Event('change'));return}return}
  if(k==='Enter'||k==='Space'){if(!a||a===document.body)return;if(a.dataset.hold){e.preventDefault&&e.preventDefault();if(fresh)holdStart(a);return}
   if(k==='Space'&&a.tagName==='BUTTON'&&a.getAttribute('role')==='switch'){e.preventDefault&&e.preventDefault();if(fresh)activate(a,e);return}
@@ -1938,6 +2064,7 @@ function handleKey(k,e,fresh){const a=document.activeElement;const typing=a&&(a.
  if(U.modal){if(k==='x'){}return}
  if(k==='q'||k==='e'){const s=['facility','market'];ACT.go({dataset:{id:s[(s.indexOf(U.screen)+(k==='q'?-1:1)+2)%2]}});return}
  if(k==='a'||k==='d'){const d=k==='a'?-1:1;if(U.screen==='facility'){const t=['base','coll'];U.fac.sub=t[(t.indexOf(U.fac.sub)+d+2)%2];U.focusK='fs-'+U.fac.sub}else{const t=['buy','sell','rec'];U.mkt.tab=t[(t.indexOf(U.mkt.tab)+d+3)%3];U.focusK='mt-'+U.mkt.tab}render();return}
+ if(participantTask&&['t','h','`'].includes(k))return;
  if(k==='t'){ACT.openTodo();return}if(k==='`'){ACT.openScen();return}if(k==='h'){ACT.anno();return}
  if((k==='y'||k==='f')&&a&&a.classList.contains('icard')){ACT.fav({dataset:{id:a.dataset.id}});return}
  if((k==='y'||k==='f')&&a&&a.classList.contains('ritem')){ACT.pinRecipe({dataset:{id:a.dataset.id,k:a.dataset.k}});return}
@@ -1956,10 +2083,10 @@ function pollPad(){const ps=navigator.getGamepads?navigator.getGamepads():[];for
  }requestAnimationFrame(pollPad)}
 window.addEventListener('mousemove',()=>{if(padActive){padActive=false;renderFoot()}},{passive:true});
 /* 启动 */
-function savePrefs(){try{localStorage.setItem(LSKEY+':prefs',JSON.stringify({mkt:{sort:U.mkt.saved&&U.mkt.saved.sort||U.mkt.sort,ssort:U.mkt.ssort}}))}catch(e){}}
-function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(LSKEY+':prefs')||'null');if(p&&p.mkt){const S1=['def','price','priced','rar'],S2=['def','val','qty','rar'];if(S1.includes(p.mkt.sort))U.mkt.sort=p.mkt.sort;if(S2.includes(p.mkt.ssort))U.mkt.ssort=p.mkt.ssort}}catch(e){}}
+function savePrefs(){if(participantTask)return;try{localStorage.setItem(LSKEY+':prefs',JSON.stringify({mkt:{sort:U.mkt.saved&&U.mkt.saved.sort||U.mkt.sort,ssort:U.mkt.ssort}}))}catch(e){}}
+function loadPrefs(){if(participantTask)return;try{const p=JSON.parse(localStorage.getItem(LSKEY+':prefs')||'null');if(p&&p.mkt){const S1=['def','price','priced','rar'],S2=['def','val','qty','rar'];if(S1.includes(p.mkt.sort))U.mkt.sort=p.mkt.sort;if(S2.includes(p.mkt.ssort))U.mkt.ssort=p.mkt.ssort}}catch(e){}}
 window.addEventListener('resize',()=>render());
-function boot(){if(!load())S=newState('demo');applyRecipeSet(!!S.bigRecipes);if(!S.rseen)initSeen(S);S.pins=S.pins||{};S.guide=S.guide||{};loadPrefs();U.quotedAt=now();render();setInterval(()=>tick(false),1000);requestAnimationFrame(pollPad);window.__selfTest=()=>selfTest()}
+function boot(){if(!load()){S=newState('demo');if(participantTask)startParticipantTask()}applyRecipeSet(!!S.bigRecipes);if(!S.rseen)initSeen(S);S.pins=S.pins||{};S.guide=S.guide||{};loadPrefs();U.quotedAt=now();render();setInterval(()=>tick(false),1000);requestAnimationFrame(pollPad);if(!participantTask)window.__selfTest=()=>selfTest()}
 
 /* 拖放上架：把仓库里的物品拖进左边“我的挂单”；键盘/手柄用 Enter 或 X 多选代替 */
 const dropClear=()=>{U.drag=null;$$('.dragging').forEach(x=>x.classList.remove('dragging'));$$('[data-drop]').forEach(x=>x.classList.remove('can-drop','over'))};
@@ -2094,7 +2221,7 @@ const mailN=()=>(S.mails||[]).filter(m=>m.status==='claimable').length;
 window.renderScreen=function(){return U.screen==='facility'?renderFacility():U.screen==='stash'?renderStash():U.screen==='mail'?renderMail():renderMarket()};
 const _renderTop=renderTop;renderTop=function(){_renderTop();const mk=claimableTotal()>0;
  $('#nav').innerHTML=[['facility','特勤局',FAC_ORDER.some(id=>facLabel(id).p<=2)],['market','交易行',mk],['stash','仓库',false]].map(([k,t,d])=>`<button aria-current="${U.screen===k?'page':'false'}" data-act="go" data-id="${k}" data-k="nav-${k}">${t}${d?'<i class="dot" aria-label="有待处理"></i>':''}</button>`).join('');
- let mb=$('#mailBtn');if(!mb){mb=document.createElement('button');mb.id='mailBtn';mb.className='iconbtn bell';mb.dataset.act='openMail';mb.innerHTML=`${ic('mail')}<b id="mailN" class="num"></b>`;$('#bellBtn').before(mb)}
+ let mb=$('#mailBtn');if(!mb){mb=document.createElement('button');mb.id='mailBtn';mb.className='iconbtn bell';mb.dataset.act='openMail';mb.innerHTML=`${ic('mail')}<b id="mailN" class="num"></b>`;($('#bellBtn')||$('.res .build')).before(mb)}
  const n=mailN();$('#mailN').textContent=n||'';$('#mailN').style.display=n?'':'none';mb.setAttribute('aria-label',`交易行邮件${n?`，${n} 封待领取`:''}`);mb.setAttribute('aria-current',U.screen==='mail'?'page':'false')};
 
 /* 物品详情：属性 / 来源 / 用途 三个页签（原版 来源、用途、详细属性 三个按钮各开一层，合并后少 2 次返回） */
@@ -2125,7 +2252,7 @@ const batchBlock=c=>!rpOf(c.id)?'军需处没有这项回收报价。':sellBlock
 /* 原版 BulkSales.cs:58-65 分组：配件 / 弹药 / 收集品（含门卡以外的补给）/ 医疗；门卡只手动勾 */
 const ruleGroup=it=>it.cat==='card'?null:it.cat==='att'?'att':it.cat==='ammo'?'ammo':it.cat==='cons'&&it.sub!=='能源燃料'?'cons':it.cat==='collect'||it.cat==='cons'?'collect':null;
 const ruleMatch=(W,c)=>{const r=ruleOf(W),it=I[c.id];const g=ruleGroup(it);const lim=g in r?r[g]:0;return lim>0&&Math.max(1,it.r)<=lim};
-window.renderStash=function(){const W=U.wh=U.wh||{q:'',sel:null,multi:false,pick:[]};ruleOf(W);const cells=stashCells();if(!W.sel||!cells.some(c=>c.key===W.sel))W.sel=cells[0]&&cells[0].key;
+window.renderStash=function(){const W=U.wh=U.wh||{q:'',sel:null,multi:false,pick:[]};ruleOf(W);const cells=stashCells();if((!participantTask||W.sel)&&(!W.sel||!cells.some(c=>c.key===W.sel)))W.sel=cells[0]&&cells[0].key;
  W.pick=W.pick.filter(k=>cells.some(c=>c.key===k&&!batchBlock(c)));
  const q=W.q.trim();const hit=c=>q&&itemMatch(q,c.id);const cur=cells.find(c=>c.key===W.sel);
  const cellH=cells.map(c=>{const it=I[c.id],on=W.pick.includes(c.key),la=I[c.id].nomkt?null:cellListable(c.id,c.i,c.q),bb=W.multi&&batchBlock(c);
@@ -2280,6 +2407,13 @@ const _moveFocus=moveFocus;moveFocus=function(dir){const a=document.activeElemen
  return _moveFocus(dir)};
 window.mktIdsAll=mktIds;
 })();
+if(participantTask){
+ document.documentElement.classList.add('participant');
+ document.title='LastHaul · '+participantTask;
+ $('#bellBtn').remove();$('#drawer').remove();$('#anno').remove();
+ U.firstFocusDone=true;
+ window.addEventListener('pagehide',save);
+}
 boot();ensureState(S);render();
 
 </script>
