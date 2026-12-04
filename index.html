@@ -700,6 +700,17 @@ body.narrow .prod{grid-template-columns:260px 1fr!important}
 .sbstep{display:flex;gap:8px;align-items:center}
 .sbstep .slider{flex:1}
 
+/* v3.3 上架结算精简 */
+.bill2{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--line);border-radius:2px;background:#132226}
+.bill2 .netrow{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;color:var(--text)}
+.bill2 .netrow b{font-size:28px;font-weight:700;color:var(--mint)}
+.bill2 .deprow{font-size:14px;color:var(--text2)}
+.bill2 .bdet{align-self:flex-start;font-size:14px}
+.bill2 .bill{margin-top:4px;padding-top:8px;border-top:1px solid var(--line)}
+.ladder.pickm .lrow,.ladder.pickm.hasd .lrow{grid-template-columns:1fr auto}
+.pr b.poor{color:var(--text3)}
+.link.fold{font-size:14px;align-self:flex-start;margin-top:4px}
+.pends{display:flex;justify-content:space-between;font-size:14px;color:var(--text3);margin:2px 44px 0}
 </style></head>
 <body>
 <div id="app">
@@ -1371,13 +1382,12 @@ function renderMarket(){const m=U.mkt;
  const tabs=[['buy','购买'],['sell','出售'],['rec','交易记录']];const cl=S.listings.filter(l=>l.claimable>0).length;
  return `<section class="page" aria-labelledby="h1mk"><div class="pagehead"><h1 id="h1mk">交易行</h1>
   <div class="seg" role="tablist" aria-label="交易行分区" data-a="M1">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${m.tab===k}" data-act="mktTab" data-id="${k}" data-k="mt-${k}">${t}${k==='sell'&&cl?` <span class="chip warn" style="height:22px">${cl} 笔可领</span>`:''}</button>`).join('')}<button role="tab" aria-selected="false" aria-disabled="true" class="dis" data-act="oos" data-msg="收藏（收藏室 1 级后开放）" data-k="mt-fav" data-a="M19">收藏</button></div>
-  <span class="desc" data-a="M25">先买最便宜的 · 挂牌 ${LIST_MS/60000} 分钟</span>
   <div class="right"><span class="dim" style="font-size:14px">价格更新于 ${clock(U.quotedAt||now())}</span>${m.tab!=='rec'?` <button class="link" data-act="refreshQuote" data-k="rfh" data-a="M20">刷新</button>`:''}</div></div>
   ${(()=>{const body=m.tab==='buy'?renderBuy():m.tab==='sell'?renderSell():renderRecords();return ctxBar()+body})()}</section>`}
 function renderBuy(){const m=U.mkt,V=mktView(),ids=V.ids;if(!I[m.sel])m.sel=ids[0]||'material';const keepCtx=false;if(!ids.includes(m.sel)&&ids.length&&!keepCtx){m.sel=ids[0];m.qty=1}const selOut=!ids.includes(m.sel)&&!keepCtx;
  const cards=pageIds(ids).map(id=>{const it=I[id],lo=lowest(id),fav=S.favs.includes(id),poor=lo!=null&&lo>S.player.coins;return `<div class="icard ${lo==null?'oos':''} ${poor?'poor':''}" role="button" tabindex="0" data-cell data-act="selItem" data-id="${id}" aria-current="${m.sel===id}" data-k="ic-${id}" data-hint="Enter:查看价格|F:${fav?'取消关注':'关注'}|G:跳到搜索/筛选" aria-label="${it.n}，${RN[it.r]}，${lo==null?'暂无在售':'最低价 '+lo+(poor?'，基地币不足':'')}">
    <button class="star" tabindex="-1" data-act="fav" data-id="${id}" aria-pressed="${fav}" aria-label="${fav?'取消关注':'关注'} ${it.n}">${ic(fav?'star':'starO')}</button>
-   ${art(id)}<div class="info"><div class="nm2"><span class="rq" style="--rc:${RC[it.r]}"></span>${it.n}</div><div class="pr">${lo==null?'<b class="dim" style="font-size:16px">暂无在售</b>':`<b class="num ${poor?'red':''}">${fmt(lo)}</b>${poor?'<span class="chip bad" style="height:22px">基地币不足</span>':''}`}</div></div></div>`}).join('');
+   ${art(id)}<div class="info"><div class="nm2"><span class="rq" style="--rc:${RC[it.r]}"></span>${it.n}</div><div class="pr">${lo==null?'<b class="dim" style="font-size:16px">暂无在售</b>':`<b class="num ${poor?'poor':''}">${fmt(lo)}</b>`}</div></div></div>`}).join('');
  const catCount=c=>{const all=catIds(c);const vis=all.filter(id=>!(m.hideOos&&lowest(id)==null)).length;return vis===all.length?all.length:`${vis}/${all.length}`};
  const subCount=(c,s)=>{const all=catIds(c).filter(id=>I[id].sub===s);const vis=all.filter(id=>!(m.hideOos&&lowest(id)==null)).length;return vis===all.length?all.length:`${vis}/${all.length}`};
  const hidN=V.hidden.length,showHid=`<button class="btn" data-act="showOos" data-k="showOos">显示 ${hidN} 个暂无在售</button>`;
@@ -1392,7 +1402,7 @@ function renderBuy(){const m=U.mkt,V=mktView(),ids=V.ids;if(!I[m.sel])m.sel=ids[
   :`<div class="empty" style="grid-column:1/-1"><div><div class="ico">${ic('box')}</div><h4>${m.dur?`没有「${m.dur}」的商品`:'此分类没有商品'}</h4><p>${m.dur?'换一个耐久档，或显示全部耐久。':'这个分类暂时没有商品。'}</p>${m.dur?`<button class="btn" data-act="durF" data-id="" data-k="dur0">显示全部耐久</button>`:''}</div></div>`;
  const hows=Object.values(V.how).reduce((o,h)=>(o[h]=(o[h]||0)+1,o),{});
  const note=m.q?`<div class="qnote" data-a="L2">在全部分类中搜索「${esc(m.q)}」：${ids.length} 个结果${Object.keys(hows).length>1||hows['拼音/别名']||hows['编号']?`（${Object.entries(hows).map(([h,n])=>`${h} ${n}`).join(' · ')}）`:''}${hidN&&ids.length?` · <span class="gold">另有 ${hidN} 个被隐藏</span> <button class="link" data-act="showOos" data-k="showOos2">显示</button>`:''}${ids.length&&ids.length<3?(()=>{const rel=suggestFor(m.q,Object.keys(I).filter(x=>!ids.includes(x)&&!V.hidden.includes(x))).slice(0,2);return rel.length?` · 相关：${rel.map(id=>`<button class="link" data-act="pickSug" data-id="${id}" data-k="rel-${id}">${I[id].n}（${I[id].sub||''}）</button>`).join('、')}`:''})():''}</div>`
-  :hidN&&ids.length?`<div class="qnote" data-a="L4">${ic('eye')}已隐藏 ${hidN} 个暂无在售的商品 <button class="link" data-act="showOos" data-k="showOos2">显示全部</button></div>`:'';
+  :'';
  const fbar=V.act?`<button class="link" data-act="resetMktF" data-k="resetMktF" style="margin-left:4px">重置筛选（${V.act}）</button>`:'';
  const durBar=!m.q&&m.cat==='gear'&&DUR_SUBS.includes(m.sub)?`<span class="seg" role="group" aria-label="耐久筛选" data-a="M21">${[['','全部耐久'],['全新','全新'],['几乎全新','几乎全新'],['破损','破损']].map(([v,t])=>`<button aria-selected="${(m.dur||'')===v}" data-act="durF" data-id="${v}" data-k="dur-${v||'all'}">${t}</button>`).join('')}</span>`:'';
  const catBtn=([k,t,i])=>`<button data-cell data-act="cat" data-id="${k}" aria-current="${m.cat===k&&!m.q}" data-k="cat-${k}">${ic(i)}${t}<span class="ct num">${catCount(k)}</span></button>`+(m.cat===k&&!m.q&&REAL_CAT(k)?`<div class="subs" role="group" aria-label="${t}的子类">${subsOf(k).map(s=>`<button class="sub" data-cell data-act="sub" data-id="${s}" aria-current="${m.sub===s}" data-k="sub-${s}">${s}<span class="ct num">${subCount(k,s)}</span></button>`).join('')}</div>`:'');
@@ -1415,18 +1425,18 @@ function ladderHtml(id,alc,draft,pick){const Lx=L(id);const open=U.mkt.ladderOpe
  /* 默认展开到“买够当前数量所需的最后一档”再多一档，至少 4 档 */
  const lastHit=rows.reduce((k,r,i)=>r.a||r.draft?i:k,-1);const lim=Math.max(4,lastHit+2);const shown=open?rows:rows.slice(0,lim);const hid=rows.length-shown.length;
  const bd=pick?bounds(id):null,pcs=Math.round((PRICE_LO)*100)+'%–'+Math.round(PRICE_HI*100)+'%';
- const row=r=>{const out=pick&&!r.draft&&(r.p<bd.min||r.p>bd.max);const inner=`<span class="num">${fmt(r.p)}${r.d?` <i class="dcls">${r.d}</i>`:''}${r.draft?' <b class="gold" style="font-size:14px">你</b>':''}</span><span class="bar"><i style="width:${Math.min(100,r.c/mx*100)}%"></i>${r.a?`<em style="width:${r.a/mx*100}%"></em>`:''}</span><span class="num" style="text-align:right">${r.c} 件</span><span class="num mint" style="text-align:right">${r.a?'买 '+r.a:out?'超范围':''}</span>`;
+ const row=r=>{const out=pick&&!r.draft&&(r.p<bd.min||r.p>bd.max);const inner=pick?`<span class="num">${fmt(r.p)}${r.d?` <i class="dcls">${r.d}</i>`:''}${r.draft?' <b class="gold" style="font-size:14px">你</b>':''}</span><span class="num" style="text-align:right">${r.c} 件</span>`:`<span class="num">${fmt(r.p)}${r.d?` <i class="dcls">${r.d}</i>`:''}${r.draft?' <b class="gold" style="font-size:14px">你</b>':''}</span><span class="bar"><i style="width:${Math.min(100,r.c/mx*100)}%"></i>${r.a?`<em style="width:${r.a/mx*100}%"></em>`:''}</span><span class="num" style="text-align:right">${r.c} 件</span><span class="num mint" style="text-align:right">${r.a?'买 '+r.a:out?'超范围':''}</span>`;
   if(pick&&!r.draft)return out?`<button class="lrow pick out" data-act="blocked" data-msg="${fmt(r.p)} 超出可挂价格范围（${fmt(bd.min)}–${fmt(bd.max)}，参考价的 ${pcs}）" data-k="lr-${r.p}" aria-disabled="true">${inner}</button>`:`<button class="lrow pick" data-act="lPriceSet" data-id="${r.p}" data-k="lr-${r.p}" aria-label="把单价设为 ${fmt(nearTier(id,r.p))}">${inner}</button>`;
   return `<div class="lrow ${r.a?'hit':''} ${r.draft?'draft':''}">${inner}</div>`};
- return `<div class="ladder ${rows.some(r=>r.d)?"hasd":""}">${shown.map(row).join('')}
- ${hid>0?`<button class="lrow more" data-act="ladderOpen" data-k="lmore">展开其余 ${hid} 档（共 ${fmt(rows.slice(shown.length).reduce((a,r)=>a+r.c,0))} 件）</button>`:open&&rows.length>lim?`<button class="lrow more" data-act="ladderOpen" data-k="lmore">收起</button>`:''}</div>${pick?`<div class="qnote" style="margin-top:6px">点任意一行，把单价设为最接近的一档；灰色的超出可挂范围。</div>`:''}`}
+ return `<div class="ladder ${rows.some(r=>r.d)?"hasd":""} ${pick?'pickm':''}">${shown.map(row).join('')}
+ ${hid>0?`<button class="lrow more" data-act="ladderOpen" data-k="lmore">展开其余 ${hid} 档（共 ${fmt(rows.slice(shown.length).reduce((a,r)=>a+r.c,0))} 件）</button>`:open&&rows.length>lim?`<button class="lrow more" data-act="ladderOpen" data-k="lmore">收起</button>`:''}</div>`}
 /* 参考价：口径 = 最近 N 笔成交（N ≤ 50，按件数加权取整），没有成交时用系统估值 */
-function refBlock(id){const sp=samples(id),u=sampleUnits(id);return `<div class="refline"><span>参考价 <b class="num">${fmt(refPrice(id))}</b></span><span class="sample ${sp&&sp<5?'low':''}">${sp?(sp<5?`只有 ${sp} 笔成交，仅供参考`:`按最近 ${sp} 笔成交（共 ${fmt(u)} 件）算`):'暂无成交，为系统估值'}</span></div>`}
+function refBlock(id,lite){const sp=samples(id),u=sampleUnits(id);if(lite)return `<div class="refline"><span>参考价 <b class="num">${fmt(refPrice(id))}</b></span>${!sp||sp<5?`<span class="sample ${sp?'low':''}">${sp?`只有 ${sp} 笔成交，仅供参考`:'暂无成交，为系统估值'}</span>`:''}</div>`;return `<div class="refline"><span>参考价 <b class="num">${fmt(refPrice(id))}</b></span><span class="sample ${sp&&sp<5?'low':''}">${sp?(sp<5?`只有 ${sp} 笔成交，仅供参考`:`按最近 ${sp} 笔成交（共 ${fmt(u)} 件）算`):'暂无成交，为系统估值'}</span></div>`}
 function vsRef(id,p){const d=Math.round((p/refPrice(id)-1)*100);return d===0?'<span class="chip mute">和参考价一样</span>':`<span class="chip ${d<0?'ok':'warn'}">比参考价${d<0?'低':'高'} ${Math.abs(d)}%</span>`}
 function lowestBlock(id){const lo=lowest(id);return lo==null?`<div class="lowest none"><span class="k">在售最低价</span><b>暂无在售</b></div>`:`<div class="lowest"><span class="k">在售最低价</span><b class="num">${fmt(lo)}</b><span class="u">基地币</span>${vsRef(id,lo)}</div>`}
 function limitWhy(b){if(!b.tot)return '当前暂无在售';const why=b.max===b.tot?'在售数量':b.max===b.byCoin?'你的基地币':b.max===b.bySpace?'仓库空间':'单次购买上限';return `最多可买 ${b.max} 件 · 受${why}限制`}
 function infoBtns(id){return `<div class="qlinks"><button class="btn sm" data-act="itemSrc" data-id="${id}" data-k="qsrc" data-a="M22">${ic('search')}来源</button><button class="btn sm" data-act="itemUse" data-id="${id}" data-k="quse">${mi('info',16)}用途</button><button class="link" data-act="fav" data-id="${id}" data-k="qfav">${S.favs.includes(id)?'已关注 ★':'关注 ☆'}</button></div>`}
-function attrBlock(id){const it=I[id];return `<div class="attrs" data-a="M23"><div class="sec-title">属性与描述 <span class="line"></span></div><dl class="kv"><dt>类别</dt><dd>${it.sub}</dd><dt>仓库持有</dt><dd class="num">${held(id)}${boundOf(id)?`（绑定 ${boundOf(id)}）`:''}</dd>${itemAttrs(id).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><p class="muted desc">${itemDesc(id)}</p></div>`}
+function attrBlock(id,fold){const it=I[id];if(fold&&!U.attrOpen)return `<div class="attrs" data-a="M23"><button class="link fold" data-act="attrToggle" data-k="attrT" aria-expanded="false">属性与描述 ▾</button></div>`;return `<div class="attrs" data-a="M23">${fold?`<button class="link fold" data-act="attrToggle" data-k="attrT" aria-expanded="true">属性与描述 ▴</button>`:`<div class="sec-title">属性与描述 <span class="line"></span></div>`}<dl class="kv"><dt>类别</dt><dd>${it.sub}</dd><dt>仓库持有</dt><dd class="num">${held(id)}${boundOf(id)?`（绑定 ${boundOf(id)}）`:''}</dd>${itemAttrs(id).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><p class="muted desc">${itemDesc(id)}</p></div>`}
 function sliderHtml(act,val,min,max,k,lbl,extra=''){const p=max>min?(val-min)/(max-min)*100:0;return `<input type="range" class="slider" min="${min}" max="${max}" step="1" value="${val}" data-slide="${act}" data-k="${k}" aria-label="${lbl}" aria-valuetext="${val}" style="--p:${p}%" ${max<=min?'disabled':''} ${extra}>`}
 function renderQuote(id){const m=U.mkt,it=I[id];
  if(U.loading)return `<aside class="panel quote" aria-busy="true" aria-label="价格加载中"><div class="scroll"><div style="display:flex;gap:16px"><div class="skel" style="width:96px;height:96px"></div><div style="flex:1"><div class="skel" style="height:22px;width:60%;margin:10px 0"></div><div class="skel" style="height:16px;width:40%"></div></div></div><div class="skel" style="height:84px"></div>${'<div class="skel" style="height:28px"></div>'.repeat(5)}</div><div class="qfoot"><div class="qnote">正在获取最新价格…</div><div class="skel" style="height:48px"></div></div></aside>`;
@@ -1435,21 +1445,21 @@ function renderQuote(id){const m=U.mkt,it=I[id];
  const after=S.player.coins-cost,cells=qty?needCells([[id,qty]]):0,freeC=cap()-usedCells(),freeAfter=freeC-Math.max(0,cells);
  let cta,blk='';
  if(lo==null){cta=`<button class="btn lg primary block" aria-disabled="true" data-act="blocked" data-msg="当前暂无在售" data-k="buy">暂时缺货</button>`;blk='当前暂无在售。'}
- else if(max===0){const why=b.byCoin===0?`基地币不足：最便宜的一件要 ${fmt(lo)}，你有 ${fmt(S.player.coins)}`:`仓库放不下：需要 1 格，只剩 ${freeC} 格`;cta=`<button class="btn lg primary block" aria-disabled="true" data-act="blocked" data-msg="${why}" data-k="buy">${b.byCoin===0?'基地币不足':'仓库已满'}</button>`;blk=why}
+ else if(max===0){const why=b.byCoin===0?`还差 ${fmt(lo-S.player.coins)} 基地币`:`仓库放不下：需要 1 格，只剩 ${freeC} 格`;cta=`<button class="btn lg primary block" aria-disabled="true" data-act="blocked" data-msg="${why}" data-k="buy">${b.byCoin===0?'基地币不足':'仓库已满'}</button>`;blk=why}
  else cta=`<button class="btn lg primary block" data-act="buy" data-k="buy" data-hint="Enter:购买|←→:调整数量">${mi('cart',18)}购买 ${qty} 件 <span class="sub">· ${fmt(cost)} 基地币</span></button>`;
  const gap=need&&need<=max?`<button class="btn sm gap" data-act="qtySet" data-id="${need}" aria-pressed="${qty===need}" data-k="pq-gap">补齐缺的 ${need} 件</button>`:'';
  return `<aside class="panel quote" aria-labelledby="qh"><div class="scroll" data-scroll="quote">
   ${U.quoteErr?`<div class="banner err" role="alert">${mi('warn',18)}<span class="grow">价格更新失败，下面是 ${clock(U.quotedAt||now())} 的价格。下单时会按最新价格核对，变贵会先提示。</span><button class="btn sm" data-act="retryQuote" data-k="rq">重试</button></div>`:''}
   <div class="qhead" data-a="M5">${art(id)}<div><h2 id="qh">${it.n}</h2><div class="tags"><span class="chip mute"><span class="rq" style="--rc:${RC[it.r]}"></span>${RN[it.r]}</span><span class="chip mute">${it.sub}</span>${it.bindBuy?'<span class="chip warn">'+ic('lock')+'买来不能再上架</span>':''}<span class="chip mute">持有 ${held(id)}</span></div>${infoBtns(id)}</div></div>
-  <div class="pbox" data-a="M6">${lowestBlock(id)}${refBlock(id)}</div>
-  <div data-a="M7"><div class="sec-title">在售挂单 · 先买最便宜的 <span class="line"></span><button class="link" style="font-weight:400" data-act="refreshQuote" data-k="rfq">刷新价格</button></div><div data-live="ladder">${ladderHtml(id,a)}</div></div>
-  ${attrBlock(id)}
+  <div class="pbox" data-a="M6">${lowestBlock(id)}${refBlock(id,true)}</div>
+  <div data-a="M7"><div class="sec-title">在售 <span class="line"></span><button class="link" style="font-weight:400" data-act="refreshQuote" data-k="rfq">刷新价格</button></div><div data-live="ladder">${ladderHtml(id,a)}</div></div>
+  ${attrBlock(id,true)}
  </div>
  <div class="qfoot" data-a="M8">
-  <div class="qlab" data-live="qlabel"><b>已选 <span class="num">${qty}</span> 件</b><span class="dim"> · ${blk||limitWhy(b)}</span> ${gap}</div>
+  <div class="qlab" data-live="qlabel"><b>数量 <span class="num">${qty}</span> 件</b>${blk?`<span class="${b.byCoin===0&&lo!=null?'red':'dim'}"> · ${blk}</span>`:''} ${gap}</div>
   <div class="qsl"><button class="rnd" data-act="qty" data-d="-1" ${qty<=1?'disabled':''} aria-label="少买一件" data-k="qm" tabindex="-1">−</button>${sliderHtml('qty',qty,1,Math.max(1,max),'qtysl','购买数量','data-hint="←→:调整数量|Enter:购买"')}<button class="rnd" data-act="qty" data-d="1" ${qty>=max?'disabled':''} aria-label="多买一件" data-k="qp" tabindex="-1">+</button></div>
   <div data-live="qsum">${m.buyErr?`<div class="warnline r" role="alert">${mi('warn',16)}<span>上次购买没有成功：${m.buyErr}。没有扣款。</span></div>`:''}
-  <dl class="kv"><dt>平均每件</dt><dd class="num">${qty?(cost/qty).toFixed(cost%qty?1:0):'—'}</dd><dt>买完还剩</dt><dd class="num ${after<0?'red':''}">${fmt(after)}</dd>${freeAfter<=20||freeAfter<0?`<dt>放进仓库后还剩</dt><dd class="num ${freeAfter<=5?'red':''}">${Math.max(0,freeAfter)} 格</dd>`:''}<dt class="total">合计</dt><dd class="total num">${fmt(cost)} 基地币</dd></dl>
+  <dl class="kv"><dt class="total">合计</dt><dd class="total num">${fmt(cost)} 基地币</dd></dl><button class="link fold" data-act="buyDetToggle" data-k="bdT" aria-expanded="${!!U.buyDet}">明细 ${U.buyDet?'▴':'▾'}</button>${U.buyDet?`<dl class="kv"><dt>平均每件</dt><dd class="num">${qty?(cost/qty).toFixed(cost%qty?1:0):'—'}</dd><dt>买入后剩</dt><dd class="num ${after<0?'red':''}">${fmt(after)}</dd>${freeAfter<=20||freeAfter<0?`<dt>放进仓库后还剩</dt><dd class="num ${freeAfter<=5?'red':''}">${Math.max(0,freeAfter)} 格</dd>`:''}</dl>`:''}
   <div style="margin-top:12px">${cta}</div></div></div></aside>`}
 /* ---- 出售 ---- */
 function lstState(l){if(l.status==='live')return {c:'live',t:'在售',s:l.sold?`已售 ${l.sold}/${l.qty}`:''};if(l.status==='sold')return {c:'warn',t:'全部售出'};if(l.status==='expired')return {c:'mute',t:l.sold?`已到期 · 售出 ${l.sold}/${l.qty}`:'已到期'};return {c:'warn',t:'已下架 · 有待领取'}}
@@ -1510,11 +1520,12 @@ function rfSig(m){return m.rows.filter(r=>r.on&&r.ok).map(r=>r.id+':'+r.qty).joi
 /* 原版所有确认都是普通按钮（ReviewWork：取消 / 确认…），没有按住或连按；原型统一改回 */
 function holdBtn(act,label,cls='primary',k='m-go',extra=''){return `<button class="btn ${cls==='danger'||!cls?'primary':cls}" data-act="${act}" data-k="${k}" ${extra} data-hint="Enter:确认">${label}</button>`}
 function stepper(act,val,min,max,k,lbl){return `<div class="stepper"><button data-act="step" data-s="${act}" data-d="-1" ${val<=min?'disabled':''} aria-label="减少${lbl}" tabindex="-1">−</button><input class="num" inputmode="numeric" value="${val}" aria-label="${lbl}" data-k="${k}" data-in="${act}"><button data-act="step" data-s="${act}" data-d="1" ${val>=max?'disabled':''} aria-label="增加${lbl}" tabindex="-1">+</button></div>`}
-function billHtml(price,qty,id){const b=bill(price,qty);return `<dl class="bill" data-a="M17"><dt>成交额 <span class="sub">${fmt(price)} × ${qty}</span></dt><dd class="num">${fmt(b.gross)}</dd>
+function billHtml(price,qty,id){const b=bill(price,qty),op=!!U.billOpen;return `<div class="bill2" data-a="M17"><div class="netrow"><span>净收益</span><b class="num">+${fmt(b.receive)}</b></div>
+  <div class="deprow">保证金 <span class="num">${fmt(b.deposit)}</span> · 到期未卖出退还</div>
+  <button class="link bdet" data-act="billToggle" data-k="bdet" aria-expanded="${op}" data-hint="Enter:${op?'收起':'展开'}明细">明细 ${op?'▴':'▾'}</button>
+  ${op?`<dl class="bill"><dt>成交额 <span class="sub">${fmt(price)} × ${qty}</span></dt><dd class="num">${fmt(b.gross)}</dd>
   <dt>手续费 8% <span class="sub">成交时扣</span></dt><dd class="num red">−${fmt(b.fee)}</dd>
-  <dt class="tot">卖完能拿到 <span class="sub">成交额 − 手续费</span></dt><dd class="num">${fmt(b.receive)}</dd>
-  <dt>保证金 2% <span class="sub">现在先扣。卖出的部分转为费用，到期没卖出的退还，主动下架不退</span></dt><dd class="num red">−${fmt(b.deposit)}</dd>
-  <dt class="net">扣掉保证金，全部卖完净赚</dt><dd class="num net ${b.net<0?'red':'mint'}">${b.net<0?'−':'+'}${fmt(Math.abs(b.net))}</dd></dl>`}
+  <dt>保证金 2% <span class="sub">现在先扣。卖出的部分转为费用，到期没卖出的退还，主动下架不退</span></dt><dd class="num red">−${fmt(b.deposit)}</dd></dl>`:''}</div>`}
 function refillRows(m){return m.rows.map(r=>{const c=alloc(r.id,r.qty),ok=!c.short&&offers(r.id)>0,cost=ok?costOf(r.id,r.qty):0;r.ok=ok;if(!ok)r.on=false;
   return `<div class="rf-row ${r.on?'':'off'}">${art(r.id)}
    <div><div><b>${I[r.id].n}</b> <span class="num muted">×${r.qty}</span>${I[r.id].bindBuy?` <span class="chip warn" style="height:22px">${ic('lock')}买来不能再上架</span>`:''}</div><div class="tiers">还缺 ${r.need} 件${ok?'':` · <span class="red">当前在售数量不足，请查看最新报价。</span>`}</div></div>
@@ -1558,35 +1569,36 @@ function renderModal(ro){const m=U.modal,root=ro||$('#modalRoot');if(!m){root.in
    const loI=snapLo!=null?tierIdx(m.id,snapLo):null;
    b=`<div class="lgrid"><div class="lcol">
     <div style="display:flex;gap:16px;align-items:center">${art(m.id,'width:72px;height:72px')}<div style="flex:1"><div style="font-size:18px;font-weight:600">${it.n}${inst?` <span class="chip ${dv<60?'bad':'mute'}" style="height:24px">耐久 ${dv}</span>`:''}</div><div class="muted" style="font-size:14px">${relist?`到期没卖出 ${maxQ} 件，原位重新上架（沿用原来的售位，保证金重新预扣）`:inst?`这件装备单独上架`:`可上架 ${sellable(m.id)} 件${boundOf(m.id)?` · 另有 ${boundOf(m.id)} 件绑定不能上架`:''}`}</div></div><div class="dim" style="font-size:14px;text-align:right">价格更新于 ${clock(U.quotedAt||now())}<br><button class="link" data-act="refreshQuote" data-k="lrf">刷新</button></div></div>
-    <div class="pbox" data-a="M6">${lowestBlock(m.id)}${refBlock(m.id)}</div>
-    <div><div class="sec-title">现在的挂单 <span class="line"></span><span class="note" style="font-weight:400">${rank?`你的价格前面有 ${rank} 件更便宜的`:'你的价格将是最低'}</span></div><div data-live="lladder">${ladderHtml(m.id,null,{p:m.price,q:m.qty},true)}</div></div>
+    <div class="pbox" data-a="M6">${lowestBlock(m.id)}${refBlock(m.id,true)}</div>
+    <div><div class="sec-title">现在的挂单 <span class="line"></span></div><div data-live="lladder">${ladderHtml(m.id,null,{p:m.price,q:m.qty},true)}</div></div>
     </div><div class="lcol">
     <div><div class="sec-title">数量 <span class="line"></span><span class="note" style="font-weight:400" data-live="lslots">${relist?`沿用原来的 ${maxQ} 个售位`:`使用售位 <b class="num">${slotsUsed()+(noSlot?0:m.qty)}</b> / ${slotMax()}`}</span></div><div class="qsl">${relist?`<b class="num" style="font-size:20px">${m.qty} 件</b><span class="dim">重新上架固定为剩余全部件数</span>`:stepper('lQty',m.qty,1,maxQ,'lqty','数量')+sliderHtml('lQty',m.qty,1,Math.max(1,maxQ),'lqtysl','数量')}</div></div>
-    <div><div class="sec-title">单价 <span class="line"></span><span class="note" style="font-weight:400">←→ 调 1 档 · <span class="kbd">Q</span><span class="kbd">E</span> 调 5 档</span></div>
-     <div class="prow" data-live="lprice"><output class="pboxv num" aria-label="单价">${fmt(m.price)}</output><span class="pct ${m.price<refPrice(m.id)?'neg':m.price>refPrice(m.id)?'pos':''}">${m.price===refPrice(m.id)?'和参考价一样':`较参考价 ${pctVsRef(m.id,m.price)>0?'+':''}${pctVsRef(m.id,m.price)}%`}</span></div>
+    <div><div class="sec-title">单价 <span class="line"></span></div>
+     <div class="prow" data-live="lprice"><output class="pboxv num" aria-label="单价">${fmt(m.price)}</output>${m.price===refPrice(m.id)?'':`<span class="pct ${m.price<refPrice(m.id)?'neg':'pos'}">较参考价 ${pctVsRef(m.id,m.price)>0?'+':''}${pctVsRef(m.id,m.price)}%</span>`}</div>
      <div class="psl" data-a="M24"><button class="rnd" data-act="lPrice" data-d="-1" ${pi<=0?'disabled':''} aria-label="单价降一档" data-k="lpm" tabindex="-1">−</button>
       <div class="ptrack">${sliderHtml('lPriceIdx',pi,0,tiers.length-1,'lps','单价（拖动选档）','data-hint="←→:调 1 档|Q:降 5 档|E:升 5 档"')}
        <i class="tick ref" style="left:${pos(ri)}"></i>${loI!=null?`<i class="tick low" style="left:${pos(loI)}"></i>`:''}
        <span class="tl ref" style="left:${pos(ri)}">参考价</span>${loI!=null&&Math.abs(loI-ri)>2?`<span class="tl low" style="left:${pos(loI)}">最低价</span>`:''}</div>
       <button class="rnd" data-act="lPrice" data-d="1" ${pi>=tiers.length-1?'disabled':''} aria-label="单价升一档" data-k="lpp" tabindex="-1">+</button></div>
+     <div class="pends num"><span>最低 ${fmt(bd.min)}</span><span>最高 ${fmt(bd.max)}</span></div>
      <div class="pquick"><button class="btn sm" data-act="lPriceRef" data-k="lpr">参考价 ${fmt(refPrice(m.id))}</button>${snapLo!=null?`<button class="btn sm" data-act="lPriceLow" data-k="lpl">贴最低价 ${fmt(snapLo)}</button>`:''}<button class="btn sm" data-act="lPriceMax" data-k="lpx">最高 ${fmt(bd.max)}</button></div>
-     <div class="qnote" style="margin-top:6px" data-live="lnote">可挂价格 ${fmt(bd.min)}–${fmt(bd.max)}（参考价的 ${Math.round(PRICE_LO*100)}%–${Math.round(PRICE_HI*100)}%，只能选价档上的价格）${pi<=0?' · <b class="gold">已到下限，不能再低</b>':pi>=tiers.length-1?' · <b class="gold">已到上限，不能再高</b>':''}${lo0!=null&&lo0<bd.min?` · <span class="gold">当前最低价 ${fmt(lo0)} 低于可挂范围，最低只能挂 ${fmt(bd.min)}</span>`:lo0!=null&&lo0>bd.max?` · <span class="gold">当前最低价 ${fmt(lo0)} 高于可挂范围</span>`:''}</div></div>
+     </div>
     <div data-live="lwarn">${noSlot?`<div class="warnline r" role="alert">${mi('warn',16)}<span>空售位不足，每件物品占用一个售位。（使用售位 ${slotsUsed()} / ${slotMax()}）</span></div>`:''}</div>
     <div data-live="lbill">${billHtml(m.price,m.qty,m.id)}</div>
     </div></div>`;
-   const okc=!noSlot&&S.player.coins>=b2.deposit;const lbl=`上架 ${m.qty} 件 · 扣保证金 ${fmt(b2.deposit)}`;
-   f=`<span class="left">${mi('info',14)} 挂牌 ${LIST_MS/60000} 分钟；到期没卖出的保证金退还，可原位重新上架</span><button class="btn" data-act="mClose" data-k="m-cancel">取消</button><span data-live="mfoot" style="display:contents">${!okc?`<button class="btn primary" aria-disabled="true" data-act="blocked" data-msg="${noSlot?'空售位不足，每件物品占用一个售位。':'基地币不足以支付保证金。'}" data-k="m-go">${noSlot?'空售位不足':'基地币不足'}</button>`:lowHold?holdBtn('listGo',lbl,'gold'):`<button class="btn gold" data-act="listGo" data-k="m-go" data-hint="Enter:上架">${lbl}</button>`}</span>`}
+   const okc=!noSlot&&S.player.coins>=b2.deposit;const lbl=`上架 ${m.qty} 件`;
+   f=`<span class="left">${mi('info',14)} 挂牌 ${LIST_MS/60000} 分钟</span><button class="btn" data-act="mClose" data-k="m-cancel">取消</button><span data-live="mfoot" style="display:contents">${!okc?`<button class="btn primary" aria-disabled="true" data-act="blocked" data-msg="${noSlot?'空售位不足，每件物品占用一个售位。':'基地币不足以支付保证金。'}" data-k="m-go">${noSlot?'空售位不足':'基地币不足'}</button>`:lowHold?holdBtn('listGo',lbl,'gold'):`<button class="btn gold" data-act="listGo" data-k="m-go" data-hint="Enter:上架">${lbl}</button>`}</span>`}
   if(m.type==='batch'){cls='wide';t=m.done?'批量上架结果':`批量上架 · ${m.rows.length} 种`;const free=slotMax()-slotsUsed();
    let left=free;const fit=m.rows.map(r=>{const ok=r.qty<=left;if(ok)left-=r.qty;return ok});
    const rws=m.rows.map((r,i)=>{const bd=bounds(r.id),bb=bill(r.price,r.qty),low=r.price<bd.warn,av=r.inst!=null?1:Math.min(10,sellable(r.id)||r.qty);return `<div class="brow">${art(r.id)}<div><b>${I[r.id].n}</b>${r.inst!=null?` <span class="chip mute" style="height:22px">耐久 ${r.dur}</span>`:''}<div class="st2">可上架 ${av} · 参考价 ${fmt(refPrice(r.id))}</div></div>
     ${m.done?`<span class="num">×${r.qty}</span><span class="num">${fmt(r.price)}/件</span><span class="num">${fmt(bb.deposit)}</span><span></span><span class="${r.res.ok?'res-ok':'res-bad'}">${r.res.ok?'✓ 已上架':'✗ '+r.res.why}</span>`:
     `${r.inst!=null?`<span class="num">×1</span>`:stepper('bQty:'+i,r.qty,1,av,'bq-'+i,'数量')}${stepper('bPrice:'+i,r.price,bd.min,bd.max,'bp-'+i,'单价')}<span class="num">${fmt(bb.deposit)}</span><span class="num">${fmt(bb.receive)}</span><span>${!fit[i]?'<span class="red">售位不够</span>':'<span class="muted">—</span>'}${m.rows.length>1?` <button class="link" data-act="bRemove" data-i="${i}" data-k="brm-${i}" aria-label="把${I[r.id].n}移出本次上架">移出</button>`:''}</span>`}</div>`}).join('');
    const okRows=m.rows.filter((r,i)=>fit[i]),tot=okRows.reduce((a,r)=>a+bill(r.price,r.qty).deposit,0),overN=m.rows.length-okRows.length,units=okRows.reduce((a,r)=>a+r.qty,0);const anyLow=false;
-   b=`<p class="muted" style="margin:0">每种默认全部件数，但总数不超过空售位（还剩 <b>${free}</b> 个，每件占 1 个）；价格默认参考价，可逐行调整。逐笔提交：某一笔失败不影响其他笔，结果会逐行显示。</p>
-   <div><div class="brow h"><span></span><span>物品</span><span>数量</span><span>单价</span><span>保证金</span><span>卖完能拿到</span><span>${m.done?'结果':'提醒'}</span></div>${rws}</div>
+   b=`<p class="muted" style="margin:0">空售位还剩 <b>${free}</b> 个（每件占 1 个）。</p>
+   <div><div class="brow h"><span></span><span>物品</span><span>数量</span><span>单价</span><span>保证金</span><span>净收益</span><span>${m.done?'结果':'提醒'}</span></div>${rws}</div>
    ${!m.done&&overN?`<div class="warnline y">${mi('warn',16)}<span>空售位只有 ${free} 个，排在后面的 ${overN} 种放不下，这次不会上架、也不扣保证金。</span></div>`:''}
-   ${m.done?'':`<dl class="kv"><dt>保证金合计（现在先扣；到期没卖出的退还，主动下架不退）</dt><dd class="num total">${fmt(tot)}</dd></dl>`}`;
-   f=m.done?`<button class="btn primary" data-act="mClose" data-k="m-go">完成</button>`:`<button class="btn" data-act="mClose" data-k="m-cancel">取消</button>${!okRows.length?`<button class="btn gold" aria-disabled="true" data-act="blocked" data-msg="没有空售位" data-k="m-go">没有空售位</button>`:anyLow?holdBtn('batchGo',`上架 ${okRows.length} 种 共 ${units} 件 · 扣 ${fmt(tot)}${overN?`（另 ${overN} 种无空售位）`:''}`,'gold'):`<button class="btn gold" data-act="batchGo" data-k="m-go">上架 ${okRows.length} 种 共 ${units} 件 · 扣 ${fmt(tot)}${overN?`（另 ${overN} 种无空售位）`:''}</button>`}`}
+   ${m.done?'':`<dl class="kv"><dt>保证金合计 · 到期未卖出退还</dt><dd class="num total">${fmt(tot)}</dd></dl>`}`;
+   f=m.done?`<button class="btn primary" data-act="mClose" data-k="m-go">完成</button>`:`<button class="btn" data-act="mClose" data-k="m-cancel">取消</button>${!okRows.length?`<button class="btn gold" aria-disabled="true" data-act="blocked" data-msg="没有空售位" data-k="m-go">没有空售位</button>`:anyLow?holdBtn('batchGo',`上架 ${okRows.length} 种 共 ${units} 件 · 扣 ${fmt(tot)}${overN?`（另 ${overN} 种无空售位）`:''}`,'gold'):`<button class="btn gold" data-act="batchGo" data-k="m-go">上架 ${units} 件</button>`}`}
   if(m.type==='delist'){const l=S.listings.find(x=>x.id===m.lid);t=`下架挂单 · ${I[l.item].n}`;b=`<div style="display:flex;gap:16px;align-items:center">${art(l.item,'width:72px;height:72px')}<p style="margin:0">${l.deposit>0?`未售物资将直接退回仓库，剩余保证金 ${fmt(l.deposit-Math.ceil(l.deposit*l.sold/l.qty))} 不退。`:'未售物资将直接退回仓库，已成交收益仍可领取。'}</p></div>${m.err?`<div class="warnline r">${m.err}</div>`:''}`;
    f=`<button class="btn" data-act="mClose" data-k="m-cancel">取消</button><button class="btn primary" data-act="delistGo" data-k="m-go">确认下架</button>`}
  if(m.type==='recycle'){const s=S.stash[m.id];role='alertdialog';t=`出售给军需处`;b=`<div style="display:flex;gap:16px;align-items:center">${art(m.id,'width:72px;height:72px')}<div><b>${I[m.id].n}</b> ×${s.c}${s.b?`（绑定 ${s.b}）`:''}</div></div><dl class="kv"><dt>军需处回收价</dt><dd class="num">${fmt(recyclePrice(m.id))}</dd><dt class="total">立即到账</dt><dd class="num total">${fmt(recyclePrice(m.id)*s.c)}</dd></dl><div class="warnline y">${mi('warn',16)}<span>出售后无法买回。若要用于升级，请先保留。</span></div>`;
@@ -1745,6 +1757,8 @@ const ACT={
  ctxBack:()=>ctxBack(),
  startProd:el=>{const x=OP.startProd(el.dataset.id,U.fac.recipe);if(x.ok){S.guide=S.guide||{};S.guide[el.dataset.id]=true;seeRecipe(el.dataset.id,U.fac.recipe);toast(`开始生产 ${I[x.r.out].n} ×${x.r.n}`);flashCoins()}else toast(x.why,{err:true});render()},
  claimProd:el=>{const x=OP.claimProd(el.dataset.id);if(x.ok){toast(`已领取 ${I[x.r.out].n} ×${x.r.n}，已放入仓库`);U.fac.tab='prod'}else{toast(x.why,{err:true})}render()},
+ attrToggle:()=>{U.attrOpen=!U.attrOpen;U.focusK='attrT';render()},buyDetToggle:()=>{U.buyDet=!U.buyDet;U.focusK='bdT';render()},
+ billToggle:()=>{U.billOpen=!U.billOpen;U.focusK='bdet';render()},
  selRecipe:el=>{U.fac.recipe=el.dataset.id;seeRecipe(U.fac.sel,el.dataset.id);render()},
  allLevels:el=>openModal({type:'allLevels',f:el.dataset.id}),
  itemInfo:el=>openModal({type:'itemInfo',id:el.dataset.id}),
