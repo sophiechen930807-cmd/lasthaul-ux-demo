@@ -553,7 +553,7 @@ select.sel.sm{height:32px;padding:0 8px;font-size:14px}
 .sgrid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))!important}
 .scell{aspect-ratio:auto!important;height:104px}
 .scell .art{inset:4px 4px 26px 4px!important;width:auto!important;height:auto!important}
-.scell .n{font-size:14px!important;bottom:26px!important}
+.scell .n,.scell .dur{font-size:14px!important;bottom:26px!important}
 .scell .cn{position:absolute;left:4px;right:4px;bottom:3px;font-size:14px;line-height:20px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .scell.no .cn{color:var(--text2)}
 /* 缩放后有效宽度不足时的窄布局（X11） */
@@ -576,7 +576,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .prod{grid-template-columns:minmax(340px,38%) 1fr!important}
 .scell{height:122px!important}
 .scell .art{inset:4px 4px 44px 4px!important}
-.scell .n{bottom:44px!important}
+.scell .n,.scell .dur{bottom:44px!important}
 .scell .cn{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:19px;height:38px}
 body.narrow .prod{grid-template-columns:260px 1fr!important}
 #moreHint{margin:0 -12px;padding:16px 12px 0;background:linear-gradient(to bottom,rgba(23,38,41,0),var(--panel) 16px)}
@@ -587,6 +587,68 @@ body.narrow .prod{grid-template-columns:260px 1fr!important}
 .ritem .rt{white-space:normal;max-width:90px;height:auto;min-height:22px;line-height:1.25;padding:2px 6px;text-align:center}
 #moreHint{position:static;margin:0;padding:0 12px;background:none}
 #moreHint .list-more{margin:4px 0 8px}
+
+/* ===== 2026-12-04 交易行回原设计 ===== */
+.cats .subs{display:flex;flex-direction:column;padding:2px 0 6px 18px}
+.cats .subs .sub{height:34px;font-size:14px;border-left:2px solid var(--line2);padding-left:12px}
+.cats .subs .sub[aria-current=true]{border-left-color:var(--mint);background:#1b3433;color:#fff}
+.pbox{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:2px;background:#132226}
+.lowest{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lowest .k{font-size:14px;color:var(--text2)}
+.lowest b{font-size:30px;line-height:1.1;color:var(--gold2);font-weight:700}
+.lowest.none b{font-size:20px;color:var(--text2)}
+.lowest .u{font-size:14px;color:var(--text2)}
+.refline{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:14px;color:var(--text2)}
+.refline b{color:var(--text)}
+.refline .sample.low{color:var(--gold2)}
+.qlinks{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.attrs .desc{margin:8px 0 0;font-size:14px;line-height:1.55}
+.dcls{font-style:normal;font-size:14px;color:var(--text2);margin-left:4px}
+.ladder.hasd .lrow{grid-template-columns:150px 1fr 56px 72px}
+.lrow.pick{cursor:pointer;color:inherit;text-align:left;font:inherit;font-size:var(--fs-s)}
+.lrow.pick:hover{border-color:var(--mint);background:#1a3235}
+.lrow.pick.out{opacity:.5;cursor:not-allowed}
+.qsl{display:flex;align-items:center;gap:10px}
+.qsl .slider,.psl .slider{flex:1;min-width:0}
+.rnd{width:40px;height:40px;flex:none;border:1px solid var(--line2);border-radius:50%;background:#1b2d31;color:var(--text);font-size:20px;line-height:1;cursor:pointer}
+.rnd:hover:not([disabled]){background:#25403f;border-color:var(--mint)}
+.rnd[disabled]{color:#5c6f6a;cursor:not-allowed;background:#152225}
+.qlab{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px}
+.btn.gap{height:30px}
+.slider{-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:pointer;margin:0;--p:0%}
+.slider::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--mint) var(--p),#3a5457 var(--p))}
+.slider::-moz-range-track{height:8px;border-radius:4px;background:#3a5457}
+.slider::-moz-range-progress{height:8px;border-radius:4px;background:var(--mint)}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#e9f6ef;border:3px solid var(--mint);margin-top:-8px;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#e9f6ef;border:3px solid var(--mint)}
+.slider:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+.slider[disabled]{opacity:.45;cursor:not-allowed}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.lcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.prow{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.pboxv{display:inline-block;min-width:120px;padding:6px 14px;border:1px solid var(--line2);border-radius:2px;background:#0f1c20;font-size:24px;font-weight:700;color:var(--gold2);text-align:center}
+.pct{font-size:14px;font-weight:600;color:var(--text2)}.pct.pos{color:var(--gold2)}.pct.neg{color:var(--mint2)}
+.psl{display:flex;align-items:center;gap:10px}
+.ptrack{position:relative;flex:1;min-width:0;padding-bottom:22px}
+.ptrack .slider{width:100%;display:block}
+.ptrack .tick{position:absolute;top:2px;width:2px;height:24px;margin-left:-1px;background:var(--gold);pointer-events:none;border-radius:1px;z-index:0}
+.ptrack .tick.low{background:#bfe9ff}
+.ptrack .tl{position:absolute;top:28px;transform:translateX(-50%);font-size:14px;color:var(--gold2);white-space:nowrap;pointer-events:none}
+.ptrack .tl.low{color:#bfe9ff}
+.pquick{display:flex;gap:8px;flex-wrap:wrap}
+.rf-op{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 14px;border:1px dashed #6e3730;border-radius:2px;background:#2c1a19;margin-top:8px}
+.rf-op .tiers{font-size:14px;color:var(--text2)}
+.rbt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.bill .sub2,.kv .sub2{font-weight:400;font-size:14px;color:var(--text3)}
+.bill .net{font-weight:600;color:var(--text)}
+.scell .dur{position:absolute;right:3px;bottom:26px;font-size:14px;font-weight:600;text-shadow:0 1px 2px #000}
+.scell .dur.bad{color:#ffb3a8}
+.scell.dragging{opacity:.45}
+.slots.can-drop{outline:2px dashed var(--mint);outline-offset:-4px}
+.slots.over{outline-style:solid;background:#17302f}
+.lst .chip.mute{margin-left:4px}
+.rf-row input[type=checkbox]{width:24px;height:24px}
+.field input[type=search]{min-height:28px}
 </style></head>
 <body>
 <div id="app">
@@ -620,46 +682,71 @@ body.narrow .prod{grid-template-columns:260px 1fr!important}
 /* ===== 示例数据（Example data，非真实配置） ===== */
 /* ===== 示例数据（Example data，非真实配置） ===== */
 const ITEMS={
- material:{n:'通用建材',k:'box',r:2,cat:'collect',sub:'工具材料',p:42,ladder:[[40,2],[41,5],[52,10],[59,1],[60,1],[64,3]],tr:[46,45,44,44,43,42,42],bindBuy:true},
- relay:{n:'继电器',k:'chip',r:2,cat:'collect',sub:'电子产品',p:960,ladder:[[930,3],[955,6],[990,4],[1040,8]],tr:[1010,990,985,970,960,955,960]},
- intel:{n:'情报记录仪',k:'chip',r:3,cat:'collect',sub:'资料情报',p:1880,ladder:[[1850,2],[1900,4],[1990,3]],tr:[1700,1760,1820,1840,1880,1870,1880]},
- lcd:{n:'LCD 屏幕',k:'chip',r:3,cat:'collect',sub:'电子产品',p:2350,ladder:[[2290,1],[2380,5],[2460,2]],tr:[2500,2460,2420,2400,2380,2360,2350]},
- gs5:{n:'GS5 控制器',k:'chip',r:4,cat:'collect',sub:'电子产品',p:4120,ladder:[[4080,2],[4150,3],[4300,6]],tr:[3900,3950,4010,4060,4100,4140,4120]},
- uav:{n:'医疗无人机',k:'drone',r:4,cat:'collect',sub:'电子产品',p:6800,ladder:[[6720,1],[6850,2],[7100,4]],tr:[7200,7100,7000,6900,6880,6820,6800]},
- milintel:{n:'军事情报',k:'doc',r:4,cat:'collect',sub:'资料情报',p:5300,ladder:[[5250,2],[5400,3]],tr:[5100,5150,5200,5260,5300,5310,5300]},
- spypen:{n:'间谍笔',k:'pen',r:3,cat:'collect',sub:'资料情报',p:2780,ladder:[[2750,4],[2820,2]],tr:[2700,2720,2760,2790,2800,2780,2780]},
- battery:{n:'EV 电池',k:'battery',r:5,cat:'collect',sub:'能源燃料',p:18600,ladder:[[18400,1],[18900,2],[19500,1]],tr:[17200,17600,18000,18300,18500,18700,18600]},
- crest:{n:'金质徽章',k:'crest',r:5,cat:'collect',sub:'工艺收藏',p:22400,ladder:[],tr:[21000,21500,22000,22300,22600,22500,22400]},
- fuel:{n:'燃油',k:'fuel',r:2,cat:'cons',sub:'能源燃料',p:310,ladder:[[300,12],[315,20],[330,9]],tr:[340,335,330,320,315,312,310]},
- medkit:{n:'战地医疗包',k:'med',r:2,cat:'cons',sub:'医疗用品',p:1200,ladder:[[1180,8],[1220,14]],tr:[1250,1240,1230,1210,1200,1205,1200]},
- adren:{n:'肾上腺素针剂',k:'syringe',r:3,cat:'cons',sub:'针剂',p:2600,ladder:[[2560,3],[2640,6]],tr:[2400,2450,2500,2560,2600,2620,2600]},
- jhp:{n:'.357 Magnum JHP',k:'ammo',r:3,cat:'ammo',sub:'手枪弹',p:18,ladder:[[17,600],[18,900],[20,1500]],tr:[19,19,18,18,18,18,18]},
- snake:{n:'.357 Magnum Snake Shot',k:'ammo',r:4,cat:'ammo',sub:'手枪弹',p:32,ladder:[[31,300],[33,420]],tr:[30,31,31,32,32,33,32]},
- flech:{n:'12 Gauge 箭形弹',k:'shell',r:3,cat:'ammo',sub:'霰弹',p:24,ladder:[[23,240],[25,500]],tr:[26,25,25,24,24,24,24]},
- ps12a:{n:'12.7x55mm PS12A',k:'ammo',r:4,cat:'ammo',sub:'步枪弹',p:58,ladder:[[56,120],[60,300]],tr:[55,56,57,58,59,58,58]},
- m855:{n:'5.56x45mm M855',k:'ammo',r:2,cat:'ammo',sub:'步枪弹',p:9,ladder:[[9,800],[10,1200]],tr:[9,9,9,10,9,9,9]},
- ps762:{n:'7.62x39mm PS',k:'ammo',r:2,cat:'ammo',sub:'步枪弹',p:11,ladder:[[11,500],[12,900]],tr:[11,11,12,11,11,11,11]},
- bp545:{n:'5.45x39mm BP',k:'ammo',r:3,cat:'ammo',sub:'步枪弹',p:21,ladder:[[21,300]],tr:[20,20,21,21,22,21,21]},
- ap63:{n:'9x19mm AP6.3',k:'ammo',r:3,cat:'ammo',sub:'手枪弹',p:16,ladder:[[16,400],[17,600]],tr:[15,16,16,16,17,16,16]},
- acp45:{n:'.45 ACP FMJ',k:'ammo',r:1,cat:'ammo',sub:'手枪弹',p:6,ladder:[[6,2000]],tr:[6,6,6,6,6,6,6]},
- slug12:{n:'12 Gauge 独头弹',k:'ammo',r:2,cat:'ammo',sub:'霰弹',p:14,ladder:[],tr:[14,14,15,14,14,14,14]},
- m80:{n:'7.62x51mm M80',k:'ammo',r:3,cat:'ammo',sub:'步枪弹',p:24,ladder:[[24,200],[26,300]],tr:[23,24,24,25,24,24,24]},
- blk300:{n:'.300 BLK',k:'ammo',r:4,cat:'ammo',sub:'步枪弹',p:38,ladder:[],tr:[37,38,38,39,38,38,38]},
- ss190:{n:'5.7x28mm SS190',k:'ammo',r:4,cat:'ammo',sub:'手枪弹',p:41,ladder:[],tr:[40,41,41,42,41,41,41]},
- fmj46:{n:'4.6x30mm FMJ',k:'ammo',r:2,cat:'ammo',sub:'手枪弹',p:12,ladder:[[12,600]],tr:[12,12,12,12,12,12,12]},
- helmet:{n:'DICH-1 战术头盔',k:'helmet',r:4,cat:'gear',sub:'头盔',p:48000,ladder:[[47500,1],[48800,2]],tr:[50000,49500,49000,48600,48200,48100,48000]},
- vest:{n:'HMP 特勤防弹衣',k:'vest',r:4,cat:'gear',sub:'护甲',p:62000,ladder:[[61800,2],[63500,1]],tr:[60000,60500,61000,61500,62000,62200,62000]},
- m4:{n:'M4A1 突击步枪',k:'rifle',r:3,cat:'gun',sub:'步枪',p:98000,ladder:[[97000,2],[99500,3]],tr:[101000,100000,99000,98500,98000,98200,98000]},
- scope:{n:'4 倍组合瞄具',k:'scope',r:3,cat:'att',sub:'瞄准器',p:15500,ladder:[[15200,3],[15900,2]],tr:[15000,15200,15300,15400,15500,15600,15500]},
- grip:{n:'垂直前握把',k:'grip',r:2,cat:'att',sub:'前握把',p:3200,ladder:[[3150,6],[3300,4]],tr:[3300,3280,3250,3220,3200,3210,3200]},
- card:{n:'零号大坝 · 行政楼门卡',k:'card',r:5,cat:'card',sub:'门卡',p:88000,ladder:[[87500,1]],tr:[80000,82000,84000,86000,87000,88500,88000]},
+ material:{n:'通用建材',k:'box',r:2,cat:'collect',sub:'工具材料',p:42,ladder:[[40,2],[41,5],[52,10],[59,1],[60,1],[64,3]],bindBuy:true},
+ relay:{n:'继电器',k:'chip',r:2,cat:'collect',sub:'电子产品',p:960,ladder:[[930,3],[955,6],[990,4],[1040,8]]},
+ intel:{n:'情报记录仪',k:'chip',r:3,cat:'collect',sub:'资料情报',p:1880,ladder:[[1850,2],[1900,4],[1990,3]]},
+ lcd:{n:'LCD 屏幕',k:'chip',r:3,cat:'collect',sub:'电子产品',p:2350,ladder:[[2290,1],[2380,5],[2460,2]]},
+ gs5:{n:'GS5 控制器',k:'chip',r:4,cat:'collect',sub:'电子产品',p:4120,ladder:[[4080,2],[4150,3],[4300,6]]},
+ uav:{n:'医疗无人机',k:'drone',r:4,cat:'collect',sub:'电子产品',p:6800,ladder:[[6720,1],[6850,2],[7100,4]]},
+ milintel:{n:'军事情报',k:'doc',r:4,cat:'collect',sub:'资料情报',p:5300,ladder:[[5250,2],[5400,3]]},
+ spypen:{n:'间谍笔',k:'pen',r:3,cat:'collect',sub:'资料情报',p:2780,ladder:[[2750,4],[2820,2]]},
+ battery:{n:'EV 电池',k:'battery',r:5,cat:'collect',sub:'能源燃料',p:18600,ladder:[[18400,1],[18900,2],[19500,1]]},
+ crest:{n:'金质徽章',k:'crest',r:5,cat:'collect',sub:'工艺收藏',p:22400,ladder:[]},
+ fuel:{n:'燃油',k:'fuel',r:2,cat:'cons',sub:'能源燃料',p:310,ladder:[[300,12],[315,20],[330,9]]},
+ medkit:{n:'战地医疗包',k:'med',r:2,cat:'cons',sub:'医疗用品',p:1200,ladder:[[1180,8],[1220,14]]},
+ adren:{n:'肾上腺素针剂',k:'syringe',r:3,cat:'cons',sub:'针剂',p:2600,ladder:[[2560,3],[2640,6]]},
+ jhp:{n:'.357 Magnum JHP',k:'ammo',r:3,cat:'ammo',sub:'手枪弹',p:18,ladder:[[17,600],[18,900],[20,1500]]},
+ snake:{n:'.357 Magnum Snake Shot',k:'ammo',r:4,cat:'ammo',sub:'手枪弹',p:32,ladder:[[31,300],[33,420]]},
+ flech:{n:'12 Gauge 箭形弹',k:'shell',r:3,cat:'ammo',sub:'霰弹',p:24,ladder:[[23,240],[25,500]]},
+ ps12a:{n:'12.7x55mm PS12A',k:'ammo',r:4,cat:'ammo',sub:'步枪弹',p:58,ladder:[[56,120],[60,300]]},
+ m855:{n:'5.56x45mm M855',k:'ammo',r:2,cat:'ammo',sub:'步枪弹',p:9,ladder:[[9,800],[10,1200]]},
+ ps762:{n:'7.62x39mm PS',k:'ammo',r:2,cat:'ammo',sub:'步枪弹',p:11,ladder:[[11,500],[12,900]]},
+ bp545:{n:'5.45x39mm BP',k:'ammo',r:3,cat:'ammo',sub:'步枪弹',p:21,ladder:[[21,300]]},
+ ap63:{n:'9x19mm AP6.3',k:'ammo',r:3,cat:'ammo',sub:'手枪弹',p:16,ladder:[[16,400],[17,600]]},
+ acp45:{n:'.45 ACP FMJ',k:'ammo',r:1,cat:'ammo',sub:'手枪弹',p:6,ladder:[[6,2000]]},
+ slug12:{n:'12 Gauge 独头弹',k:'ammo',r:2,cat:'ammo',sub:'霰弹',p:14,ladder:[]},
+ m80:{n:'7.62x51mm M80',k:'ammo',r:3,cat:'ammo',sub:'步枪弹',p:24,ladder:[[24,200],[26,300]]},
+ blk300:{n:'.300 BLK',k:'ammo',r:4,cat:'ammo',sub:'步枪弹',p:38,ladder:[]},
+ ss190:{n:'5.7x28mm SS190',k:'ammo',r:4,cat:'ammo',sub:'手枪弹',p:41,ladder:[]},
+ fmj46:{n:'4.6x30mm FMJ',k:'ammo',r:2,cat:'ammo',sub:'手枪弹',p:12,ladder:[[12,600]]},
+ helmet:{n:'DICH-1 战术头盔',k:'helmet',dur:1,r:4,cat:'gear',sub:'头盔',p:48000,ladder:[[47500,1,'破损'],[48800,2,'全新']]},
+ vest:{n:'HMP 特勤防弹衣',k:'vest',dur:1,r:4,cat:'gear',sub:'护甲',p:62000,ladder:[[61800,2,'几乎全新'],[63500,1,'全新']]},
+ m4:{n:'M4A1 突击步枪',k:'rifle',dur:1,r:3,cat:'gun',sub:'步枪',p:98000,ladder:[[97000,2],[99500,3]]},
+ scope:{n:'4 倍组合瞄具',k:'scope',r:3,cat:'att',sub:'瞄准器',p:15500,ladder:[[15200,3],[15900,2]]},
+ grip:{n:'垂直前握把',k:'grip',r:2,cat:'att',sub:'前握把',p:3200,ladder:[[3150,6],[3300,4]]},
+ card:{n:'零号大坝 · 行政楼门卡',k:'card',r:5,cat:'card',sub:'门卡',p:88000,ladder:[[87500,1]]},
 };
+
+/* ===== 物品属性与描述（示例数据，非真实配置）：买入页“属性与描述”用 ===== */
+const ITEM_INFO={
+ material:{a:[['堆叠上限','10'],['占用','1 格 / 10 件']],d:'常见的施工与维修材料，特勤局升级和生产会大量消耗。'},
+ relay:{a:[['堆叠上限','10'],['电子元件','是']],d:'基础电子元件，设施升级和科技生产常用。'},
+ intel:{a:[['堆叠上限','10'],['类型','资料']],d:'记录了行动情报的存储设备，可用于指挥中心升级。'},
+ lcd:{a:[['堆叠上限','10'],['类型','电子产品']],d:'完好的显示屏，科技设施生产瞄具时消耗。'},
+ milintel:{a:[['堆叠上限','10'],['类型','资料']],d:'标有军方密级的文件，指挥中心升级所需。'},
+ battery:{a:[['堆叠上限','10'],['容量','高']],d:'大容量储能电池，高等级设施升级所需。'},
+ fuel:{a:[['堆叠上限','5'],['类型','消耗品']],d:'工作台和制药台生产时会消耗。'},
+ medkit:{a:[['堆叠上限','5'],['恢复','快速']],d:'战场急救用品，制药台产出，也可继续合成针剂。'},
+ adren:{a:[['堆叠上限','5'],['效果','短时提升']],d:'战斗中使用的强化针剂。'},
+ jhp:{a:[['口径','.357 Magnum'],['堆叠上限','500'],['特性','空尖弹，杀伤高、穿透低']],d:'手枪弹药。'},
+ helmet:{a:[['防护等级','4'],['耐久上限','100'],['占用','1 格']],d:'中等重量的战术头盔，耐久会随受击下降。'},
+ vest:{a:[['防护等级','4'],['耐久上限','100'],['占用','1 格']],d:'特勤人员配发的防弹衣。'},
+ m4:{a:[['射速','800 发/分'],['耐久上限','100'],['配件位','5']],d:'通用突击步枪，可安装多种配件。'},
+ scope:{a:[['倍率','4x'],['安装位','上导轨']],d:'4 倍组合瞄具，适合中距离射击。'},
+ grip:{a:[['后坐力','−8%'],['安装位','下导轨']],d:'垂直前握把。'},
+ card:{a:[['用途','解锁区域'],['占用','1 格']],d:'进入特定区域所需的门卡。'},
+};
+const CAT_INFO={collect:[['类型','收集品'],['堆叠上限','10']],cons:[['类型','消耗品'],['堆叠上限','5']],ammo:[['类型','弹药'],['堆叠上限','500']],gear:[['类型','装备'],['耐久上限','100']],gun:[['类型','枪械'],['耐久上限','100']],att:[['类型','配件'],['占用','1 格']],card:[['类型','门卡'],['占用','1 格']]};
+function itemAttrs(id){const i=ITEM_INFO[id];return (i&&i.a)||CAT_INFO[ITEMS[id].cat]||[]}
+function itemDesc(id){const i=ITEM_INFO[id];return (i&&i.d)||'示例描述：这里显示物品的正式说明。'}
+/* 耐久分档：全新 ≥95，几乎全新 ≥60，其余破损 */
+function durCls(v){return v>=95?'全新':v>=60?'几乎全新':'破损'}
 
 const RC=['','var(--r1)','var(--r2)','var(--r3)','var(--r4)','var(--r5)','var(--r6)'];
 const RN=['','普通','优良','精良','卓越','传说','至臻'];
 const STACK={ammo:500,collect:10,cons:5,gear:1,gun:1,att:1,card:1};
 const SAMPLES_DEFAULT=12;
-const CATS=[['fav','关注','star'],['recent','最近购买','clock'],['gun','枪械','rifle'],['gear','装备','helmet'],['att','配件','scope'],['ammo','弹药','ammo'],['collect','收集品','box'],['cons','消耗品','med'],['card','门卡','card']];
+const CATS=[['fav','关注','star'],['recent','最近购买','clock'],['all','全部商品','box'],['gun','枪械','rifle'],['gear','装备','helmet'],['att','配件','scope'],['ammo','弹药','ammo'],['collect','收集品','box'],['cons','消耗品','med'],['card','门卡','card']];
 /* 设施定义：up[L] = 升到 L 级的需求 */
 const FACDEF={
  tech:{n:'技术中心',g:'prod',ic:'chip',max:3,desc:'加工装备配件',prod:true,
@@ -700,10 +787,10 @@ const RECIPES={
 };
 /* ===== 预设 ===== */
 function presetDemo(T){const H=3600e3,M=60e3;return {
- v:3,preset:'demo',clockOff:0,
+ v:4,preset:'demo',clockOff:0,
  player:{lv:15,xp:[1200,3000],coins:24600},
  otherCells:55,capBase:234,
- stash:{material:{c:6,b:2},intel:{c:1,b:0},milintel:{c:1,b:0},spypen:{c:1,b:0},fuel:{c:4,b:0},jhp:{c:120,b:0},medkit:{c:3,b:3},helmet:{c:1,b:0},battery:{c:1,b:0},lcd:{c:1,b:0},grip:{c:2,b:0},adren:{c:1,b:0}},
+ stash:{material:{c:6,b:2},intel:{c:1,b:0},milintel:{c:1,b:0},spypen:{c:1,b:0},fuel:{c:4,b:0},jhp:{c:120,b:0},medkit:{c:3,b:3},helmet:{c:2,b:0,d:[100,63]},m4:{c:1,b:0,d:[91]},battery:{c:1,b:0},lcd:{c:1,b:0},grip:{c:2,b:0},adren:{c:1,b:0}},
  fac:{
   tech:{lv:0,seen:0,sub:{},build:null,prod:null},
   work:{lv:1,seen:1,sub:{},build:null,prod:{recipe:'snake',start:T-26200e3,end:T+40*M}},
@@ -716,10 +803,10 @@ function presetDemo(T){const H=3600e3,M=60e3;return {
   coll:{lv:0,seen:0,sub:{},build:null,prod:null},
  },
  listings:[
-  {id:1,item:'material',qty:1,sold:1,price:42,deposit:1,gross:42,fee:4,claimable:38,status:'sold',listedAt:T-30*H,end:T+18*H},
-  {id:2,item:'spypen',qty:1,sold:0,price:2790,deposit:56,gross:0,fee:0,claimable:0,status:'live',listedAt:T-45*H,end:T+2*H+14*M},
-  {id:3,item:'fuel',qty:2,sold:0,price:318,deposit:13,gross:0,fee:0,claimable:0,status:'expired',listedAt:T-50*H,end:T-2*H},
-  {id:4,item:'jhp',qty:100,sold:40,price:18,deposit:36,gross:720,fee:58,claimable:662,status:'live',listedAt:T-28*H,end:T+20*H},
+  {id:1,item:'material',qty:1,sold:1,price:42,deposit:1,gross:42,fee:4,claimable:38,status:'sold',listedAt:T-30*M,end:T+90e3},
+  {id:2,item:'spypen',qty:1,sold:0,price:2780,deposit:56,gross:0,fee:0,claimable:0,status:'live',listedAt:T-10e3,end:T+110e3},
+  {id:3,item:'fuel',qty:2,sold:0,price:318,deposit:0,refund:13,gross:0,fee:0,claimable:13,status:'expired',listedAt:T-3*M,end:T-M},
+  {id:4,item:'jhp',qty:4,sold:2,price:18,deposit:2,gross:36,fee:3,claimable:33,status:'live',listedAt:T-40e3,end:T+80e3},
  ],
  nextId:10,favs:['material','battery'],recent:['fuel','material'],
  records:{buy:[{at:T-3*H,item:'fuel',qty:3,total:900},{at:T-5*H,item:'material',qty:2,total:81}],sell:[{at:T-26*H,item:'lcd',qty:1,gross:2380,fee:191}]},
@@ -790,7 +877,7 @@ const art=(id,style='')=>{const it=I[id];return `<span class="art" style="--rc:$
 const LSKEY='lasthaul-proto-v3';
 let S=null;            // 持久状态
 const U={screen:'facility',fac:{sel:null,tab:'upgrade',filter:'all',sub:'base',recipe:null,sort:'grp',hideMax:false,order:null},
- mkt:{tab:'buy',cat:'collect',q:'',sq:'',ssort:'def',hideOos:false,saved:null,rar:0,sort:'def',sel:'material',qty:1,ctx:null,stashFilter:'all',selection:[],ladderOpen:false},
+ mkt:{tab:'buy',cat:'collect',sub:'',dur:'',q:'',sq:'',ssort:'def',hideOos:false,saved:null,rar:0,sort:'def',sel:'material',qty:1,ctx:null,stashFilter:'all',selection:[],ladderOpen:false},
  modal:null,drawer:null,anno:false,annoCat:'all',scen:{nextBuy:'ok',quote:'ok',facErr:false,mktErr:false,mktLocked:false,full:false,reach:true},
  settings:{pad:'auto',scale:100,reduce:false,confirm:'hold'},loading:false,quoteErr:false,quotedAt:null,firstFocusDone:false};
 const I=ITEMS;
@@ -800,7 +887,7 @@ function newState(kind){const T=Date.now();const st=kind==='accept'?presetAccept
  if(kind==='accept'){st.market.ladders.material=[[42,3],[44,5]];}
  return st}
 function save(){try{localStorage.setItem(LSKEY,JSON.stringify({S,settings:U.settings}))}catch(e){}}
-function load(){try{const r=JSON.parse(localStorage.getItem(LSKEY)||'null');if(r&&r.S&&r.S.v===3){S=r.S;Object.assign(U.settings,r.settings||{});return true}}catch(e){}return false}
+function load(){try{const r=JSON.parse(localStorage.getItem(LSKEY)||'null');if(r&&r.S&&r.S.v===4){S=r.S;Object.assign(U.settings,r.settings||{});return true}}catch(e){}return false}
 /* ---------- 物品与仓库 ---------- */
 const held=id=>(S.stash[id]||{c:0}).c;
 const boundOf=id=>(S.stash[id]||{b:0}).b;
@@ -811,9 +898,12 @@ function cap(){return S.capBase+(S.fac.storage.lv>=2?18*(S.fac.storage.lv-1):0)}
 function usedCells(stash){return S.otherCells+cellsOf(stash||S.stash)}
 function fits(adds){const t=JSON.parse(JSON.stringify(S.stash));adds.forEach(([id,n])=>{t[id]=t[id]||{c:0,b:0};t[id].c+=n});return usedCells(t)<=cap()}
 function needCells(adds){const t=JSON.parse(JSON.stringify(S.stash));adds.forEach(([id,n])=>{t[id]=t[id]||{c:0,b:0};t[id].c+=n});return usedCells(t)-usedCells()}
-function addStash(id,n,bound){S.stash[id]=S.stash[id]||{c:0,b:0};S.stash[id].c+=n;if(bound)S.stash[id].b+=n}
+function addStash(id,n,bound,durs){S.stash[id]=S.stash[id]||{c:0,b:0};S.stash[id].c+=n;if(bound)S.stash[id].b+=n;if(I[id].dur){const d=S.stash[id].d=S.stash[id].d||[];for(let k=0;k<n;k++)d.push(durs&&durs[k]!=null?durs[k]:100)}}
+/* 带耐久的装备按实例存放：d[i] 是第 i 件的耐久；其余按种类聚合 */
+function stashDur(id){const s=S.stash[id];if(!s||!I[id].dur)return [];s.d=s.d||[];while(s.d.length<s.c)s.d.push(100);s.d.length=s.c;return s.d}
+function takeInst(id,i){const s=S.stash[id];const d=stashDur(id);const v=d.splice(i,1)[0];s.c-=1;if(s.c<=0)delete S.stash[id];return v}
 /* 提交 / 消耗：优先消耗绑定件，返回实际构成 */
-function takeStash(id,n,boundFirst=true){const s=S.stash[id];const fb=boundFirst?Math.min(n,s.b):Math.max(0,n-(s.c-s.b));s.c-=n;s.b-=fb;if(s.c<=0)delete S.stash[id];return {c:n,b:fb}}
+function takeStash(id,n,boundFirst=true){const s=S.stash[id];const fb=boundFirst?Math.min(n,s.b):Math.max(0,n-(s.c-s.b));s.c-=n;s.b-=fb;if(s.d)s.d.length=Math.max(0,s.c);if(s.c<=0)delete S.stash[id];return {c:n,b:fb}}
 /* ---------- 设施 ---------- */
 const FD=id=>FACDEF[id], FS=id=>S.fac[id];
 function upInfo(id){const f=FS(id);if(f.lv>=FD(id).max)return null;const u=upDef(id,f.lv+1);if(S.preset==='accept'&&id==='command'&&f.lv===1)return {...u,req:[{t:'lv',need:5}],cost:S.accCmdCost,time:S.accCmdTime};return u}
@@ -872,21 +962,36 @@ const L=id=>S.market.ladders[id]||[];
 const lowest=id=>{const l=L(id).find(x=>x[1]>0);return l?l[0]:null};
 const offers=id=>L(id).reduce((a,x)=>a+x[1],0);
 const samples=id=>S.market.samples[id]!=null?S.market.samples[id]:(id==='crest'?0:SAMPLES_DEFAULT);
+/* 参考价口径：最近 N 笔成交（N≤50）按件数加权取整；这里只用“笔数”和“件数”来写文案 */
+const sampleUnits=id=>Math.round(samples(id)*({ammo:80,cons:3,collect:2.5}[I[id].cat]||1));
 const refPrice=id=>I[id].p;
-function chg(id){const t=I[id].tr;return (t[6]-t[5])/t[5]*100}
 function alloc(id,qty){const out=[];let left=qty;for(const [p,c] of L(id)){const t=Math.min(left,c);out.push(t);left-=t}return {a:out,short:left}}
 function costOf(id,qty){const {a}=alloc(id,qty);return a.reduce((s,t,i)=>s+t*L(id)[i][0],0)}
 function buyLimit(id){let n=0,cost=0;const tot=offers(id);let byCoin=0;for(const [p,c] of L(id)){for(let i=0;i<c;i++){if(cost+p>S.player.coins)break;cost+=p;byCoin++}if(cost+p>S.player.coins)break}
  let bySpace=0;for(let q=1;q<=tot;q++){if(fits([[id,q]]))bySpace=q;else break}
- return {max:Math.min(tot,byCoin,bySpace),tot,byCoin,bySpace}}
-const bounds=id=>({min:Math.ceil(refPrice(id)*.5),max:Math.floor(refPrice(id)*2),warn:refPrice(id)*.8,step:Math.max(1,Math.round(refPrice(id)*.01))});
-/* ---------- 费用口径（定稿：保证金现扣不退；手续费按累计成交额向上取整，逐次扣差额） ---------- */
+ const byCap=BUY_CAP;return {max:Math.min(tot,byCoin,bySpace,byCap),tot,byCoin,bySpace,byCap}}
+/* 单次购买上限：源码配置 maxQuantity（试玩包 10）【需后端】 */
+const BUY_CAP=10;
+/* 价档：参考价 ×（75%–125%），每档 2.5%（≥2%，共 ≤21 档）。范围取源码配置文档 v2.26；build #39 截图是 50%–200%，两者冲突【需后端】；步长 ListingPriceStepBps 数值未知【需后端】 */
+const PRICE_LO=.75,PRICE_HI=1.25,PRICE_STEP=.025;
+function tiersOf(id){const r=refPrice(id),out=[];const a=Math.round((PRICE_LO-1)/PRICE_STEP),b=Math.round((PRICE_HI-1)/PRICE_STEP);for(let i=a;i<=b;i++){const p=Math.max(1,Math.round(r*(1+i*PRICE_STEP)));if(!out.length||out[out.length-1]!==p)out.push(p)}return out}
+function tierIdx(id,price){const t=tiersOf(id);let bi=0,bd=1e18;t.forEach((p,i)=>{const d=Math.abs(p-price);if(d<bd){bd=d;bi=i}});return bi}
+const nearTier=(id,price)=>tiersOf(id)[tierIdx(id,price)];
+const refIdx=id=>tierIdx(id,refPrice(id));
+const pctVsRef=(id,price)=>Math.round((price/refPrice(id)-1)*100);
+const bounds=id=>{const t=tiersOf(id);return {min:t[0],max:t[t.length-1],warn:refPrice(id)*.8,tiers:t}};
+/* 贴最低价：不高于当前最低价的最高一档；最低价低于范围下限时取下限 */
+function snapLowest(id){const lo=lowest(id),t=tiersOf(id);if(lo==null)return null;let best=t[0];for(const p of t)if(p<=lo)best=p;return best}
+/* ---------- 费用口径（用户 2026-12-04 定：保证金 = 成交额 2%，上架时预扣；成交部分转为费用，挂牌到期未售部分退还，主动下架不退；手续费按累计成交额向上取整，逐次扣差额） ---------- */
 const depositOf=gross=>Math.ceil(gross*.02);
 const feeCum=gross=>Math.ceil(gross*.08);
 function bill(price,qty){const gross=price*qty,deposit=depositOf(gross),fee=feeCum(gross),receive=gross-fee;return {gross,deposit,fee,receive,net:receive-deposit}}
 const recyclePrice=id=>Math.floor(refPrice(id)*.45);
 function slotMax(){return SLOTS_BY_CMD[FS('command').lv]||5}
-const slotsUsed=()=>S.listings.length;
+/* 每件占 1 个售位（原设计）：在售和到期未领回的物品都占位 */
+const slotsUsed=()=>S.listings.filter(l=>l.status==='live'||l.status==='expired').reduce((a,l)=>a+l.qty-l.sold,0);
+const LIST_MS=120000; /* 原型挂牌 2 分钟（方便测试）；正式版 24 小时 */
+function expireListing(l){if(!l||l.status!=='live')return;l.status='expired';l.end=now();const used=Math.ceil(l.deposit*(l.sold/l.qty)),refund=Math.max(0,l.deposit-used);l.refund=(l.refund||0)+refund;l.claimable+=refund;l.deposit=used;if(refund)msg(`${I[l.item].n} 挂牌到期 · 退还保证金 ${fmt(refund)}`)}
 const claimableTotal=()=>S.listings.reduce((a,l)=>a+l.claimable,0);
 /* ---------- 写操作：先完整校验，再改状态 ---------- */
 function rid(){return 'r'+Math.random().toString(36).slice(2,9)}
@@ -906,10 +1011,10 @@ const OP={
   const sc=U.scen.nextBuy;
   if(sc==='up'){L(id).forEach(t=>t[0]=Math.ceil(t[0]*11/10));U.scen.nextBuy='ok'}
   if(sc==='partial'){let left=Math.max(1,Math.floor(qty/2));const l=L(id);let rm=offers(id)-left;for(const t of l){const k=Math.min(rm,t[1]);t[1]-=k;rm-=k}S.market.ladders[id]=l.filter(t=>t[1]>0);U.scen.nextBuy='ok'}
-  if(sc==='soldout'){S.market.ladders[id]=[];U.scen.nextBuy='ok';return {ok:false,code:'soldout',why:'已全部售出，已按最新报价刷新'}}
+  if(sc==='soldout'){S.market.ladders[id]=[];U.scen.nextBuy='ok';return {ok:false,code:'soldout',why:'已全部售出，已按最新价格刷新'}}
   if(sc==='full'){U.scen.nextBuy='ok';return {ok:false,code:'space',why:`仓库空间不足（需 ${needCells([[id,qty]])} 格）`}}
-  const {a,short}=alloc(id,qty);if(short>0)return {ok:false,code:'qty',avail:offers(id),newTotal:costOf(id,Math.min(qty,offers(id))),why:`在售数量不足：现可买 ${offers(id)} 件（原 ${qty} 件）`};
-  const total=costOf(id,qty);if(total>maxTotal)return {ok:false,code:'price',newTotal:total,why:`报价已变化：最高应付 ${fmt(maxTotal)} → ${fmt(total)}`};
+  const {a,short}=alloc(id,qty);if(short>0)return {ok:false,code:'qty',avail:offers(id),newTotal:costOf(id,Math.min(qty,offers(id))),why:`在售数量不足：现在只能买 ${offers(id)} 件（原来要 ${qty} 件）`};
+  const total=costOf(id,qty);if(total>maxTotal)return {ok:false,code:'price',newTotal:total,why:`价格已变化：原先最多支付 ${fmt(maxTotal)}，现在要 ${fmt(total)}`};
   if(total>S.player.coins)return {ok:false,code:'coins',why:`基地币不足：还差 ${fmt(total-S.player.coins)}`};
   if(!fits([[id,qty]]))return {ok:false,code:'space',why:`仓库空间不足（需 ${needCells([[id,qty]])} 格，剩 ${cap()-usedCells()} 格）`};
   S.player.coins-=total;a.forEach((n,i)=>L(id)[i][1]-=n);S.market.ladders[id]=L(id).filter(t=>t[1]>0);addStash(id,qty,!!I[id].bindBuy);
@@ -923,27 +1028,29 @@ const OP={
   if(sc==='soldout'){const id=items[items.length-1][0];S.market.ladders[id]=[];U.scen.nextBuy='ok'}
   for(const [id,n] of items){if(alloc(id,n).short>0)return {ok:false,code:'qty',item:id,why:`${I[id].n} 在售不足（需 ${n}，在售 ${offers(id)}），整单未成交，未扣款`}}
   const per=items.map(([id,n])=>[id,n,costOf(id,n)]),total=per.reduce((s,x)=>s+x[2],0);
-  if(total>maxTotal){const ch=per.filter(([id,n,c])=>true);return {ok:false,code:'price',newTotal:total,per,why:`报价已变化：最高应付 ${fmt(maxTotal)} → ${fmt(total)}`}}
+  if(total>maxTotal){const ch=per.filter(([id,n,c])=>true);return {ok:false,code:'price',newTotal:total,per,why:`价格已变化：原先最多支付 ${fmt(maxTotal)}，现在要 ${fmt(total)}`}}
   if(total>S.player.coins)return {ok:false,code:'coins',why:`基地币不足：还差 ${fmt(total-S.player.coins)}`};
   if(U.scen.full||!fits(items))return {ok:false,code:'space',why:`仓库空间不足（需 ${needCells(items)} 格）`};
   S.player.coins-=total;items.forEach(([id,n])=>{const {a}=alloc(id,n);a.forEach((k,i)=>L(id)[i][1]-=k);S.market.ladders[id]=L(id).filter(t=>t[1]>0);addStash(id,n,!!I[id].bindBuy);S.records.buy.unshift({at:now(),item:id,qty:n,total:costOf.length?per.find(x=>x[0]===id)[2]:0})});
   const res={ok:true,total,items};S.reqDone[reqId]=res;return res},
- list(id,qty,price,fromLid){const b=bounds(id);if(price<b.min||price>b.max)return {ok:false,why:`单价需在 ${fmt(b.min)}–${fmt(b.max)} 之间`};
-  if(!fromLid){if(slotsUsed()>=slotMax())return {ok:false,why:'售位已满'};if(qty<1||qty>sellable(id))return {ok:false,why:'可上架数量不足'}}
-  const dp=depositOf(price*qty);if(S.player.coins<dp)return {ok:false,why:`余额不足以支付保证金（需 ${fmt(dp)}）`};
-  S.player.coins-=dp;S.records.dep=S.records.dep||[];S.records.dep.unshift({at:now(),item:id,qty,dep:dp,re:!!fromLid});
-  if(fromLid){const l=S.listings.find(x=>x.id===fromLid);Object.assign(l,{price,qty:l.sold+qty,deposit:l.deposit+dp,status:'live',listedAt:now(),end:now()+48*3600e3});return {ok:true,dp,l}}
-  takeStash(id,qty,false);const l={id:S.nextId++,item:id,qty,sold:0,price,deposit:dp,gross:0,fee:0,claimable:0,status:'live',listedAt:now(),end:now()+48*3600e3};S.listings.push(l);return {ok:true,dp,l}},
+  list(id,qty,price,fromLid,inst){const b=bounds(id);if(!b.tiers.includes(price))return {ok:false,why:(price<b.min||price>b.max)?`单价需在 ${fmt(b.min)}–${fmt(b.max)} 之间`:'单价只能选价档上的价格'};
+   if(!fromLid){if(inst!=null){qty=1;const s0=S.stash[id];if(!s0||inst>=s0.c||inst<s0.b)return {ok:false,why:'这件物品不能上架'}}else if(qty<1||qty>sellable(id))return {ok:false,why:'可上架数量不足'};
+    if(slotsUsed()+qty>slotMax())return {ok:false,why:`售位不足：每件占 1 个售位，还剩 ${Math.max(0,slotMax()-slotsUsed())} 个`}}
+   const dp=depositOf(price*qty);if(S.player.coins<dp)return {ok:false,why:`余额不足以支付保证金（需 ${fmt(dp)}）`};
+   S.player.coins-=dp;
+   if(fromLid){const l=S.listings.find(x=>x.id===fromLid);Object.assign(l,{price,qty:l.sold+qty,deposit:l.deposit+dp,status:'live',listedAt:now(),end:now()+LIST_MS});return {ok:true,dp,l}}
+   let d=null;if(inst!=null)d=[takeInst(id,inst)];else takeStash(id,qty,false);
+   const l={id:S.nextId++,item:id,qty,sold:0,price,deposit:dp,gross:0,fee:0,claimable:0,status:'live',listedAt:now(),end:now()+LIST_MS};if(d)l.d=d;S.listings.push(l);return {ok:true,dp,l}},
  fill(lid,n){const l=S.listings.find(x=>x.id===lid);if(!l||l.status!=='live')return {ok:false};n=Math.min(n,l.qty-l.sold);if(n<1)return {ok:false};
   l.sold+=n;l.gross+=n*l.price;const f=feeCum(l.gross)-l.fee;l.fee+=f;l.claimable+=n*l.price-f;l.ug=(l.ug||0)+n*l.price;l.uf=(l.uf||0)+f;if(l.sold>=l.qty)l.status='sold';
   S.records.sell.unshift({at:now(),item:l.item,qty:n,gross:n*l.price,fee:f});msg(`${I[l.item].n} 成交 ${n} 件 · 可领 ${fmt(n*l.price-f)}`);return {ok:true,n,fee:f}},
- claim(lid){const l=S.listings.find(x=>x.id===lid);if(!l||!l.claimable)return {ok:false};const c=l.claimable;S.player.coins+=c;l.claimable=0;l.ug=0;l.uf=0;if(['sold','closed'].includes(l.status))S.listings=S.listings.filter(x=>x!==l);return {ok:true,c}},
+ claim(lid){const l=S.listings.find(x=>x.id===lid);if(!l||!l.claimable)return {ok:false};const c=l.claimable;S.player.coins+=c;l.claimable=0;l.refund=0;l.ug=0;l.uf=0;if(['sold','closed'].includes(l.status))S.listings=S.listings.filter(x=>x!==l);return {ok:true,c}},
  claimAll(){let c=0,n=0;[...S.listings].forEach(l=>{if(l.claimable){c+=OP.claim(l.id).c;n++}});return {ok:n>0,c,n}},
  delist(lid){const l=S.listings.find(x=>x.id===lid);const left=l.qty-l.sold;if(U.scen.full||!fits([[l.item,left]]))return {ok:false,why:`仓库空间不足（需 ${Math.max(1,needCells([[l.item,left]]))} 格，剩 ${Math.max(0,cap()-usedCells())} 格），挂单保持在售`};
-  addStash(l.item,left,false);if(l.claimable){l.status='closed';l.qty=l.sold}else S.listings=S.listings.filter(x=>x!==l);return {ok:true,left}},
- reclaim(lid){const l=S.listings.find(x=>x.id===lid);const left=l.qty-l.sold;if(U.scen.full||!fits([[l.item,left]]))return {ok:false,why:'仓库空间不足，物品保留在挂单中'};addStash(l.item,left,false);if(l.claimable){l.status='closed';l.qty=l.sold}else S.listings=S.listings.filter(x=>x!==l);return {ok:true,left}},
- expire(lid){const l=S.listings.find(x=>x.id===lid);if(l&&l.status==='live'){l.status='expired';l.end=now()}},
- tickListings(){S.listings.forEach(l=>{if(l.status==='live'&&now()>=l.end)l.status='expired'})},
+  addStash(l.item,left,false,l.d);if(l.claimable){l.status='closed';l.qty=l.sold}else S.listings=S.listings.filter(x=>x!==l);return {ok:true,left}},
+ reclaim(lid){const l=S.listings.find(x=>x.id===lid);const left=l.qty-l.sold;if(U.scen.full||!fits([[l.item,left]]))return {ok:false,why:'仓库空间不足，物品保留在挂单中'};addStash(l.item,left,false,l.d);if(l.claimable){l.status='closed';l.qty=l.sold}else S.listings=S.listings.filter(x=>x!==l);return {ok:true,left}},
+ expire(lid){expireListing(S.listings.find(x=>x.id===lid))},
+ tickListings(){S.listings.forEach(l=>{if(l.status==='live'&&now()>=l.end)expireListing(l)})},
  recycle(ids){let c=0,n=0;for(const id of ids){const s=S.stash[id];if(!s)continue;c+=recyclePrice(id)*s.c;n+=s.c;delete S.stash[id]}S.player.coins+=c;return {ok:true,c,n}},
 };
 /* ---------- 经济自测：每条在独立副本上跑 ---------- */
@@ -952,10 +1059,17 @@ function selfTest(){const keep=S,keepScen={...U.scen};const out=[];
  run('42×1 上架→成交→领取（验收 42→37）',()=>{S.stash.material={c:1,b:0};const a=S.player.coins;OP.list('material',1,42);const w1=S.player.coins;const l=S.listings[0];OP.fill(l.id,1);const cl=l.claimable;OP.claim(l.id);return [a-w1,cl,S.player.coins-a,S.listings.length]},[1,38,37,0]);
  run('42×3 分三次成交：费 4/3/4，可领 115，净增 112',()=>{S.stash.material={c:3,b:0};const a=S.player.coins;OP.list('material',3,42);const l=S.listings[0];const f=[];for(let i=0;i<3;i++){f.push(OP.fill(l.id,1).fee)}const cl=l.claimable;OP.claim(l.id);return [l.deposit,f,cl,S.player.coins-a]},[3,[4,3,4],115,112]);
  run('42×3 成交 1 件→领 38→下架余 2',()=>{S.stash.material={c:3,b:0};const a=S.player.coins;OP.list('material',3,42);const l=S.listings[0];OP.fill(l.id,1);OP.claim(l.id);OP.delist(l.id);return [S.player.coins-a,held('material'),S.listings.length]},[35,2,0]);
- run('到期→原位重新上架再收保证金→成交领取',()=>{S.stash.material={c:1,b:0};const a=S.player.coins;OP.list('material',1,42);const l=S.listings[0];OP.expire(l.id);OP.list('material',1,42,l.id);OP.fill(l.id,1);OP.claim(l.id);return [S.player.coins-a,S.listings.length]},[36,0]);
+ run('到期退还保证金→原位重新上架再收→成交领取（净增 37）',()=>{S.stash.material={c:1,b:0};const a=S.player.coins;OP.list('material',1,42);const l=S.listings[0];OP.expire(l.id);OP.list('material',1,42,l.id);OP.fill(l.id,1);OP.claim(l.id);return [S.player.coins-a,S.listings.length]},[37,0]);
+  run('到期未售：保证金退还（42×1，领取后净增 0）',()=>{S.stash.material={c:1,b:0};const a=S.player.coins;OP.list('material',1,42);const l=S.listings[0];OP.expire(l.id);const cl=l.claimable,rf=l.refund;OP.claim(l.id);return [cl,rf,S.player.coins-a,S.listings.length]},[1,1,0,1]);
+  run('主动下架：保证金不退，物品回仓',()=>{S.stash.material={c:1,b:0};const a=S.player.coins;OP.list('material',1,42);const l=S.listings[0];OP.delist(l.id);return [S.player.coins-a,held('material'),S.listings.length]},[-1,1,0]);
+  run('42×3 成交 1 件后到期：成交的 1 件保证金转费用，其余 2 件退还',()=>{S.stash.material={c:3,b:0};const a=S.player.coins;OP.list('material',3,42);const l=S.listings[0];OP.fill(l.id,1);OP.expire(l.id);const rf=l.refund,cl=l.claimable;OP.claim(l.id);return [rf,cl,S.player.coins-a]},[2,40,37]);
+  run('每件占 1 个售位：3 件 + 5 件超出 7 个，再上 4 件刚好满',()=>{S.stash.material={c:12,b:0};return [OP.list('material',3,42).ok,OP.list('material',5,42).ok,slotsUsed(),OP.list('material',4,42).ok,slotsUsed()]},[true,false,3,true,7]);
+  run('价格只能落在价档上（98,100 不是价档，100,450 是）',()=>{S.stash.m4={c:2,b:0,d:[100,100]};return [OP.list('m4',1,98100,null,0).ok,OP.list('m4',1,100450,null,0).ok]},[false,true]);
+  run('单次购买上限 10 件',()=>[buyLimit('jhp').max,buyLimit('jhp').byCap],[10,10]);
+  run('带耐久的装备按实例上架，下架后耐久还在',()=>{S.stash.helmet={c:2,b:0,d:[100,63]};OP.list('helmet',1,48000,null,1);const l=S.listings[0];const dl=l.d.slice();OP.delist(l.id);return [dl,held('helmet'),S.stash.helmet.d]},[[63],2,[100,63]]);
  run('整单补齐跨价档：建材 3 + 继电器 1 = 1,051',()=>{const r=OP.refill('storage',[['material',3],['relay',1]],1051,'t1');return [r.ok,r.total,128450-S.player.coins,held('material'),boundOf('material'),held('relay')]},[true,1051,1051,3,3,1]);
  run('补齐中一项售罄：整单不成交、不扣款',()=>{S.market.ladders.relay=[];const r=OP.refill('storage',[['material',3],['relay',1]],1051,'t2');return [r.ok,r.code,S.player.coins,held('material'),offers('material')]},[false,'qty',128450,0,22]);
- run('报价上涨：旧授权失败，资产不变',()=>{U.scen.nextBuy='up';const r=OP.buy('relay',1,930,'t3');return [r.ok,r.code,r.newTotal,S.player.coins,held('relay')]},[false,'price',1023,128450,0]);
+ run('价格上涨：旧授权失败，资产不变',()=>{U.scen.nextBuy='up';const r=OP.buy('relay',1,930,'t3');return [r.ok,r.code,r.newTotal,S.player.coins,held('relay')]},[false,'price',1023,128450,0]);
  run('按新价重新授权后成交',()=>{U.scen.nextBuy='up';OP.buy('relay',1,930,'t4a');const r=OP.buy('relay',1,1023,'t4b');return [r.ok,128450-S.player.coins,held('relay')]},[true,1023,1]);
  run('同一 requestId 重试不重复扣款（网络中断后）',()=>{U.scen.nextBuy='network';const r1=OP.buy('relay',1,930,'t5');const r2=OP.buy('relay',1,930,'t5');return [r1.code,r2.ok,!!r2.replay,128450-S.player.coins,held('relay')]},['network',true,true,930,1]);
  run('仓满时领回失败、挂单保留',()=>{S.stash.material={c:1,b:0};OP.list('material',1,42);const l=S.listings[0];OP.expire(l.id);U.scen.full=true;const r=OP.reclaim(l.id);return [r.ok,S.listings.length,held('material')]},[false,1,0]);
@@ -985,22 +1099,27 @@ function itemMatch(q,id){const n=norm(q);if(!n)return '名称';const it=I[id];
 /* 无结果时的“你是不是要找”：按查询里出现在名称/别名中的字符比例打分 */
 function suggestFor(q,pool){const n=norm(q);if(!n)return [];return pool.map(id=>{const hay=norm(I[id].n+' '+(ALIAS[id]||''));let hit=0;for(const ch of new Set(n))if(hay.includes(ch))hit++;return [id,hit/new Set(n).size]}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}
 /* ---------- 交易行购买目录 ---------- */
-const MKT_SORTS=[['def','默认（分类顺序）'],['price','最低价 低→高'],['priced','最低价 高→低'],['chg','今日涨幅'],['rar','品质 高→低']];
+const MKT_SORTS=[['def','默认（分类顺序）'],['price','最低价 低→高'],['priced','最低价 高→低'],['rar','品质 高→低']];
 function mktView(){const m=U.mkt,q=m.q.trim();const how={};
+ if(m.sub&&!(REAL_CAT(m.cat)&&subsOf(m.cat).includes(m.sub)))m.sub='';
+ if(!(m.cat==='gear'&&DUR_SUBS.includes(m.sub)))m.dur='';
  let base=q?Object.keys(I):catIds(m.cat);
  if(q)base=base.filter(id=>{const h=itemMatch(q,id);if(h)how[id]=h;return !!h});
+ else{if(m.sub)base=base.filter(id=>I[id].sub===m.sub);if(m.dur)base=base.filter(id=>L(id).some(t=>t[2]===m.dur))}
  if(m.rar)base=base.filter(id=>I[id].r===m.rar);
  const hidden=m.hideOos?base.filter(id=>lowest(id)==null):[];const ids=base.filter(id=>!hidden.includes(id));
- const so={price:(a,b)=>(lowest(a)??1e12)-(lowest(b)??1e12),priced:(a,b)=>(lowest(b)??-1)-(lowest(a)??-1),chg:(a,b)=>chg(b)-chg(a),rar:(a,b)=>I[b].r-I[a].r}[m.sort];
+ const so={price:(a,b)=>(lowest(a)??1e12)-(lowest(b)??1e12),priced:(a,b)=>(lowest(b)??-1)-(lowest(a)??-1),rar:(a,b)=>I[b].r-I[a].r}[m.sort];
  if(so)ids.sort(so);
- const act=(m.rar?1:0)+(m.hideOos?1:0)+(m.sort!=='def'?1:0);return {ids,hidden,how,act}}
+ const act=(m.rar?1:0)+(!q&&m.dur?1:0)+(m.hideOos?1:0)+(m.sort!=='def'?1:0);return {ids,hidden,how,act}}
 /* ---------- 出售页仓库 ---------- */
 const STASH_SORTS=[['def','默认（仓库顺序）'],['val','参考总价 高→低'],['qty','数量 多→少'],['rar','品质 高→低']];
 function stashView(){const m=U.mkt,q=(m.sq||'').trim();let base=Object.keys(S.stash).filter(id=>S.stash[id].c>0);
  if(q)base=base.filter(id=>itemMatch(q,id));
  const hidden=m.stashFilter==='ok'?base.filter(id=>!sellable(id)):[];const ids=base.filter(id=>!hidden.includes(id));
  const so={val:(a,b)=>refPrice(b)*held(b)-refPrice(a)*held(a),qty:(a,b)=>held(b)-held(a),rar:(a,b)=>I[b].r-I[a].r}[m.ssort||'def'];if(so)ids.sort(so);
- return {ids,hidden}}
+/* 耐久装备每件一格；其余按物品合并一格 */
+ const ents=ids.flatMap(id=>I[id].dur?stashDur(id).map((v,i)=>({id,i,key:id+'#'+i,v})):[{id,key:id}]);
+ return {ids,hidden,ents}}
 /* ---------- 设施列表 ---------- */
 function facView(){const F=U.fac;const pass=id=>{const l=facLabel(id);return F.filter==='all'||(F.filter==='act'&&l.p<=4)||(F.filter==='run'&&(l.p===5||l.p===6||FS(id).build||(prodState(id)&&!prodState(id).done)))||(F.filter==='lock'&&l.p===9)};
  let base=FAC_ORDER.filter(pass);const hidden=F.hideMax?base.filter(id=>!FD(id).prod&&!upInfo(id)&&FS(id).lv<=FS(id).seen):[];
@@ -1035,7 +1154,7 @@ function rcpView(fid){const st=rcpState(fid),f=FS(fid),rs=RECIPES[fid]||[],q=st.
 function chipH(l){return `<span class="chip ${l.cls}">${ic(l.ic)}${l.t}</span>`}
 function todoItems(){const out=[];
  for(const id of FAC_ORDER){const ps=prodState(id);if(ps&&ps.done)out.push({k:'prod',id,t:`${FD(id).n} · ${I[ps.r.out].n} ×${ps.r.n}`,item:ps.r.out})}
- S.listings.filter(l=>l.claimable>0).forEach(l=>out.push({k:'claim',lid:l.id,t:`交易行 · ${I[l.item].n} 成交 ${l.sold} 件`,amt:l.claimable,item:l.item}));
+ S.listings.filter(l=>l.claimable>0).forEach(l=>out.push({k:'claim',lid:l.id,t:`交易行 · ${I[l.item].n} ${l.sold?`成交 ${l.sold} 件`:'没卖出'}${l.refund?`${l.sold?'，':'，'}含退还保证金 ${l.refund}`:''}`,amt:l.claimable,item:l.item}));
  S.listings.filter(l=>l.status==='expired').forEach(l=>out.push({k:'reclaim',lid:l.id,t:`交易行 · ${I[l.item].n} ×${l.qty-l.sold} 已到期`,item:l.item}));
  return out}
 function doneItems(){return FAC_ORDER.filter(id=>FS(id).lv>FS(id).seen&&!FS(id).build)}
@@ -1178,207 +1297,245 @@ function renderProd(id){const d=FD(id),f=FS(id),rs=RECIPES[id]||[];if(!U.fac.rec
   <div class="fd-foot" data-a="F9"><div class="cost"><div class="c"><small>产出</small><b class="num">${r.n}</b></div><div class="c"><small>费用</small><b class="num">${fmt(r.coin)}</b></div>${ps?'':`<div class="c"><small>开工后余额</small><b class="num ${S.player.coins<r.coin?'red':''}">${fmt(S.player.coins-r.coin)}</b></div>`}<div class="c"><small>产线</small><b>${ps?'1/1':'0/1'}</b></div></div><div class="cta"><div style="display:flex;gap:8px">${sec}${cta}</div>${why?`<div class="why ${whyCls}">${mi(whyCls?'warn':'info',14)} ${why}</div>`:''}</div></div>`}
 
 /* ===== 交易行 ===== */
-function chgHtml(v){if(Math.abs(v)<0.05)return '<span class="chg dim">持平</span>';const up=v>0;return `<span class="chg ${up?'red':'green'}">${up?'▲':'▼'}${Math.abs(v).toFixed(1)}%</span>`}
-function catIds(c){if(c==='fav')return S.favs.filter(x=>I[x]);if(c==='recent')return S.recent.filter(x=>I[x]);return Object.keys(I).filter(id=>I[id].cat===c)}
+function catIds(c){if(c==='fav')return S.favs.filter(x=>I[x]);if(c==='recent')return S.recent.filter(x=>I[x]);if(c==='all')return Object.keys(I);return Object.keys(I).filter(id=>I[id].cat===c)}
+const subsOf=c=>[...new Set(catIds(c).map(id=>I[id].sub))];
+const REAL_CAT=c=>!['fav','recent','all'].includes(c);
+const DUR_SUBS=['头盔','护甲'];
 function filtered(){return mktView().ids}
 function ctxBar(){const c=U.mkt.ctx;if(!c)return '';const left=Math.max(0,c.need-(held(c.item)-c.had));
  return `<div class="ctx banner ${left?'info':'gold'}" data-a="M9" role="status">${mi(left?'info':'check',18)}<span class="grow">${left?`正在为 <b>${FD(c.f).n}</b>${c.tab==='prod'?'的生产':'的升级'}补齐 <b>${I[c.item].n}</b> · 还缺 <b class="num">${left}</b> 件${U.mkt.sel===c.item?'，数量已帮你填好':`。当前选中的不是它 <button class="link" data-act="ctxItem" data-k="ctxItem">回到 ${I[c.item].n}</button>`}`:`<b>${I[c.item].n}</b> 已买齐，回到${c.fromModal?'补齐清单继续':FD(c.f).n+(c.tab==='prod'?' 开始生产':' 提交材料')}即可`}</span><button class="btn ${left?'':'primary'}" data-act="ctxBack" data-k="ctxBack" data-hint="Enter:返回">${mi('back',16)}返回 ${c.fromModal?'补齐清单':FD(c.f).n} <span class="kbd">Esc</span></button></div>`}
 function renderMarket(){const m=U.mkt;
- if(U.scen.mktLocked||S.player.lv<S.market.openLv)return `<section class="page"><div class="pagehead"><h1>交易行</h1></div><div class="lockscreen"><div class="panel card" data-a="M10">${mi('lock',40).replace('flex:none','flex:none;color:var(--gold)')}<h2 style="margin:12px 0 4px">交易行将在行动等级 ${S.market.openLv} 开放</h2><p class="muted">当前行动等级 ${Math.min(S.player.lv,S.market.openLv-1)} · 经验 <span class="num">160 / 400</span></p><div style="height:8px;background:#3a5457;border-radius:4px;margin:12px 0 20px"><i style="display:block;width:40%;height:100%;background:var(--mint);border-radius:4px"></i></div><p class="muted" style="text-align:left">开放后可以：<br>· 按低价优先买入其他玩家挂出的物资<br>· 把仓库里的非绑定物品挂单出售<br>· 在特勤局一键补齐升级材料</p><div style="display:flex;gap:8px;justify-content:center;margin-top:16px"><button class="btn primary lg" data-act="oos" data-msg="行动" data-k="lk-go">去完成一次行动</button><button class="btn lg" data-act="go" data-id="facility" data-k="lk-fac">返回特勤局</button></div></div></div></section>`;
+ if(U.scen.mktLocked||S.player.lv<S.market.openLv)return `<section class="page"><div class="pagehead"><h1>交易行</h1></div><div class="lockscreen"><div class="panel card" data-a="M10">${mi('lock',40).replace('flex:none','flex:none;color:var(--gold)')}<h2 style="margin:12px 0 4px">交易行将在行动等级 ${S.market.openLv} 开放</h2><p class="muted">当前行动等级 ${Math.min(S.player.lv,S.market.openLv-1)} · 经验 <span class="num">160 / 400</span></p><div style="height:8px;background:#3a5457;border-radius:4px;margin:12px 0 20px"><i style="display:block;width:40%;height:100%;background:var(--mint);border-radius:4px"></i></div><p class="muted" style="text-align:left">开放后可以：<br>· 买其他玩家挂出的物资，永远先买最便宜的<br>· 把仓库里没有绑定的物品挂出去卖<br>· 在特勤局一键补齐升级材料</p><div style="display:flex;gap:8px;justify-content:center;margin-top:16px"><button class="btn primary lg" data-act="oos" data-msg="行动" data-k="lk-go">去完成一次行动</button><button class="btn lg" data-act="go" data-id="facility" data-k="lk-fac">返回特勤局</button></div></div></div></section>`;
  if(U.scen.mktErr)return `<section class="page"><div class="pagehead"><h1>交易行</h1></div><div class="errpage"><div class="panel card" role="alert" data-a="M15"><div style="color:var(--red)">${mi('warn',40)}</div><h2 style="margin:12px 0 4px">交易行暂时无法连接</h2><p class="muted">你的挂单、待领取收益和仓库物品都不受影响。</p><div style="display:flex;gap:8px;justify-content:center;margin-top:16px"><button class="btn primary lg" data-act="retryMkt" data-k="retry">重试</button><button class="btn lg" data-act="go" data-id="facility" data-k="err-fac">返回特勤局</button></div></div></div></section>`;
  const tabs=[['buy','购买'],['sell','出售'],['rec','交易记录']];const cl=S.listings.filter(l=>l.claimable>0).length;
  return `<section class="page" aria-labelledby="h1mk"><div class="pagehead"><h1 id="h1mk">交易行</h1>
-  <div class="seg" role="tablist" aria-label="交易行分区" data-a="M1">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${m.tab===k}" data-act="mktTab" data-id="${k}" data-k="mt-${k}">${t}${k==='sell'&&cl?` <span class="chip warn" style="height:22px">${cl} 笔可领</span>`:''}</button>`).join('')}</div>
-  <span class="desc">低价优先成交 · 挂单 48 小时</span>
-  <div class="right"><span class="dim" style="font-size:14px">报价更新于 ${clock(U.quotedAt||now())}</span></div></div>
+  <div class="seg" role="tablist" aria-label="交易行分区" data-a="M1">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${m.tab===k}" data-act="mktTab" data-id="${k}" data-k="mt-${k}">${t}${k==='sell'&&cl?` <span class="chip warn" style="height:22px">${cl} 笔可领</span>`:''}</button>`).join('')}<button role="tab" aria-selected="false" aria-disabled="true" class="dis" data-act="oos" data-msg="收藏（收藏室 1 级后开放）" data-k="mt-fav" data-a="M19">收藏</button></div>
+  <span class="desc" data-a="M25">先买最便宜的 · 挂牌 ${LIST_MS/60000} 分钟</span>
+  <div class="right"><span class="dim" style="font-size:14px">价格更新于 ${clock(U.quotedAt||now())}</span>${m.tab!=='rec'?` <button class="link" data-act="refreshQuote" data-k="rfh" data-a="M20">刷新</button>`:''}</div></div>
   ${(()=>{const body=m.tab==='buy'?renderBuy():m.tab==='sell'?renderSell():renderRecords();return ctxBar()+body})()}</section>`}
 function renderBuy(){const m=U.mkt,V=mktView(),ids=V.ids;if(!I[m.sel])m.sel=ids[0]||'material';const keepCtx=false;if(!ids.includes(m.sel)&&ids.length&&!keepCtx){m.sel=ids[0];m.qty=1}const selOut=!ids.includes(m.sel)&&!keepCtx;
- const cards=ids.map(id=>{const it=I[id],lo=lowest(id),fav=S.favs.includes(id),sp=samples(id);return `<div class="icard ${lo==null?'oos':''}" role="button" tabindex="0" data-cell data-act="selItem" data-id="${id}" aria-current="${m.sel===id}" data-k="ic-${id}" data-hint="Enter:查看报价|F:${fav?'取消关注':'关注'}|G:跳到搜索/筛选" aria-label="${it.n}，${RN[it.r]}，${lo==null?'暂无在售':'最低价 '+lo}">
+ const cards=ids.map(id=>{const it=I[id],lo=lowest(id),fav=S.favs.includes(id),poor=lo!=null&&lo>S.player.coins;return `<div class="icard ${lo==null?'oos':''} ${poor?'poor':''}" role="button" tabindex="0" data-cell data-act="selItem" data-id="${id}" aria-current="${m.sel===id}" data-k="ic-${id}" data-hint="Enter:查看价格|F:${fav?'取消关注':'关注'}|G:跳到搜索/筛选" aria-label="${it.n}，${RN[it.r]}，${lo==null?'暂无在售':'最低价 '+lo+(poor?'，基地币不足':'')}">
    <button class="star" tabindex="-1" data-act="fav" data-id="${id}" aria-pressed="${fav}" aria-label="${fav?'取消关注':'关注'} ${it.n}">${ic(fav?'star':'starO')}</button>
-   ${art(id)}<div class="info"><div class="nm2"><span class="rq" style="--rc:${RC[it.r]}"></span>${it.n}</div><div class="pr">${lo==null?'<b class="dim" style="font-size:16px">暂无在售</b>':`<b class="num">${fmt(lo)}</b>${chgHtml(chg(id))}`}</div><div class="st">${lo==null?'可关注，到货后提醒':`在售 ${fmt(offers(id))} · 持有 ${held(id)}`}${sp<5&&lo!=null?` · <span class="gold">样本少</span>`:''}</div></div></div>`}).join('');
- const catCount=c=>{const all=catIds(c);const vis=all.filter(id=>(!m.rar||I[id].r===m.rar)&&!(m.hideOos&&lowest(id)==null)).length;return vis===all.length?all.length:`${vis}/${all.length}`};
+   ${art(id)}<div class="info"><div class="nm2"><span class="rq" style="--rc:${RC[it.r]}"></span>${it.n}</div><div class="pr">${lo==null?'<b class="dim" style="font-size:16px">暂无在售</b>':`<b class="num ${poor?'red':''}">${fmt(lo)}</b>${poor?'<span class="chip bad" style="height:22px">基地币不足</span>':''}`}</div><div class="st">持有 ${held(id)}</div></div></div>`}).join('');
+ const catCount=c=>{const all=catIds(c);const vis=all.filter(id=>!(m.hideOos&&lowest(id)==null)).length;return vis===all.length?all.length:`${vis}/${all.length}`};
+ const subCount=(c,s)=>{const all=catIds(c).filter(id=>I[id].sub===s);const vis=all.filter(id=>!(m.hideOos&&lowest(id)==null)).length;return vis===all.length?all.length:`${vis}/${all.length}`};
  const hidN=V.hidden.length,showHid=`<button class="btn" data-act="showOos" data-k="showOos">显示 ${hidN} 个暂无在售</button>`;
  const sug=m.q&&!ids.length&&!V.hidden.length?suggestFor(m.q,Object.keys(I)):[];
  const emptyHtml=m.q?`<div class="empty" style="grid-column:1/-1" data-a="L3"><div><div class="ico">${ic('search')}</div><h4>没有找到「${esc(m.q)}」</h4>
-   ${hidN?`<p class="gold">有 ${hidN} 个匹配结果因「隐藏暂无在售」没有显示。</p>`:`<p>已在全部分类中按名称、品类、拼音（如 jiancai / jc）和英文查找${m.rar?`，并限定品质「${RN[m.rar]}」`:''}。</p>`}
+   ${hidN?`<p class="gold">有 ${hidN} 个匹配结果因「隐藏暂无在售」没有显示。</p>`:`<p>已在全部分类中按名称、品类、拼音（如 jiancai / jc）和英文查找。</p>`}
    ${sug.length?`<p>你是不是要找：${sug.map(id=>`<button class="link" data-act="pickSug" data-id="${id}" data-k="sug-${id}">${I[id].n}（${I[id].sub}）</button>`).join('、')}</p>`:''}
-   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${hidN?showHid:''}${m.rar?`<button class="btn" data-act="rar" data-id="0" data-k="rar0">不限品质</button>`:''}<button class="btn ${hidN||m.rar?'':'primary'}" data-act="clearSearch" data-k="clr">清除搜索</button></div></div></div>`
-  :hidN&&!ids.length?`<div class="empty" style="grid-column:1/-1"><div><div class="ico">${ic('box')}</div><h4>这个分类的 ${hidN} 个商品都暂无在售</h4><p>已开启「隐藏暂无在售」。显示后可以关注它们，到货时提醒你。</p>${showHid}</div></div>`
+   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${hidN?showHid:''}<button class="btn ${hidN?'':'primary'}" data-act="clearSearch" data-k="clr">清除搜索</button></div></div></div>`
+  :hidN&&!ids.length?`<div class="empty" style="grid-column:1/-1"><div><div class="ico">${ic('box')}</div><h4>这个分类的 ${hidN} 个商品都暂无在售</h4><p>已开启「隐藏暂无在售」。点下面的按钮可以看到它们。</p>${showHid}</div></div>`
   :m.cat==='fav'?`<div class="empty" style="grid-column:1/-1"><div><div class="ico">${ic('starO')}</div><h4>还没有关注的商品</h4><p>在商品卡上按 F（手柄 Y）或点星标，常买的材料会出现在这里。</p></div></div>`
   :m.cat==='recent'?`<div class="empty" style="grid-column:1/-1"><div><div class="ico">${ic('clock')}</div><h4>还没有购买记录</h4><p>买过的商品会按时间出现在这里，方便再次购买。</p></div></div>`
-  :`<div class="empty" style="grid-column:1/-1"><div><div class="ico">${ic('box')}</div><h4>此分类没有${m.rar?RN[m.rar]+'品质的':''}商品</h4><p>${m.rar?'换个品质，或显示全部品质。':'这个分类暂时没有商品。'}</p>${m.rar?`<button class="btn" data-act="rar" data-id="0" data-k="rar0">显示全部品质</button>`:''}</div></div>`;
+  :`<div class="empty" style="grid-column:1/-1"><div><div class="ico">${ic('box')}</div><h4>${m.dur?`没有「${m.dur}」的商品`:'此分类没有商品'}</h4><p>${m.dur?'换一个耐久档，或显示全部耐久。':'这个分类暂时没有商品。'}</p>${m.dur?`<button class="btn" data-act="durF" data-id="" data-k="dur0">显示全部耐久</button>`:''}</div></div>`;
  const hows=Object.values(V.how).reduce((o,h)=>(o[h]=(o[h]||0)+1,o),{});
  const note=m.q?`<div class="qnote" data-a="L2">在全部分类中搜索「${esc(m.q)}」：${ids.length} 个结果${Object.keys(hows).length>1||hows['拼音/别名']||hows['编号']?`（${Object.entries(hows).map(([h,n])=>`${h} ${n}`).join(' · ')}）`:''}${hidN&&ids.length?` · <span class="gold">另有 ${hidN} 个被隐藏</span> <button class="link" data-act="showOos" data-k="showOos2">显示</button>`:''}${ids.length&&ids.length<3?(()=>{const rel=suggestFor(m.q,Object.keys(I).filter(x=>!ids.includes(x)&&!V.hidden.includes(x))).slice(0,2);return rel.length?` · 相关：${rel.map(id=>`<button class="link" data-act="pickSug" data-id="${id}" data-k="rel-${id}">${I[id].n}（${I[id].sub||''}）</button>`).join('、')}`:''})():''}</div>`
   :hidN&&ids.length?`<div class="qnote" data-a="L4">${ic('eye')}已隐藏 ${hidN} 个暂无在售的商品 <button class="link" data-act="showOos" data-k="showOos2">显示全部</button></div>`:'';
  const fbar=V.act?`<button class="link" data-act="resetMktF" data-k="resetMktF" style="margin-left:4px">重置筛选（${V.act}）</button>`:'';
+ const durBar=!m.q&&m.cat==='gear'&&DUR_SUBS.includes(m.sub)?`<span class="seg" role="group" aria-label="耐久筛选" data-a="M21">${[['','全部耐久'],['全新','全新'],['几乎全新','几乎全新'],['破损','破损']].map(([v,t])=>`<button aria-selected="${(m.dur||'')===v}" data-act="durF" data-id="${v}" data-k="dur-${v||'all'}">${t}</button>`).join('')}</span>`:'';
+ const catBtn=([k,t,i])=>`<button data-cell data-act="cat" data-id="${k}" aria-current="${m.cat===k&&!m.q}" data-k="cat-${k}">${ic(i)}${t}<span class="ct num">${catCount(k)}</span></button>`+(m.cat===k&&!m.q&&REAL_CAT(k)?`<div class="subs" role="group" aria-label="${t}的子类">${subsOf(k).map(s=>`<button class="sub" data-cell data-act="sub" data-id="${s}" aria-current="${m.sub===s}" data-k="sub-${s}">${s}<span class="ct num">${subCount(k,s)}</span></button>`).join('')}</div>`:'');
  return `<div class="body mk-buy">
-  <nav class="panel cats" aria-label="商品分类" data-a="M2" data-grid="1">${CATS.map(([k,t,i])=>`<button data-cell data-act="cat" data-id="${k}" aria-current="${m.cat===k&&!m.q}" data-k="cat-${k}">${ic(i)}${t}<span class="ct num">${catCount(k)}</span></button>`).join('')}</nav>
+  <nav class="panel cats scroll" aria-label="商品分类" data-a="M2" data-grid="1">${CATS.map(catBtn).join('')}</nav>
   <section class="panel catalog" aria-label="商品">
    <div class="toolbar" data-a="M3"><label class="field"><span class="sr">搜索商品</span>${ic('search')}<input id="search" type="search" placeholder="名称 / 拼音 / 英文，搜全部分类  /" value="${esc(m.q)}" data-k="search" autocomplete="off">${m.q?`<button class="iconbtn clr" data-act="clearSearch" aria-label="清除搜索" data-k="clrx" tabindex="-1">${ic('x')}</button>`:''}</label>
-    <label class="muted lbl">品质<select class="sel" id="rarSel" data-k="rar">${[0,1,2,3,4,5,6].map(r=>`<option value="${r}" ${m.rar===r?'selected':''}>${r?RN[r]:'全部'}</option>`).join('')}</select></label>
-    <button class="tgl" role="switch" aria-checked="${!!m.hideOos}" data-act="hideOos" data-k="hideOos" data-a="L4">隐藏暂无在售</button>
+    <button class="tgl" role="switch" aria-checked="${!!m.hideOos}" data-act="hideOos" data-k="hideOos" data-a="L4">隐藏暂无在售</button>${durBar}
     <label style="margin-left:auto" class="muted lbl">排序<select class="sel" id="sort" data-k="sort">${MKT_SORTS.map(([v,t])=>`<option value="${v}" ${m.sort===v?'selected':''}>${t}</option>`).join('')}</select></label>${fbar}</div>
    ${note}
    <div class="grid scroll" data-grid="auto" data-scroll="grid" data-a="M4">${ids.length?cards:emptyHtml}</div>
   </section>
-  ${selOut?`<aside class="panel quote" aria-label="报价"><div class="empty" style="height:100%"><div><div class="ico">${ic('search')}</div><h4>先在左侧选一个商品</h4><p>${ids.length?'当前选中的商品不在筛选结果里。':'当前没有符合条件的商品。'}</p>${ids.length?`<button class="btn" data-act="selItem" data-id="${ids[0]}" data-k="pickFirst">查看 ${I[ids[0]].n}</button>`:''}</div></div></aside>`:renderQuote(m.sel)}
+  ${selOut?`<aside class="panel quote" aria-label="价格"><div class="empty" style="height:100%"><div><div class="ico">${ic('search')}</div><h4>先在左侧选一个商品</h4><p>${ids.length?'当前选中的商品不在筛选结果里。':'当前没有符合条件的商品。'}</p>${ids.length?`<button class="btn" data-act="selItem" data-id="${ids[0]}" data-k="pickFirst">查看 ${I[ids[0]].n}</button>`:''}</div></div></aside>`:renderQuote(m.sel)}
  </div>`}
-function trendSvg(id,w=480,h=96){const t=I[id].tr,mn=Math.min(...t),mx=Math.max(...t),pad=(mx-mn)*.2||1;const x=i=>8+i*(w-16)/6,y=v=>h-22-(v-mn+pad)/(mx-mn+2*pad)*(h-40);
- const d=t.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
- return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="近 7 天均价，从 ${fmt(t[0])} 到 ${fmt(t[6])}" style="width:100%;height:auto"><path d="${d} L${x(6)} ${h-22} L${x(0)} ${h-22}Z" fill="rgba(134,208,176,.12)"/><path d="${d}" fill="none" stroke="var(--mint)" stroke-width="2"/>${t.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${i===6?4:2.5}" fill="${i===6?'var(--mint2)':'var(--mint)'}"><title>${i===6?'今天':(6-i)+' 天前'}：${fmt(v)}</title></circle>`).join('')}<text x="8" y="${h-2}" fill="#a9bab5" font-size="14">7 天前</text><text x="${w-8}" y="${h-2}" fill="#a9bab5" font-size="14" text-anchor="end">今天 ${fmt(t[6])}</text><text x="${w-8}" y="14" fill="#a9bab5" font-size="14" text-anchor="end">高 ${fmt(mx)} · 低 ${fmt(mn)}</text></svg>`}
-function ladderHtml(id,alc,draft){const Lx=L(id);const open=U.mkt.ladderOpen;
- if(!Lx.length&&!draft)return `<div class="empty" style="padding:16px"><div><h4>当前无在售挂单</h4><p style="margin:0">可以关注此商品，有人挂单时会在待办里提醒你。</p></div></div>`;
- const mx=Math.max(1,...Lx.map(x=>x[1]),draft?draft.q:1);let rows=Lx.map(([p,c],i)=>({p,c,a:alc?alc[i]:0}));
+/* 价格列表：每档一行（单价 · 条形 · 件数 · 本次买入）。pick=true 时（上架弹窗）每行可点，点一行就把单价设为最接近的一档 */
+function ladderHtml(id,alc,draft,pick){const Lx=L(id);const open=U.mkt.ladderOpen;
+ if(!Lx.length&&!draft)return `<div class="empty" style="padding:16px"><div><h4>当前暂无在售</h4><p style="margin:0">有人挂单后，这里会显示各个价格。</p></div></div>`;
+ const mx=Math.max(1,...Lx.map(x=>x[1]),draft?draft.q:1);let rows=Lx.map(([p,c,d],i)=>({p,c,d,a:alc?alc[i]:0}));
  if(draft){rows=rows.concat([{p:draft.p,c:draft.q,draft:true}]).sort((a,b)=>a.p-b.p||(a.draft?1:-1))}
- const lastHit=rows.reduce((k,r,i)=>r.a||r.draft?i:k,-1);const lim=Math.max(4,lastHit+1);const shown=open?rows:rows.slice(0,lim);const hid=rows.length-shown.length;
- return `<div class="lhead"><span>单价</span><span>在售深度</span><span style="text-align:right">在售</span><span style="text-align:right">${alc?'本次买入':draft?'':''}</span></div><div class="ladder">${shown.map(r=>`<div class="lrow ${r.a?'hit':''} ${r.draft?'draft':''}"><span class="num">${fmt(r.p)}${r.draft?' <b class="gold" style="font-size:14px">你</b>':''}</span><span class="bar"><i style="width:${Math.min(100,r.c/mx*100)}%"></i>${r.a?`<em style="width:${r.a/mx*100}%"></em>`:''}</span><span class="num" style="text-align:right">${r.c}</span><span class="num mint" style="text-align:right">${r.a?'×'+r.a:''}</span></div>`).join('')}
- ${hid>0?`<button class="lrow more" data-act="ladderOpen" data-k="lmore">展开其余 ${hid} 档（共 ${fmt(rows.reduce((a,r)=>a+r.c,0))} 件）</button>`:open&&rows.length>4?`<button class="lrow more" data-act="ladderOpen" data-k="lmore">收起</button>`:''}</div>`}
-function refBlock(id){const sp=samples(id);return `<div class="kvline"><span>参考价 <b class="num">${fmt(refPrice(id))}</b></span><span class="sample ${sp<5?'low':''}">${sp?`近 7 天 ${sp} 笔成交${sp<5?' · 样本少，仅供参考':''}`:'近 7 天无成交，参考价为系统估值'}</span></div>`}
-function limitWhy(b){if(!b.tot)return '当前无在售';const why=b.max===b.tot?'在售量':b.max===b.byCoin?'余额':'仓库空间';return `最多可买 ${b.max} 件 · 受${why}限制`}
+ /* 默认展开到“买够当前数量所需的最后一档”再多一档，至少 4 档 */
+ const lastHit=rows.reduce((k,r,i)=>r.a||r.draft?i:k,-1);const lim=Math.max(4,lastHit+2);const shown=open?rows:rows.slice(0,lim);const hid=rows.length-shown.length;
+ const bd=pick?bounds(id):null,pcs=Math.round((PRICE_LO)*100)+'%–'+Math.round(PRICE_HI*100)+'%';
+ const row=r=>{const out=pick&&!r.draft&&(r.p<bd.min||r.p>bd.max);const inner=`<span class="num">${fmt(r.p)}${r.d?` <i class="dcls">${r.d}</i>`:''}${r.draft?' <b class="gold" style="font-size:14px">你</b>':''}</span><span class="bar"><i style="width:${Math.min(100,r.c/mx*100)}%"></i>${r.a?`<em style="width:${r.a/mx*100}%"></em>`:''}</span><span class="num" style="text-align:right">${r.c} 件</span><span class="num mint" style="text-align:right">${r.a?'买 '+r.a:out?'超范围':''}</span>`;
+  if(pick&&!r.draft)return out?`<button class="lrow pick out" data-act="blocked" data-msg="${fmt(r.p)} 超出可挂价格范围（${fmt(bd.min)}–${fmt(bd.max)}，参考价的 ${pcs}）" data-k="lr-${r.p}" aria-disabled="true">${inner}</button>`:`<button class="lrow pick" data-act="lPriceSet" data-id="${r.p}" data-k="lr-${r.p}" aria-label="把单价设为 ${fmt(nearTier(id,r.p))}">${inner}</button>`;
+  return `<div class="lrow ${r.a?'hit':''} ${r.draft?'draft':''}">${inner}</div>`};
+ return `<div class="ladder ${rows.some(r=>r.d)?"hasd":""}">${shown.map(row).join('')}
+ ${hid>0?`<button class="lrow more" data-act="ladderOpen" data-k="lmore">展开其余 ${hid} 档（共 ${fmt(rows.slice(shown.length).reduce((a,r)=>a+r.c,0))} 件）</button>`:open&&rows.length>lim?`<button class="lrow more" data-act="ladderOpen" data-k="lmore">收起</button>`:''}</div>${pick?`<div class="qnote" style="margin-top:6px">点任意一行，把单价设为最接近的一档；灰色的超出可挂范围。</div>`:''}`}
+/* 参考价：口径 = 最近 N 笔成交（N ≤ 50，按件数加权取整），没有成交时用系统估值 */
+function refBlock(id){const sp=samples(id),u=sampleUnits(id);return `<div class="refline"><span>参考价 <b class="num">${fmt(refPrice(id))}</b></span><span class="sample ${sp&&sp<5?'low':''}">${sp?(sp<5?`只有 ${sp} 笔成交，仅供参考`:`按最近 ${sp} 笔成交（共 ${fmt(u)} 件）算`):'暂无成交，为系统估值'}</span></div>`}
+function vsRef(id,p){const d=Math.round((p/refPrice(id)-1)*100);return d===0?'<span class="chip mute">和参考价一样</span>':`<span class="chip ${d<0?'ok':'warn'}">比参考价${d<0?'低':'高'} ${Math.abs(d)}%</span>`}
+function lowestBlock(id){const lo=lowest(id);return lo==null?`<div class="lowest none"><span class="k">在售最低价</span><b>暂无在售</b></div>`:`<div class="lowest"><span class="k">在售最低价</span><b class="num">${fmt(lo)}</b><span class="u">基地币</span>${vsRef(id,lo)}</div>`}
+function limitWhy(b){if(!b.tot)return '当前暂无在售';const why=b.max===b.tot?'在售数量':b.max===b.byCoin?'你的基地币':b.max===b.bySpace?'仓库空间':'单次购买上限';return `最多可买 ${b.max} 件 · 受${why}限制`}
+function infoBtns(id){return `<div class="qlinks"><button class="btn sm" data-act="itemSrc" data-id="${id}" data-k="qsrc" data-a="M22">${ic('search')}来源</button><button class="btn sm" data-act="itemUse" data-id="${id}" data-k="quse">${mi('info',16)}用途</button><button class="link" data-act="fav" data-id="${id}" data-k="qfav">${S.favs.includes(id)?'已关注 ★':'关注 ☆'}</button></div>`}
+function attrBlock(id){const it=I[id];return `<div class="attrs" data-a="M23"><div class="sec-title">属性与描述 <span class="line"></span></div><dl class="kv"><dt>类别</dt><dd>${it.sub}</dd><dt>仓库持有</dt><dd class="num">${held(id)}${boundOf(id)?`（绑定 ${boundOf(id)}）`:''}</dd>${itemAttrs(id).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl><p class="muted desc">${itemDesc(id)}</p></div>`}
+function sliderHtml(act,val,min,max,k,lbl,extra=''){const p=max>min?(val-min)/(max-min)*100:0;return `<input type="range" class="slider" min="${min}" max="${max}" step="1" value="${val}" data-slide="${act}" data-k="${k}" aria-label="${lbl}" aria-valuetext="${val}" style="--p:${p}%" ${max<=min?'disabled':''} ${extra}>`}
 function renderQuote(id){const m=U.mkt,it=I[id];
- if(U.loading)return `<aside class="panel quote" aria-busy="true" aria-label="报价加载中"><div class="scroll"><div style="display:flex;gap:16px"><div class="skel" style="width:96px;height:96px"></div><div style="flex:1"><div class="skel" style="height:22px;width:60%;margin:10px 0"></div><div class="skel" style="height:16px;width:40%"></div></div></div><div class="skel" style="height:84px"></div>${'<div class="skel" style="height:28px"></div>'.repeat(5)}</div><div class="qfoot"><div class="qnote">正在获取最新报价…</div><div class="skel" style="height:48px"></div></div></aside>`;
+ if(U.loading)return `<aside class="panel quote" aria-busy="true" aria-label="价格加载中"><div class="scroll"><div style="display:flex;gap:16px"><div class="skel" style="width:96px;height:96px"></div><div style="flex:1"><div class="skel" style="height:22px;width:60%;margin:10px 0"></div><div class="skel" style="height:16px;width:40%"></div></div></div><div class="skel" style="height:84px"></div>${'<div class="skel" style="height:28px"></div>'.repeat(5)}</div><div class="qfoot"><div class="qnote">正在获取最新价格…</div><div class="skel" style="height:48px"></div></div></aside>`;
  const b=buyLimit(id),max=b.max;const c=m.ctx&&m.ctx.item===id?m.ctx:null;const need=c?Math.max(0,c.need-(held(id)-c.had)):0;
  let qty=Math.min(Math.max(m.qty,max?1:0),max);m.qty=qty;const {a}=alloc(id,qty),cost=costOf(id,qty),lo=lowest(id);
- const after=S.player.coins-cost,cells=qty?needCells([[id,qty]]):0,freeC=cap()-usedCells();
+ const after=S.player.coins-cost,cells=qty?needCells([[id,qty]]):0,freeC=cap()-usedCells(),freeAfter=freeC-Math.max(0,cells);
  let cta,blk='';
- if(lo==null){cta=`<button class="btn lg primary block" aria-disabled="true" data-act="blocked" data-msg="当前无在售挂单" data-k="buy">暂时缺货</button>`;blk='当前无在售。关注后有人挂单会提醒你。'}
- else if(max===0){const why=b.byCoin===0?`基地币不足：最低一件需 ${fmt(lo)}，余额 ${fmt(S.player.coins)}`:`仓库空间不足：需要 1 格，剩 ${freeC} 格`;cta=`<button class="btn lg primary block" aria-disabled="true" data-act="blocked" data-msg="${why}" data-k="buy">${b.byCoin===0?'基地币不足':'仓库已满'}</button>`;blk=why}
+ if(lo==null){cta=`<button class="btn lg primary block" aria-disabled="true" data-act="blocked" data-msg="当前暂无在售" data-k="buy">暂时缺货</button>`;blk='当前暂无在售。'}
+ else if(max===0){const why=b.byCoin===0?`基地币不足：最便宜的一件要 ${fmt(lo)}，你有 ${fmt(S.player.coins)}`:`仓库放不下：需要 1 格，只剩 ${freeC} 格`;cta=`<button class="btn lg primary block" aria-disabled="true" data-act="blocked" data-msg="${why}" data-k="buy">${b.byCoin===0?'基地币不足':'仓库已满'}</button>`;blk=why}
  else cta=`<button class="btn lg primary block" data-act="buy" data-k="buy" data-hint="Enter:购买|←→:调整数量">${mi('cart',18)}购买 ${qty} 件 <span class="sub">· ${fmt(cost)} 基地币</span></button>`;
- const pre=[1,5].filter(n=>n<=max).map(n=>`<button class="btn sm" data-act="qtySet" data-id="${n}" aria-pressed="${qty===n}" data-k="pq-${n}">${n}</button>`).join('')+(need&&need<=max?`<button class="btn sm gap" data-act="qtySet" data-id="${need}" aria-pressed="${qty===need}" data-k="pq-gap">缺口 ${need}</button>`:'')+(max>1?`<button class="btn sm" data-act="qtySet" data-id="${max}" aria-pressed="${qty===max}" data-k="pq-max">最大 ${max}</button>`:'');
+ const gap=need&&need<=max?`<button class="btn sm gap" data-act="qtySet" data-id="${need}" aria-pressed="${qty===need}" data-k="pq-gap">补齐缺的 ${need} 件</button>`:'';
  return `<aside class="panel quote" aria-labelledby="qh"><div class="scroll" data-scroll="quote">
-  ${U.quoteErr?`<div class="banner err" role="alert">${mi('warn',18)}<span class="grow">报价更新失败，下方为 ${clock(U.quotedAt||now())} 的报价。下单时会按最新价核对，变贵会先提示。</span><button class="btn sm" data-act="retryQuote" data-k="rq">重试</button></div>`:''}
-  <div class="qhead" data-a="M5">${art(id)}<div><h2 id="qh">${it.n}</h2><div class="tags"><span class="chip mute"><span class="rq" style="--rc:${RC[it.r]}"></span>${RN[it.r]}</span><span class="chip mute">${it.sub}</span>${it.bindBuy?'<span class="chip warn">'+ic('lock')+'购买后绑定</span>':''}<span class="chip mute">持有 ${held(id)}</span></div>
-   <div style="margin-top:8px;display:flex;gap:16px;font-size:14px"><button class="link" data-act="itemInfo" data-id="${id}" data-k="qinfo">来源与用途</button><button class="link" data-act="fav" data-id="${id}" data-k="qfav">${S.favs.includes(id)?'已关注 ★':'关注 ☆'}</button></div></div></div>
-  <div data-a="M7"><div class="sec-title">在售挂单 · 低价优先成交 <span class="line"></span><button class="link" style="font-weight:400" data-act="refreshQuote" data-k="rfq">刷新报价</button></div>${ladderHtml(id,a)}</div>
-  <div class="trend" data-a="M6">${refBlock(id)}<div class="sec-title" style="margin-top:8px">近 7 天成交均价 <span class="line"></span><span class="chip mute" style="height:22px">需后端</span></div>${trendSvg(id)}</div>
+  ${U.quoteErr?`<div class="banner err" role="alert">${mi('warn',18)}<span class="grow">价格更新失败，下面是 ${clock(U.quotedAt||now())} 的价格。下单时会按最新价格核对，变贵会先提示。</span><button class="btn sm" data-act="retryQuote" data-k="rq">重试</button></div>`:''}
+  <div class="qhead" data-a="M5">${art(id)}<div><h2 id="qh">${it.n}</h2><div class="tags"><span class="chip mute"><span class="rq" style="--rc:${RC[it.r]}"></span>${RN[it.r]}</span><span class="chip mute">${it.sub}</span>${it.bindBuy?'<span class="chip warn">'+ic('lock')+'买来不能再上架</span>':''}<span class="chip mute">持有 ${held(id)}</span></div>${infoBtns(id)}</div></div>
+  <div class="pbox" data-a="M6">${lowestBlock(id)}${refBlock(id)}</div>
+  <div data-a="M7"><div class="sec-title">在售挂单 · 先买最便宜的 <span class="line"></span><button class="link" style="font-weight:400" data-act="refreshQuote" data-k="rfq">刷新价格</button></div><div data-live="ladder">${ladderHtml(id,a)}</div></div>
+  ${attrBlock(id)}
  </div>
  <div class="qfoot" data-a="M8">
-  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><div class="stepper"><button data-act="qty" data-d="-1" ${qty<=1?'disabled':''} aria-label="减少数量" tabindex="-1">−</button><input id="qtyIn" class="num" inputmode="numeric" value="${qty}" aria-label="购买数量" data-k="qty"><button data-act="qty" data-d="1" ${qty>=max?'disabled':''} aria-label="增加数量" tabindex="-1">+</button></div>
-   <div class="presets">${pre}</div></div>
-  <div class="qnote ${max===0&&lo!=null?'err':''}">${blk||limitWhy(b)}</div>${m.buyErr?`<div class="warnline r" role="alert">${mi('warn',16)}<span>上次购买未成功：${m.buyErr}。未扣款。</span></div>`:''}
-  <dl class="kv"><dt>成交均价</dt><dd class="num">${qty?(cost/qty).toFixed(cost%qty?1:0):'—'}</dd><dt>购买后余额</dt><dd class="num ${after<0?'red':''}">${fmt(after)}</dd><dt>仓库占用</dt><dd class="num">${cells>0?'+'+cells+' 格 · ':''}剩 ${freeC-Math.max(0,cells)} 格</dd><dt class="total">合计</dt><dd class="total num">${fmt(cost)} 基地币</dd></dl>
-  ${cta}</div></aside>`}
+  <div class="qlab" data-live="qlabel"><b>已选 <span class="num">${qty}</span> 件</b><span class="dim"> · ${blk||limitWhy(b)}</span> ${gap}</div>
+  <div class="qsl"><button class="rnd" data-act="qty" data-d="-1" ${qty<=1?'disabled':''} aria-label="少买一件" data-k="qm" tabindex="-1">−</button>${sliderHtml('qty',qty,1,Math.max(1,max),'qtysl','购买数量','data-hint="←→:调整数量|Enter:购买"')}<button class="rnd" data-act="qty" data-d="1" ${qty>=max?'disabled':''} aria-label="多买一件" data-k="qp" tabindex="-1">+</button></div>
+  <div data-live="qsum">${m.buyErr?`<div class="warnline r" role="alert">${mi('warn',16)}<span>上次购买没有成功：${m.buyErr}。没有扣款。</span></div>`:''}
+  <dl class="kv"><dt>平均每件</dt><dd class="num">${qty?(cost/qty).toFixed(cost%qty?1:0):'—'}</dd><dt>买完还剩</dt><dd class="num ${after<0?'red':''}">${fmt(after)}</dd>${freeAfter<=20||freeAfter<0?`<dt>放进仓库后还剩</dt><dd class="num ${freeAfter<=5?'red':''}">${Math.max(0,freeAfter)} 格</dd>`:''}<dt class="total">合计</dt><dd class="total num">${fmt(cost)} 基地币</dd></dl>
+  <div style="margin-top:12px">${cta}</div></div></div></aside>`}
 /* ---- 出售 ---- */
-function lstState(l){if(l.status==='live')return {c:'live',t:'在售',s:l.sold?`已售 ${l.sold}/${l.qty}`:''};if(l.status==='sold')return {c:'warn',t:'全部售出'};if(l.status==='expired')return {c:'mute',t:l.sold?`已到期 · 售出 ${l.sold}/${l.qty}`:'已到期'};return {c:'warn',t:'已下架 · 有收益'}}
+function lstState(l){if(l.status==='live')return {c:'live',t:'在售',s:l.sold?`已售 ${l.sold}/${l.qty}`:''};if(l.status==='sold')return {c:'warn',t:'全部售出'};if(l.status==='expired')return {c:'mute',t:l.sold?`已到期 · 售出 ${l.sold}/${l.qty}`:'已到期'};return {c:'warn',t:'已下架 · 有待领取'}}
+/* 保证金说明：成交部分转为费用；到期没卖出的退还；主动下架不退 */
+function depNote(l){const d=fmt(l.deposit);if(l.status==='live')return `保证金 <span class="num">${d}</span>（到期没卖出会退还）`;if(l.status==='expired')return l.refund?`保证金已退还 <span class="num">${fmt(l.refund)}</span>`:`保证金已转为费用`;return `保证金 <span class="num">${d}</span> 已转为费用`}
+const keyId=k=>String(k).split('#')[0];
+function selUnits(k){return String(k).includes('#')?1:sellable(k)}
+function stashInfo(fk){const fid=fk&&S.stash[keyId(fk)]?keyId(fk):null;const fdur=fid&&String(fk).includes('#')?stashDur(fid)[+String(fk).split('#')[1]]:null;
+ return fid?`<b>${I[fid].n}</b> ${fdur!=null?`· 耐久 ${fdur}`:`×${held(fid)}`} · ${(fdur!=null?cellSellable(fid,+String(fk).split('#')[1]):sellable(fid))?`可上架${fdur!=null?'':' '+sellable(fid)} · 参考价 ${fmt(refPrice(fid))}`:`<span class="gold">${ic('lock')}绑定，不可上架</span> · 可出售给补给站 ${fmt(recyclePrice(fid))}/件`}`:'点击或 Enter 上架；也可以把物品拖到左边的挂单区；X / Space 多选'}
 function renderSell(){const used=slotsUsed(),mx=slotMax(),free=mx-used;
  const cls=S.listings.filter(l=>l.claimable>0),exp=S.listings.filter(l=>l.status==='expired');
  const gross=cls.reduce((a,l)=>a+l.claimable+0,0);
- const ug=l=>l.ug!=null?l.ug:l.gross,uf=l=>l.uf!=null?l.uf:l.fee;const feeSum=cls.reduce((a,l)=>a+uf(l),0),grossSum=cls.reduce((a,l)=>a+ug(l),0);
+ const ug=l=>l.ug!=null?l.ug:l.gross,uf=l=>l.uf!=null?l.uf:l.fee;const feeSum=cls.reduce((a,l)=>a+uf(l),0),grossSum=cls.reduce((a,l)=>a+ug(l),0),refSum=cls.reduce((a,l)=>a+(l.refund||0),0);
  const rows=S.listings.map(l=>{const it=I[l.item],st=lstState(l);
   const act=[];if(l.claimable)act.push(`<button class="btn sm gold" data-act="claim" data-id="${l.id}" data-k="cl-${l.id}">领取 ${fmt(l.claimable)}</button>`);
   if(l.status==='live')act.push(`<button class="btn sm" data-act="delist" data-id="${l.id}" data-k="dl-${l.id}">下架</button>`);
   if(l.status==='expired'){act.push(`<button class="btn sm primary" data-act="relist" data-id="${l.id}" data-k="rl-${l.id}">重新上架</button>`);act.push(`<button class="btn sm" data-act="reclaim" data-id="${l.id}" data-k="rc-${l.id}">领回</button>`)}
   const left=l.qty-l.sold;
-  return `<div class="lst ${l.claimable?'sold':''} ${l.isNew?'new':''}" data-k="lst-${l.id}">${art(l.item)}<div><div class="ttl">${it.n} <span class="num muted">×${l.qty}</span></div><div class="st2">挂牌 <span class="num">${fmt(l.price)}</span>/件 · 保证金 <span class="num">${fmt(l.deposit)}</span>（已扣）</div></div>
-   <div><span class="chip ${st.c}">${st.t}</span>${st.s?`<div class="st2 num">${st.s}</div>`:''}${l.status==='live'?`<div class="st2 num">剩余 <span data-until="${l.end}">${mmss(l.end-now())}</span></div>`:''}</div>
-   <div>${(()=>{const rem=l.qty*l.price-l.gross-(feeCum(l.qty*l.price)-l.fee);return l.claimable?`<div class="st2">可领取</div><b class="num gold">${fmt(l.claimable)}</b>${l.status==='live'&&rem>0?`<div class="st2 num">余下售完再得 ${fmt(rem)}</div>`:''}`:l.status==='expired'?`<div class="st2">待领回</div><b class="num">${left} 件</b>`:`<div class="st2">全部售出到手</div><b class="num">${fmt(rem)}</b>`})()}</div>
-   <div class="acts">${act.join('')}</div></div>`}).join('');
- const SV=stashView(),st=SV.ids;
+  return `<div class="lst ${l.claimable?'sold':''} ${l.isNew?'new':''}" data-k="lst-${l.id}">${art(l.item)}<div><div class="ttl">${it.n} <span class="num muted">×${l.qty}</span>${l.d?` <span class="chip mute" style="height:22px">耐久 ${l.d[0]}</span>`:''}</div><div class="st2">挂牌 <span class="num">${fmt(l.price)}</span>/件 · ${depNote(l)}</div></div>
+    <div><span class="chip ${st.c}">${st.t}</span>${st.s?`<div class="st2 num">${st.s}</div>`:''}${l.status==='live'?`<div class="st2 num">剩余 <span data-until="${l.end}">${mmss(l.end-now())}</span></div>`:''}</div>
+    <div>${(()=>{const rem=l.qty*l.price-l.gross-(feeCum(l.qty*l.price)-l.fee);return l.claimable?`<div class="st2">可领取</div><b class="num gold">${fmt(l.claimable)}</b>${l.refund?`<div class="st2 num">含退还保证金 ${fmt(l.refund)}</div>`:''}${l.status==='live'&&rem>0?`<div class="st2 num">余下卖完再得 ${fmt(rem)}</div>`:''}${l.status==='expired'?`<div class="st2 num">另有 ${left} 件待领回</div>`:''}`:l.status==='expired'?`<div class="st2">待领回</div><b class="num">${left} 件</b>`:`<div class="st2">卖完能拿到</div><b class="num">${fmt(rem)}</b>`})()}</div>
+    <div class="acts">${act.join('')}</div></div>`}).join('');
+ const SV=stashView(),ents=SV.ents,st=SV.ids;
  const sel=U.mkt.selection;const multi=U.mkt.multi;
- const cellHtml=st.map(id=>{const s=S.stash[id],sl=sellable(id),on=sel.includes(id);return `<button class="scell has ${sl?'':'no'} ${on?'sel':''}" data-cell data-act="cellAct" data-id="${id}" data-k="sc-${id}" data-hint="${sl?(multi?'Enter:选中/取消':'Enter:上架|X:多选|G:跳到搜索/筛选'):'Enter:查看（绑定物品不可上架）'}" aria-pressed="${on}" aria-label="${I[id].n} ${s.c} 件${s.b?'，其中 '+s.b+' 件绑定':''}${sl?'，可上架 '+sl:'，不可上架'}">${art(id)}${s.b?`<span class="lk">${ic('lock')}</span>`:''}${on?`<span class="ck">${ic('check')}</span>`:''}<span class="n num">${s.c}</span><span class="cn">${I[id].n}</span></button>`}).join('');
+ const cellHtml=ents.map(e=>{const id=e.id,s=S.stash[id],inst=e.i!=null,sl=inst?(e.i>=s.b?1:0):sellable(id),on=sel.includes(e.key),dv=inst?stashDur(id)[e.i]:null;
+  return `<button class="scell has ${sl?'':'no'} ${on?'sel':''}" ${sl&&!multi?'draggable="true"':''} data-cell data-act="cellAct" data-id="${id}" data-key="${e.key}" ${inst?`data-i="${e.i}"`:''} data-k="sc-${String(e.key).replace('#','-')}" data-hint="${sl?(multi?'Enter:选中/取消':'Enter:上架|X:多选|G:跳到搜索/筛选'):'Enter:查看（绑定物品不可上架）'}" aria-pressed="${on}" aria-label="${I[id].n} ${inst?'耐久 '+dv:s.c+' 件'}${!inst&&s.b?'，其中 '+s.b+' 件绑定':''}${sl?'，可上架':'，不可上架'}">${art(id)}${!inst&&s.b?`<span class="lk">${ic('lock')}</span>`:''}${on?`<span class="ck">${ic('check')}</span>`:''}${inst?`<span class="dur ${durCls(dv)==='破损'?'bad':''}">耐久 ${dv}</span>`:`<span class="n num">${s.c}</span>`}<span class="cn">${I[id].n}</span></button>`}).join('');
  const sq=U.mkt.sq||'',sHid=SV.hidden.length;
- const sEmpty=!st.length?`<div class="empty" style="grid-column:1/-1"><div><div class="ico">${ic(sq?'search':'box')}</div><h4>${sq?`仓库里没有「${esc(sq)}」`:sHid?`${sHid} 种物品都是绑定的`:'仓库是空的'}</h4><p>${sHid?`有 ${sHid} 种被「只看可上架」隐藏（绑定物品只能自用或出售给补给站）。`:sq?'支持名称、拼音和英文。':'行动带回的物品会出现在这里。'}</p><div style="display:flex;gap:8px;justify-content:center">${sHid?`<button class="btn" data-act="stashF" data-id="all" data-k="sf-show">显示全部</button>`:''}${sq?`<button class="btn" data-act="clearSSearch" data-k="sclr">清除搜索</button>`:''}</div></div></div>`:'';
- const sNote=(sq||sHid)&&st.length?`<div class="qnote" style="padding:0 12px">${sq?`搜索「${esc(sq)}」：${st.length} 种`:''}${sq&&sHid?' · ':''}${sHid?`<span class="gold">已隐藏 ${sHid} 种绑定物品</span> <button class="link" data-act="stashF" data-id="all" data-k="sf-show2">显示全部</button>`:''}</div>`:'';
- const fid=U.mkt.cellFocus&&S.stash[U.mkt.cellFocus]?U.mkt.cellFocus:null;
- const info=fid?`<b>${I[fid].n}</b> ×${held(fid)} · ${sellable(fid)?`可上架 ${sellable(fid)} · 参考价 ${fmt(refPrice(fid))}`:`<span class="gold">${ic('lock')}绑定，不可上架</span> · 可出售给补给站 ${fmt(recyclePrice(fid))}/件`}`:'点击或 Enter 上架；X / Space 多选';
+ const sEmpty=!ents.length?`<div class="empty" style="grid-column:1/-1"><div><div class="ico">${ic(sq?'search':'box')}</div><h4>${sq?`仓库里没有「${esc(sq)}」`:sHid?`${sHid} 种物品都是绑定的`:'仓库是空的'}</h4><p>${sHid?`有 ${sHid} 种被「只看可上架」隐藏（绑定物品只能自用或出售给补给站）。`:sq?'支持名称、拼音和英文。':'行动带回的物品会出现在这里。'}</p><div style="display:flex;gap:8px;justify-content:center">${sHid?`<button class="btn" data-act="stashF" data-id="all" data-k="sf-show">显示全部</button>`:''}${sq?`<button class="btn" data-act="clearSSearch" data-k="sclr">清除搜索</button>`:''}</div></div></div>`:'';
+ const sNote=(sq||sHid)&&ents.length?`<div class="qnote" style="padding:0 12px">${sq?`搜索「${esc(sq)}」：${st.length} 种`:''}${sq&&sHid?' · ':''}${sHid?`<span class="gold">已隐藏 ${sHid} 种绑定物品</span> <button class="link" data-act="stashF" data-id="all" data-k="sf-show2">显示全部</button>`:''}</div>`:'';
+ const info=stashInfo(U.mkt.cellFocus);
+ const selN=sel.length,selU=sel.reduce((a,k)=>a+selUnits(k),0);
  return `<div class="body mk-sell">
-  <section class="panel slots" aria-labelledby="slh"><div class="ph"><h2 id="slh">我的挂单</h2><span class="chip ${free?'mute':'bad'}" data-a="M11">售位 ${used}/${mx}</span>${mx<SLOTS_BY_CMD[SLOTS_BY_CMD.length-1]?`<button class="link" style="font-size:14px" data-act="gotoFac" data-id="command" data-k="slotup">升级指挥中心 → ${SLOTS_BY_CMD[FS('command').lv+1]||mx} 个</button>`:''}</div>
-   <div class="scroll" data-scroll="slots">
-   ${cls.length?`<div class="banner gold" data-a="M12">${mi('coin',20)}<span class="grow"><b>${cls.length} 笔有收益可领</b> · 成交额 <span class="num">${fmt(grossSum)}</span> − 手续费 <span class="num">${fmt(feeSum)}</span> = 可领 <b class="num">${fmt(gross)}</b></span><button class="btn gold" data-act="claimAll" data-k="claimAll" data-hint="Enter:全部领取">全部领取 ${fmt(gross)}</button></div>`:''}
-   ${exp.length?`<div class="banner info">${mi('info',18)}<span class="grow">${exp.length} 笔挂单已到期，物品还在交易行。可原位重新上架（重新收保证金）或领回仓库。</span><button class="btn sm" data-act="reclaimAll" data-k="reclaimAll">全部领回</button></div>`:''}
-   ${rows}
-   ${free>0?`<button class="emptyslot" data-act="focusStash" data-a="M13" data-k="emptyslot">${mi('box',22)}<span><b>还有 ${free} 个空售位</b><br><span class="dim" style="font-size:14px">在右侧仓库选物品上架；带锁的是绑定物品，不能上架</span></span></button>`:`<div class="banner err">${mi('warn',18)}<span class="grow">售位已满（${used}/${mx}）。下架、领回或等成交领取后可继续上架。</span></div>`}
-   </div></section>
-  <section class="panel stash" aria-labelledby="sth"><div class="ph"><h2 id="sth">仓库</h2><span class="dim num">${usedCells()} / ${cap()} 格</span><button class="btn sm" style="margin-left:auto" aria-pressed="${multi}" data-act="multi" data-k="multi" data-a="M16">${multi?'退出多选':'多选上架'}</button></div>
-   <div class="toolbar stb" data-a="L5"><label class="field"><span class="sr">搜索仓库</span>${ic('search')}<input id="ssearch" type="search" placeholder="搜索仓库  /" value="${esc(sq)}" data-k="ssearch" autocomplete="off">${sq?`<button class="iconbtn clr" data-act="clearSSearch" aria-label="清除搜索" data-k="sclrx" tabindex="-1">${ic('x')}</button>`:''}</label>
-    <span class="seg" role="group" aria-label="仓库筛选"><button aria-selected="${U.mkt.stashFilter==='all'}" data-act="stashF" data-id="all" data-k="sf-all">全部</button><button aria-selected="${U.mkt.stashFilter==='ok'}" data-act="stashF" data-id="ok" data-k="sf-ok">只看可上架</button></span>
-    <label class="muted lbl" style="margin-left:auto">排序<select class="sel" id="ssort" data-k="ssort">${STASH_SORTS.map(([v,t])=>`<option value="${v}" ${(U.mkt.ssort||'def')===v?'selected':''}>${t}</option>`).join('')}</select></label></div>
-   ${sNote}
-   ${sel.length?`<div class="batchbar" role="status">${mi('check',16)}<span class="grow">已选 ${sel.length} 种 · ${sel.reduce((a,id)=>a+sellable(id),0)} 件可上架${sel.filter(id=>!st.includes(id)).length?` · <span class="gold">其中 ${sel.filter(id=>!st.includes(id)).map(id=>I[id].n).join('、')} 不在当前结果里</span>`:''}</span><button class="btn sm" data-act="selClear" data-k="selClear">清空</button><button class="btn sm gold" data-act="batchList" data-k="batchGo">批量上架 ${sel.length} 种</button></div>`:''}
-   <div class="sgrid scroll" data-grid="auto" data-a="M14">${cellHtml||sEmpty}</div>
-   <div class="stash-foot" aria-live="polite">${info}</div></section>
- </div>`}
-function renderRecords(){const r={...S.records};const dRow=x=>x.dep!=null?`<div class="rec">${art(x.item)}<div><div><b>${I[x.item].n}</b> <span class="num muted">×${x.qty}</span> <span class="chip mute">${x.re?'重新上架':'上架'}</span></div><div class="st2 num">${dstamp(x.at)} · 保证金（不退还）</div></div><b class="num">−${fmt(x.dep)}</b></div>`:null;r.sell=[...(S.records.sell||[]),...(S.records.dep||[])].sort((a,b)=>b.at-a.at);
- const bRow=x=>`<div class="rec">${art(x.item)}<div><div><b>${I[x.item].n}</b> <span class="num muted">×${x.qty}</span></div><div class="st2 num">${dstamp(x.at)} · 均价 ${fmt(Math.round(x.total/x.qty))}</div></div><b class="num">−${fmt(x.total)}</b></div>`;
- const sRow=x=>dRow(x)||`<div class="rec">${art(x.item)}<div><div><b>${I[x.item].n}</b> <span class="num muted">×${x.qty}</span></div><div class="st2 num">${dstamp(x.at)} · 成交 ${fmt(x.gross)} − 手续费 ${fmt(x.fee)}</div></div><b class="num mint">+${fmt(x.gross-x.fee)}</b></div>`;
- const col=(k,t,fn)=>`<section class="panel" style="display:flex;flex-direction:column;min-height:0"><div class="ph"><h2>${t}</h2><span class="dim">${r[k].length} 笔</span>${k==='sell'?'<span class="dim" style="margin-left:auto;font-size:14px">成交为到手净额；保证金单列</span>':''}</div><div class="scroll" style="flex:1">${r[k].length?r[k].map(fn).join(''):`<div class="empty"><div><h4>暂无${t}</h4><p>${k==='buy'?'在「购买」里成交后会记录在这里。':'挂单成交后会记录在这里。下架、领回不计入。'}</p></div></div>`}</div></section>`;
- return `<div class="body records">${col('buy','购买记录',bRow)}${col('sell','出售与保证金',sRow)}</div>`}
+   <section class="panel slots" aria-labelledby="slh" data-drop="slots"><div class="ph"><h2 id="slh">我的挂单</h2><span class="chip ${free?'mute':'bad'}" data-a="M11">售位 ${used}/${mx} · 每件占 1 个</span>${mx<SLOTS_BY_CMD[SLOTS_BY_CMD.length-1]?`<button class="link" style="font-size:14px" data-act="gotoFac" data-id="command" data-k="slotup">升级指挥中心 → ${SLOTS_BY_CMD[FS('command').lv+1]||mx} 个</button>`:''}</div>
+    <div class="scroll" data-scroll="slots">
+    ${cls.length?`<div class="banner gold" data-a="M12">${mi('coin',20)}<span class="grow"><b>${cls.length} 笔可领取</b> · 成交额 <span class="num">${fmt(grossSum)}</span> − 手续费 <span class="num">${fmt(feeSum)}</span>${refSum?` + 退还保证金 <span class="num">${fmt(refSum)}</span>`:''} = 可领 <b class="num">${fmt(gross)}</b></span><button class="btn gold" data-act="claimAll" data-k="claimAll" data-hint="Enter:全部领取">全部领取 ${fmt(gross)}</button></div>`:''}
+    ${exp.length?`<div class="banner info">${mi('info',18)}<span class="grow">${exp.length} 笔挂单已到期，物品还在交易行；没卖出的保证金已退还，在“可领取”里。可原位重新上架（重新预扣保证金），或领回仓库。</span><button class="btn sm" data-act="reclaimAll" data-k="reclaimAll">全部领回</button></div>`:''}
+    ${rows}
+    ${free>0?`<button class="emptyslot" data-act="focusStash" data-a="M13" data-k="emptyslot">${mi('box',22)}<span><b>还有 ${free} 个空售位</b><br><span class="dim" style="font-size:14px">点右侧仓库里的物品，或把物品拖进这里（每件占 1 个售位；带锁的是绑定物品，不能上架）</span></span></button>`:`<div class="banner err" data-drop-full>${mi('warn',18)}<span class="grow">售位已满（${used}/${mx}）。下架、领回，或等东西卖掉后才能继续上架。</span></div>`}
+    </div></section>
+   <section class="panel stash" aria-labelledby="sth"><div class="ph"><h2 id="sth">仓库</h2><span class="dim num">${usedCells()} / ${cap()} 格</span><button class="btn sm" style="margin-left:auto" aria-pressed="${multi}" data-act="multi" data-k="multi" data-a="M16">${multi?'退出多选':'多选上架'}</button></div>
+    <div class="toolbar stb" data-a="L5"><label class="field"><span class="sr">搜索仓库</span>${ic('search')}<input id="ssearch" type="search" placeholder="搜索仓库  /" value="${esc(sq)}" data-k="ssearch" autocomplete="off">${sq?`<button class="iconbtn clr" data-act="clearSSearch" aria-label="清除搜索" data-k="sclrx" tabindex="-1">${ic('x')}</button>`:''}</label>
+     <span class="seg" role="group" aria-label="仓库筛选"><button aria-selected="${U.mkt.stashFilter==='all'}" data-act="stashF" data-id="all" data-k="sf-all">全部</button><button aria-selected="${U.mkt.stashFilter==='ok'}" data-act="stashF" data-id="ok" data-k="sf-ok">只看可上架</button></span>
+     <label class="muted lbl" style="margin-left:auto">排序<select class="sel" id="ssort" data-k="ssort">${STASH_SORTS.map(([v,t])=>`<option value="${v}" ${(U.mkt.ssort||'def')===v?'selected':''}>${t}</option>`).join('')}</select></label></div>
+    ${sNote}
+    ${sel.length?`<div class="batchbar" role="status">${mi('check',16)}<span class="grow">已选 ${selN} 种 · ${selU} 件可上架${sel.filter(k=>!st.includes(keyId(k))).length?` · <span class="gold">其中 ${sel.filter(k=>!st.includes(keyId(k))).map(k=>I[keyId(k)].n).join('、')} 不在当前结果里</span>`:''}</span><button class="btn sm" data-act="selClear" data-k="selClear">清空</button><button class="btn sm gold" data-act="batchList" data-k="batchGo">批量上架 ${selN} 种</button></div>`:''}
+    <div class="sgrid scroll" data-grid="auto" data-a="M14">${cellHtml||sEmpty}</div>
+    <div class="stash-foot" aria-live="polite">${info}</div></section>
+  </div>`}
+function renderRecords(){const r={...S.records};
+ const bRow=x=>`<div class="rec">${art(x.item)}<div><div><b>${I[x.item].n}</b> <span class="num muted">×${x.qty}</span></div><div class="st2 num">${dstamp(x.at)} · 平均每件 ${fmt(Math.round(x.total/x.qty))}</div></div><b class="num">−${fmt(x.total)}</b></div>`;
+ const sRow=x=>`<div class="rec">${art(x.item)}<div><div><b>${I[x.item].n}</b> <span class="num muted">×${x.qty}</span></div><div class="st2 num">${dstamp(x.at)} · 成交 ${fmt(x.gross)} − 手续费 ${fmt(x.fee)}</div></div><b class="num mint">+${fmt(x.gross-x.fee)}</b></div>`;
+ const col=(k,t,fn)=>`<section class="panel" style="display:flex;flex-direction:column;min-height:0"><div class="ph"><h2>${t}</h2><span class="dim">${r[k].length} 笔</span>${k==='sell'?'<span class="dim" style="margin-left:auto;font-size:14px">只记成交；金额 = 成交额 − 手续费</span>':''}</div><div class="scroll" style="flex:1">${r[k].length?r[k].map(fn).join(''):`<div class="empty"><div><h4>暂无${t}</h4><p>${k==='buy'?'在「购买」里成交后会记录在这里。':'挂单成交后会记录在这里。下架、领回、退还的保证金不算。'}</p></div></div>`}</div></section>`;
+ return `<div class="body records">${col('buy','购买记录',bRow)}${col('sell','出售记录',sRow)}</div>`}
 
 function rfSig(m){return m.rows.filter(r=>r.on&&r.ok).map(r=>r.id+':'+r.qty).join()}
 /* ===== 弹窗 ===== */
 function holdBtn(act,label,cls='primary',k='m-go',extra=''){const dbl=U.settings.confirm==='double';return `<button class="btn ${cls} hold" data-hold="${act}" data-k="${k}" ${extra} data-hint="${dbl?'Enter×2:确认':'按住 Enter:确认'}">${label} <span class="holdtag">${dbl?'· 连按两次':'· 按住确认'}</span></button>`}
 function stepper(act,val,min,max,k,lbl){return `<div class="stepper"><button data-act="step" data-s="${act}" data-d="-1" ${val<=min?'disabled':''} aria-label="减少${lbl}" tabindex="-1">−</button><input class="num" inputmode="numeric" value="${val}" aria-label="${lbl}" data-k="${k}" data-in="${act}"><button data-act="step" data-s="${act}" data-d="1" ${val>=max?'disabled':''} aria-label="增加${lbl}" tabindex="-1">+</button></div>`}
 function billHtml(price,qty,id){const b=bill(price,qty);return `<dl class="bill" data-a="M17"><dt>成交额 <span class="sub">${fmt(price)} × ${qty}</span></dt><dd class="num">${fmt(b.gross)}</dd>
- <dt>手续费 8% <span class="sub">成交时从收益中扣，累计成交额 × 8% 向上取整</span></dt><dd class="num red">−${fmt(b.fee)}</dd>
- <dt class="tot">全部售出到手</dt><dd class="num">${fmt(b.receive)}</dd>
- <dt>保证金 2% <span class="sub">上架时立即扣除，<b>不退还</b>（含下架、到期）</span></dt><dd class="num red">−${fmt(b.deposit)}</dd>
- <dt class="tot">全部售出净收益</dt><dd class="num ${b.net<0?'red':'mint'}">${b.net<0?'−':'+'}${fmt(Math.abs(b.net))}</dd></dl>`}
+  <dt>手续费 8% <span class="sub">成交时扣</span></dt><dd class="num red">−${fmt(b.fee)}</dd>
+  <dt class="tot">卖完能拿到 <span class="sub">成交额 − 手续费</span></dt><dd class="num">${fmt(b.receive)}</dd>
+  <dt>保证金 2% <span class="sub">现在先扣。卖出的部分转为费用，到期没卖出的退还，主动下架不退</span></dt><dd class="num red">−${fmt(b.deposit)}</dd>
+  <dt class="net">扣掉保证金，全部卖完净赚</dt><dd class="num net ${b.net<0?'red':'mint'}">${b.net<0?'−':'+'}${fmt(Math.abs(b.net))}</dd></dl>`}
 function refillRows(m){return m.rows.map(r=>{const c=alloc(r.id,r.qty),ok=!c.short&&offers(r.id)>0,cost=ok?costOf(r.id,r.qty):0;r.ok=ok;if(!ok)r.on=false;
- const tiers=ok?c.a.map((n,i)=>n?`${fmt(L(r.id)[i][0])}×${n}`:'').filter(Boolean).join(' + '):'';
- return `<div class="rf-row ${r.on?'':'off'}"><input type="checkbox" ${r.on?'checked':''} ${ok?'':'disabled'} data-act="rfTog" data-id="${r.id}" data-k="rf-${r.id}" aria-label="购买 ${I[r.id].n}">${art(r.id)}
-  <div><div><b>${I[r.id].n}</b>${I[r.id].bindBuy?` <span class="chip warn" style="height:22px">${ic('lock')}买后绑定</span>`:''}</div><div class="tiers">还缺 ${r.need} · ${ok?tiers:`<span class="red">在售不足（在售 ${offers(r.id)}），已取消勾选</span>`}</div></div>
-  ${ok?stepper('rfQty:'+r.id,r.qty,r.need,Math.max(r.need,offers(r.id)),'rq-'+r.id,I[r.id].n+'数量'):'<span></span>'}
-  <b class="num" style="text-align:right">${ok?fmt(cost):'—'}</b>
-  <button class="btn sm ghost" data-act="rfQuote" data-id="${r.id}" data-k="rfq-${r.id}">查看报价</button></div>`}).join('')}
-function renderModal(){const m=U.modal,root=$('#modalRoot');if(!m){root.innerHTML='';return}
+  return `<div class="rf-row ${r.on?'':'off'}"><input type="checkbox" ${r.on?'checked':''} ${ok?'':'disabled'} data-act="rfTog" data-id="${r.id}" data-k="rf-${r.id}" aria-label="购买 ${I[r.id].n}">${art(r.id)}
+   <div><div><b>${I[r.id].n}</b> <span class="num muted">×${r.qty}</span>${I[r.id].bindBuy?` <span class="chip warn" style="height:22px">${ic('lock')}买来不能再上架</span>`:''}</div><div class="tiers">还缺 ${r.need} 件${ok?'':` · <span class="red">在售不够（现在只有 ${offers(r.id)} 件），已取消勾选</span>`}</div></div>
+   <b class="num" style="text-align:right">${ok?fmt(cost):'—'}</b>
+   <span class="rbt"><button class="btn sm ghost" data-act="itemInfo" data-id="${r.id}" data-k="rfi-${r.id}">查看物品</button><button class="btn sm ghost" data-act="rfQuote" data-id="${r.id}" data-k="rfq-${r.id}">查看价格</button></span></div>`}).join('')}
+function renderModal(ro){const m=U.modal,root=ro||$('#modalRoot');if(!m){root.innerHTML='';return}
  let t='',b='',f='',cls='',role='dialog';
  if(m.type==='buy'){const it=I[m.id];const {a}=alloc(m.id,m.qty);const cost=costOf(m.id,m.qty);
   const rows=a.map((n,i)=>n?`<dt><span class="num">${fmt(L(m.id)[i][0])}</span> × <span class="num">${n}</span></dt><dd class="num">${fmt(n*L(m.id)[i][0])}</dd>`:'').join('');
-  const head=`<div style="display:flex;gap:16px;align-items:center">${art(m.id,'width:72px;height:72px')}<div><div style="font-size:18px;font-weight:600">${it.n} <span class="num muted">×${m.qty}</span></div><div class="muted" style="font-size:14px">低价优先，跨 ${a.filter(Boolean).length} 个价位成交</div></div></div>`;
-  if(m.phase==='price'){role='alertdialog';t='报价已变化';b=`${head}<div class="warnline r" role="alert">${mi('warn')}<span>有人先买走了低价挂单。<b>${m.qty} 件</b>最高应付从 <b class="num">${fmt(m.maxTotal)}</b> 变为 <b class="num">${fmt(m.newTotal)}</b>（+${fmt(m.newTotal-m.maxTotal)}）。尚未扣款。</span></div><dl class="kv">${rows}<dt class="total">新合计</dt><dd class="total num">${fmt(m.newTotal)}</dd><dt>支付后余额</dt><dd class="num">${fmt(S.player.coins-m.newTotal)}</dd></dl>`;
+  const head=`<div style="display:flex;gap:16px;align-items:center">${art(m.id,'width:72px;height:72px')}<div><div style="font-size:18px;font-weight:600">${it.n} <span class="num muted">×${m.qty}</span></div><div class="muted" style="font-size:14px">先买最便宜的：${a.map((n,i)=>n?`${n} 件按 ${fmt(L(m.id)[i][0])}`:'').filter(Boolean).join('，')}</div></div></div>`;
+  if(m.phase==='price'){role='alertdialog';t='价格已变化';b=`${head}<div class="warnline r" role="alert">${mi('warn')}<span>有人先买走了便宜的挂单。<b>${m.qty} 件</b>原来最多付 <b class="num">${fmt(m.maxTotal)}</b>，现在要付 <b class="num">${fmt(m.newTotal)}</b>（+${fmt(m.newTotal-m.maxTotal)}）。还没有扣款。</span></div><dl class="kv">${rows}<dt class="total">新合计</dt><dd class="total num">${fmt(m.newTotal)}</dd><dt>支付后余额</dt><dd class="num">${fmt(S.player.coins-m.newTotal)}</dd></dl>`;
    f=`<button class="btn" data-act="mClose" data-k="m-cancel" data-safe="1">不买了</button>${holdBtn('buyNew',`按新价购买 ${fmt(m.newTotal)}`)}`}
-  else if(m.phase==='partial'){role='alertdialog';t='在售数量不足';b=`${head}<div class="warnline y" role="alert">${mi('warn')}<span>只剩 <b>${m.avail} 件</b>在售（你要买 ${m.qty} 件）。尚未扣款。</span></div><dl class="kv"><dt>买现有 ${m.avail} 件</dt><dd class="num">${fmt(m.newTotal)}</dd></dl>`;
+  else if(m.phase==='partial'){role='alertdialog';t='在售数量不足';b=`${head}<div class="warnline y" role="alert">${mi('warn')}<span>只剩 <b>${m.avail} 件</b>在售（你要买 ${m.qty} 件）。还没有扣款。</span></div><dl class="kv"><dt>买现有 ${m.avail} 件</dt><dd class="num">${fmt(m.newTotal)}</dd></dl>`;
    f=`<button class="btn" data-act="mClose" data-k="m-cancel" data-safe="1">不买了</button>${m.avail?holdBtn('buyAvail',`买 ${m.avail} 件 · ${fmt(m.newTotal)}`):''}`}
   else if(m.phase==='fail'){role='alertdialog';t='未能购买';const nx=m.code==='space'?`<button class="btn" data-act="gotoSell" data-k="m-alt">去出售页整理仓库</button>`:m.code==='coins'&&claimableTotal()?`<button class="btn" data-act="gotoClaim" data-k="m-alt">去领取收益 ${fmt(claimableTotal())}</button>`:'';b=`${head}<div class="warnline r" role="alert">${mi('warn')}<span><b>${m.err}</b>。未扣款，数量已保留。</span></div>`;
    f=`${nx}<button class="btn primary" data-act="mClose" data-k="m-go">返回修改</button>`}
   else if(m.phase==='network'){role='alertdialog';t='结果未确认';b=`${head}<div class="warnline y" role="alert">${mi('warn')}<span>网络中断，暂时不知道这笔是否成交。重试会使用同一笔订单号，<b>不会重复扣款</b>。</span></div>`;
    f=`<button class="btn" data-act="mClose" data-k="m-cancel">稍后查看</button><button class="btn primary" data-act="buyRetry" data-k="m-go">重试确认</button>`}
-  else{t=`确认购买`;m.maxTotal=cost;b=`${head}<dl class="kv">${rows}<dt class="total">最高支付</dt><dd class="total num">${fmt(cost)} 基地币</dd><dt>支付后余额</dt><dd class="num">${fmt(S.player.coins-cost)}</dd></dl>${it.bindBuy?`<div class="warnline y">${mi('lock',16)}<span>购买所得为<b>绑定物品</b>：可用于升级和生产，不能再上架出售。</span></div>`:''}`;
+  else{t=`确认购买`;m.maxTotal=cost;b=`${head}<dl class="kv">${rows}<dt class="total">最多支付 <span class="sub2">实际按成交价扣</span></dt><dd class="total num">${fmt(cost)} 基地币</dd><dt>支付后余额</dt><dd class="num">${fmt(S.player.coins-cost)}</dd></dl>${it.bindBuy?`<div class="warnline y">${mi('lock',16)}<span>买来的物品会<b>绑定</b>：可以用于升级和生产，但不能再上架出售。</span></div>`:''}`;
    f=`<span class="left">${mi('info',14)} 价格若变贵会先提示，不会直接扣款</span><button class="btn" data-act="mClose" data-k="m-cancel">返回修改</button><button class="btn primary" data-act="buyGo" data-k="m-go" data-hint="Enter:确认支付">确认支付 ${fmt(cost)}</button>`}}
- if(m.type==='refill'){const d=FD(m.f);if(m.phase==='price'&&m.psig!==rfSig(m)){m.phase=null}cls='mid';t=m.kind==='prod'?`补齐生产材料 · ${I[RECIPES[m.f].find(x=>x.id===m.recipe).out].n}`:`补齐材料 · ${d.n} Lv.${FS(m.f).lv+1}`;const rowsH=refillRows(m);const on=m.rows.filter(r=>r.on&&r.ok);const total=on.reduce((a,r)=>a+costOf(r.id,r.qty),0);const cells=on.length?needCells(on.map(r=>[r.id,r.qty])):0;const off=m.rows.filter(r=>!r.ok);
+ if(m.type==='refill'){const d=FD(m.f);if(m.phase==='price'&&m.psig!==rfSig(m)){m.phase=null}cls='mid';t=m.kind==='prod'?`补齐生产材料 · ${I[RECIPES[m.f].find(x=>x.id===m.recipe).out].n}`:`补齐材料 · ${d.n} Lv.${FS(m.f).lv+1}`;const rowsH=refillRows(m);const opCost=m.kind==='prod'?RECIPES[m.f].find(x=>x.id===m.recipe).coin:(upInfo(m.f)||{cost:0}).cost;const on=m.rows.filter(r=>r.on&&r.ok);const total=on.reduce((a,r)=>a+costOf(r.id,r.qty),0);const cells=on.length?needCells(on.map(r=>[r.id,r.qty])):0;const off=m.rows.filter(r=>!r.ok);
   if(!m.phase||m.phase==='review')m.maxTotal=total;
-  b=`<p class="muted" style="margin:0">按交易行当前最低价一次买齐勾选的材料。<b>任何一项买不到，整单都不成交、不扣款。</b></p>
+  b=`<p class="muted" style="margin:0">按交易行现在最便宜的价格，一次买齐勾选的材料。<b>任何一项买不到，整单都不成交、不扣款。</b></p>
   ${m.err?`<div class="warnline r" role="alert">${mi('warn')}<span>${m.err}</span></div>`:''}
-  ${m.phase==='price'?`<div class="warnline r" role="alert">${mi('warn')}<span>报价已变化：最高应付 <b class="num">${fmt(m.maxTotal)}</b> → <b class="num">${fmt(m.newTotal)}</b>。尚未扣款。</span></div>`:''}
+  ${m.phase==='price'?`<div class="warnline r" role="alert">${mi('warn')}<span>价格已变化：原来最多付 <b class="num">${fmt(m.maxTotal)}</b>，现在要付 <b class="num">${fmt(m.newTotal)}</b>。还没有扣款。</span></div>`:''}
   <div data-a="F11">${rowsH}</div>
+   ${(()=>{const left=S.player.coins-(m.phase==='price'?m.newTotal:total),gap=opCost-Math.max(0,left);return opCost>0&&on.length&&gap>0?`<div class="rf-op" data-a="F14"><div><b>${m.kind==='prod'?'生产费用':'升级费用'}</b><div class="tiers">补齐后仍缺 <b class="num red">${fmt(gap)}</b> 基地币（需要 ${fmt(opCost)}，补齐后你只剩 ${fmt(Math.max(0,left))}）</div></div><button class="btn sm" data-act="oos" data-msg="行动" data-k="rf-act">前往行动</button></div>`:''})()}
   ${off.length?`<div class="warnline y">${mi('warn',16)}<span>${off.map(r=>I[r.id].n).join('、')} 交易行在售不足，需要通过行动获取。其余材料仍可先买。</span></div>`:''}
   ${m.kind==='up'?`<label class="rf-auto"><input type="checkbox" ${m.autoSub?'checked':''} data-act="rfAuto" data-k="rf-auto"><span><b>买齐后直接提交到 ${d.n}</b>${matInfo(m.f).can?`（连同仓库已有的 ${matInfo(m.f).can} 件）`:''}<br><span class="note">提交后锁定在本设施、不能取回。取消勾选则只买不交。</span>${m.autoWhy?`<br><span class="conf">${mi('warn',14)} 默认没勾：全部提交后${m.autoWhy}</span>`:''}</span></label>`:''}
-  <dl class="kv"><dt>合计 ${on.reduce((a,r)=>a+r.qty,0)} 件</dt><dd class="num total">${fmt(m.phase==='price'?m.newTotal:total)} 基地币</dd><dt>支付后余额</dt><dd class="num ${S.player.coins-total<0?'red':''}">${fmt(S.player.coins-(m.phase==='price'?m.newTotal:total))}</dd><dt>仓库占用</dt><dd class="num">+${Math.max(0,cells)} 格 · 剩 ${cap()-usedCells()-Math.max(0,cells)} 格</dd></dl>`;
+  <dl class="kv"><dt>合计 ${on.reduce((a,r)=>a+r.qty,0)} 件</dt><dd class="num total">${fmt(m.phase==='price'?m.newTotal:total)} 基地币</dd><dt>支付后余额</dt><dd class="num ${S.player.coins-total<0?'red':''}">${fmt(S.player.coins-(m.phase==='price'?m.newTotal:total))}</dd>${cap()-usedCells()-Math.max(0,cells)<=20?`<dt>放进仓库后还剩</dt><dd class="num">${Math.max(0,cap()-usedCells()-Math.max(0,cells))} 格</dd>`:''}</dl>`;
   const can=on.length>0&&total<=S.player.coins;
-  f=`<span class="left">${mi('info',14)} 查看报价后按 Esc 回到此清单</span><button class="btn" data-act="mClose" data-k="m-cancel" ${m.phase==='price'?'data-safe="1"':''}>${m.phase==='price'?'不买了':'取消'}</button>${m.phase==='price'?holdBtn('refillNew',`按新价购买 ${fmt(m.newTotal)}`):can?`<button class="btn primary" data-act="refillGo" data-k="m-go" data-hint="Enter:购买">${m.kind==='up'&&m.autoSub?(()=>{const pl=matInfo(m.f).rows.reduce((A,r)=>{const b=(on.find(x=>x.id===r.id)||{qty:0}).qty;A.sub+=Math.min(r.left,r.h+b);A.extra+=Math.max(0,b-r.short);return A},{sub:0,extra:0});return `买 ${on.reduce((a,r)=>a+r.qty,0)} 件并向${d.n}提交 ${pl.sub} 件${pl.extra?`（多 ${pl.extra} 件留仓）`:''}`})():`购买 ${on.reduce((a,r)=>a+r.qty,0)} 件`} · ${fmt(total)}</button>`:`<button class="btn primary" aria-disabled="true" data-act="blocked" data-msg="${on.length?'基地币不足':'没有勾选可买的材料'}" data-k="m-go">${on.length?'基地币不足':'没有可买的材料'}</button>`}`}
- if(m.type==='list'){const it=I[m.id],bd=bounds(m.id),sp=samples(m.id),relist=m.lid?S.listings.find(x=>x.id===m.lid):null;const maxQ=relist?relist.qty-relist.sold:sellable(m.id);
-  cls='wide';t=relist?`重新上架 · ${it.n}`:`上架 · ${it.n}`;const low=m.price<bd.warn,lowHold=low&&sp>=5;const bad=m.price<bd.min||m.price>bd.max;const b2=bill(m.price,m.qty);
-  const rank=L(m.id).filter(x=>x[0]<m.price).reduce((a,x)=>a+x[1],0);
-  b=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px"><div style="display:flex;flex-direction:column;gap:16px">
-   <div style="display:flex;gap:16px;align-items:center">${art(m.id,'width:72px;height:72px')}<div><div style="font-size:18px;font-weight:600">${it.n}</div><div class="muted" style="font-size:14px">${relist?`到期未售 ${maxQ} 件，原位重新上架（不占新售位）`:`可上架 ${maxQ} 件${boundOf(m.id)?` · 另有 ${boundOf(m.id)} 件绑定不可上架`:''}`}</div></div></div>
-   ${refBlock(m.id)}<div class="mtrend">${trendSvg(m.id,440,84)}</div>
-   <div><div class="sec-title">数量 <span class="line"></span></div><div style="display:flex;gap:8px;align-items:center">${stepper('lQty',m.qty,1,maxQ,'lqty','数量')}<button class="btn sm" data-act="lQtySet" data-id="1" data-k="lq1">1</button><button class="btn sm" data-act="lQtySet" data-id="${maxQ}" data-k="lqa">全部 ${maxQ}</button></div></div>
-   <div><div class="sec-title">单价 <span class="line"></span><span class="note" style="font-weight:400">←→ 调 ${bd.step} · Shift 调 ${bd.step*10}</span></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${stepper('lPrice',m.price,bd.min,bd.max,'lprice','单价')}<button class="btn sm" data-act="lPriceSet" data-id="${refPrice(m.id)}" data-k="lpr">参考价 ${fmt(refPrice(m.id))}</button>${lowest(m.id)?`<button class="btn sm" data-act="lPriceSet" data-id="${Math.max(bd.min,lowest(m.id)-bd.step)}" data-k="lpl">比最低价低 ${bd.step}</button>`:''}</div>
-    <div class="qnote ${bad?'err':''}" style="margin-top:6px">允许范围 ${fmt(bd.min)}–${fmt(bd.max)}（参考价的 50%–200%，【待定】以后端为准）${bad?' · 超出范围':''}</div></div>
-   ${low?`<div class="warnline ${lowHold?'r':'y'}" data-a="M18">${mi('warn',16)}<span>单价低于参考价的 80%（${fmt(Math.ceil(bd.warn))}）。${lowHold?'可能很快被买走而少赚，确认需按住。':`参考价只有 ${sp} 笔成交样本，偏差可能较大，仅作提醒。`}</span></div>`:''}
-   </div><div style="display:flex;flex-direction:column;gap:16px">
-   <div><div class="sec-title">你的位置 <span class="line"></span><span class="note" style="font-weight:400">${rank?`前面有 ${rank} 件更便宜`:'你将是最低价'}</span></div>${ladderHtml(m.id,null,{p:m.price,q:m.qty})}</div>
-   ${billHtml(m.price,m.qty,m.id)}</div></div>`;
-  const okc=!bad&&S.player.coins>=b2.deposit&&(relist||slotsUsed()<slotMax());const lbl=`上架 ${m.qty} 件 · 扣保证金 ${fmt(b2.deposit)}`;
-  f=`<span class="left">${mi('info',14)} 挂牌 48 小时；到期可原位重新上架</span><button class="btn" data-act="mClose" data-k="m-cancel">取消</button>${!okc?`<button class="btn primary" aria-disabled="true" data-act="blocked" data-msg="${bad?'单价超出允许范围':S.player.coins<b2.deposit?'余额不足以支付保证金':'售位已满'}" data-k="m-go">${bad?'单价超出范围':S.player.coins<b2.deposit?'保证金不足':'售位已满'}</button>`:lowHold?holdBtn('listGo',lbl,'gold'):`<button class="btn gold" data-act="listGo" data-k="m-go" data-hint="Enter:上架">${lbl}</button>`}`}
- if(m.type==='batch'){cls='wide';t=m.done?'批量上架结果':`批量上架 · ${m.rows.length} 种`;const free=slotMax()-slotsUsed();
-  const rws=m.rows.map((r,i)=>{const bd=bounds(r.id),bb=bill(r.price,r.qty),low=r.price<bd.warn;return `<div class="brow">${art(r.id)}<div><b>${I[r.id].n}</b><div class="st2">可上架 ${sellable(r.id)||r.qty} · 参考价 ${fmt(refPrice(r.id))}</div></div>
-   ${m.done?`<span class="num">×${r.qty}</span><span class="num">${fmt(r.price)}/件</span><span class="num">${fmt(bb.deposit)}</span><span></span><span class="${r.res.ok?'res-ok':'res-bad'}">${r.res.ok?'✓ 已上架':'✗ '+r.res.why}</span>`:
-   `${stepper('bQty:'+i,r.qty,1,sellable(r.id),'bq-'+i,'数量')}${stepper('bPrice:'+i,r.price,bd.min,bd.max,'bp-'+i,'单价')}<span class="num">${fmt(bb.deposit)}</span><span class="num">${fmt(bb.receive)}</span><span>${low?`<span class="gold">${mi('warn',14)} 低于参考价 80%</span>`:i>=free?'<span class="red">超出空售位</span>':'<span class="muted">—</span>'}${m.rows.length>1?` <button class="link" data-act="bRemove" data-i="${i}" data-k="brm-${i}" aria-label="把${I[r.id].n}移出本次上架">移出</button>`:''}</span>`}</div>`}).join('');
-  const okRows=m.rows.slice(0,Math.max(0,free)),tot=okRows.reduce((a,r)=>a+bill(r.price,r.qty).deposit,0),overN=m.rows.length-okRows.length;const anyLow=m.rows.some(r=>r.price<bounds(r.id).warn&&samples(r.id)>=5);
-  b=`<p class="muted" style="margin:0">每种物品默认按参考价、全部数量上架，可逐行调整。逐笔提交：某一笔失败不影响其他笔，结果会逐行显示。</p>
-  <div><div class="brow h"><span></span><span>物品</span><span>数量</span><span>单价</span><span>保证金</span><span>售完到手</span><span>${m.done?'结果':'提醒'}</span></div>${rws}</div>
-  ${!m.done&&m.rows.length>free?`<div class="warnline y">${mi('warn',16)}<span>空售位只有 ${free} 个，超出的 ${m.rows.length-free} 笔会上架失败。</span></div>`:''}
-  ${m.done?'':`<dl class="kv"><dt>保证金合计（立即扣除，不退还）</dt><dd class="num total">${fmt(tot)}</dd></dl>`}`;
-  f=m.done?`<button class="btn primary" data-act="mClose" data-k="m-go">完成</button>`:`<button class="btn" data-act="mClose" data-k="m-cancel">取消</button>${anyLow?holdBtn('batchGo',`上架 ${okRows.length} 种 共 ${okRows.reduce((a,r)=>a+r.qty,0)} 件 · 扣 ${fmt(tot)}${overN?`（另 ${overN} 种无空售位）`:''}`,'gold'):`<button class="btn gold" data-act="batchGo" data-k="m-go">上架 ${okRows.length} 种 共 ${okRows.reduce((a,r)=>a+r.qty,0)} 件 · 扣 ${fmt(tot)}${overN?`（另 ${overN} 种无空售位）`:''}</button>`}`}
- if(m.type==='delist'){const l=S.listings.find(x=>x.id===m.lid);role='alertdialog';t=`下架 ${I[l.item].n}？`;b=`<div style="display:flex;gap:16px;align-items:center">${art(l.item,'width:72px;height:72px')}<div><b>${I[l.item].n}</b> · 剩余 ${l.qty-l.sold} 件在售</div></div><div class="warnline y">${mi('warn',16)}<span>剩余 ${l.qty-l.sold} 件回到仓库；已扣的保证金 <b class="num">${fmt(l.deposit)}</b> <b>不退还</b>。${l.claimable?`已成交收益 ${fmt(l.claimable)} 仍可领取。`:''}</span></div>`;
-  f=`<button class="btn primary" data-act="mClose" data-k="m-cancel" data-safe="1">继续在售</button>${holdBtn('delistGo','下架','danger')}`}
+  f=`<span class="left">${mi('info',14)} 查看价格后按 Esc 回到这份清单</span><button class="btn" data-act="mClose" data-k="m-cancel" ${m.phase==='price'?'data-safe="1"':''}>${m.phase==='price'?'不买了':'取消'}</button>${m.phase==='price'?holdBtn('refillNew',`按新价购买 ${fmt(m.newTotal)}`):can?`<button class="btn primary" data-act="refillGo" data-k="m-go" data-hint="Enter:购买">${m.kind==='up'&&m.autoSub?(()=>{const pl=matInfo(m.f).rows.reduce((A,r)=>{const b=(on.find(x=>x.id===r.id)||{qty:0}).qty;A.sub+=Math.min(r.left,r.h+b);A.extra+=Math.max(0,b-r.short);return A},{sub:0,extra:0});return `买 ${on.reduce((a,r)=>a+r.qty,0)} 件并向${d.n}提交 ${pl.sub} 件${pl.extra?`（多 ${pl.extra} 件留仓）`:''}`})():`购买 ${on.reduce((a,r)=>a+r.qty,0)} 件`} · ${fmt(total)}</button>`:`<button class="btn primary" aria-disabled="true" data-act="blocked" data-msg="${on.length?'基地币不足':'没有勾选可买的材料'}" data-k="m-go">${on.length?'基地币不足':'没有可买的材料'}</button>`}`}
+  if(m.type==='list'){const it=I[m.id],bd=bounds(m.id),sp=samples(m.id),relist=m.lid?S.listings.find(x=>x.id===m.lid):null,inst=m.inst!=null,free=slotMax()-slotsUsed();
+   const maxQ=relist?relist.qty-relist.sold:inst?1:Math.max(1,Math.min(sellable(m.id),free)),noSlot=!relist&&free<1;
+   m.price=nearTier(m.id,m.price);m.qty=Math.max(1,Math.min(m.qty,maxQ));
+   const tiers=bd.tiers,pi=tierIdx(m.id,m.price),ri=refIdx(m.id),snapLo=snapLowest(m.id),lo0=lowest(m.id);
+   cls='wide';t=relist?`重新上架 · ${it.n}`:`上架 · ${it.n}`;const low=m.price<bd.warn,lowHold=low&&sp>=5;const b2=bill(m.price,m.qty);
+   const rank=L(m.id).filter(x=>x[0]<m.price).reduce((a,x)=>a+x[1],0);
+   const dv=inst?stashDur(m.id)[m.inst]:null;
+   const pos=i=>`calc(12px + (100% - 24px) * ${tiers.length>1?i/(tiers.length-1):0})`;
+   const loI=snapLo!=null?tierIdx(m.id,snapLo):null;
+   b=`<div class="lgrid"><div class="lcol">
+    <div style="display:flex;gap:16px;align-items:center">${art(m.id,'width:72px;height:72px')}<div style="flex:1"><div style="font-size:18px;font-weight:600">${it.n}${inst?` <span class="chip ${dv<60?'bad':'mute'}" style="height:24px">耐久 ${dv}</span>`:''}</div><div class="muted" style="font-size:14px">${relist?`到期没卖出 ${maxQ} 件，原位重新上架（沿用原来的售位，保证金重新预扣）`:inst?`这件装备单独上架`:`可上架 ${sellable(m.id)} 件${boundOf(m.id)?` · 另有 ${boundOf(m.id)} 件绑定不能上架`:''}`}</div></div><div class="dim" style="font-size:14px;text-align:right">价格更新于 ${clock(U.quotedAt||now())}<br><button class="link" data-act="refreshQuote" data-k="lrf">刷新</button></div></div>
+    <div class="pbox" data-a="M6">${lowestBlock(m.id)}${refBlock(m.id)}</div>
+    <div><div class="sec-title">现在的挂单 <span class="line"></span><span class="note" style="font-weight:400">${rank?`你的价格前面有 ${rank} 件更便宜的`:'你的价格将是最低'}</span></div><div data-live="lladder">${ladderHtml(m.id,null,{p:m.price,q:m.qty},true)}</div></div>
+    </div><div class="lcol">
+    <div><div class="sec-title">数量 <span class="line"></span><span class="note" style="font-weight:400" data-live="lslots">${relist?`沿用原来的 ${maxQ} 个售位`:`使用售位 <b class="num">${slotsUsed()+(noSlot?0:m.qty)}</b> / ${slotMax()}`}</span></div><div class="qsl">${stepper('lQty',m.qty,1,maxQ,'lqty','数量')}${sliderHtml('lQty',m.qty,1,Math.max(1,maxQ),'lqtysl','数量')}${maxQ>10?`<button class="btn sm" data-act="lQtySet" data-id="${maxQ}" data-k="lqa">全部 ${maxQ}</button>`:''}</div></div>
+    <div><div class="sec-title">单价 <span class="line"></span><span class="note" style="font-weight:400">←→ 调 1 档 · <span class="kbd">Q</span><span class="kbd">E</span> 调 5 档</span></div>
+     <div class="prow" data-live="lprice"><output class="pboxv num" aria-label="单价">${fmt(m.price)}</output><span class="pct ${m.price<refPrice(m.id)?'neg':m.price>refPrice(m.id)?'pos':''}">${m.price===refPrice(m.id)?'和参考价一样':`较参考价 ${pctVsRef(m.id,m.price)>0?'+':''}${pctVsRef(m.id,m.price)}%`}</span></div>
+     <div class="psl" data-a="M24"><button class="rnd" data-act="lPrice" data-d="-1" ${pi<=0?'disabled':''} aria-label="单价降一档" data-k="lpm" tabindex="-1">−</button>
+      <div class="ptrack">${sliderHtml('lPriceIdx',pi,0,tiers.length-1,'lps','单价（拖动选档）','data-hint="←→:调 1 档|Q:降 5 档|E:升 5 档"')}
+       <i class="tick ref" style="left:${pos(ri)}"></i>${loI!=null?`<i class="tick low" style="left:${pos(loI)}"></i>`:''}
+       <span class="tl ref" style="left:${pos(ri)}">参考价</span>${loI!=null&&Math.abs(loI-ri)>2?`<span class="tl low" style="left:${pos(loI)}">最低价</span>`:''}</div>
+      <button class="rnd" data-act="lPrice" data-d="1" ${pi>=tiers.length-1?'disabled':''} aria-label="单价升一档" data-k="lpp" tabindex="-1">+</button></div>
+     <div class="pquick"><button class="btn sm" data-act="lPriceRef" data-k="lpr">参考价 ${fmt(refPrice(m.id))}</button>${snapLo!=null?`<button class="btn sm" data-act="lPriceLow" data-k="lpl">贴最低价 ${fmt(snapLo)}</button>`:''}<button class="btn sm" data-act="lPriceMax" data-k="lpx">最高 ${fmt(bd.max)}</button></div>
+     <div class="qnote" style="margin-top:6px" data-live="lnote">可挂价格 ${fmt(bd.min)}–${fmt(bd.max)}（参考价的 ${Math.round(PRICE_LO*100)}%–${Math.round(PRICE_HI*100)}%，只能选价档上的价格）${pi<=0?' · <b class="gold">已到下限，不能再低</b>':pi>=tiers.length-1?' · <b class="gold">已到上限，不能再高</b>':''}${lo0!=null&&lo0<bd.min?` · <span class="gold">当前最低价 ${fmt(lo0)} 低于可挂范围，最低只能挂 ${fmt(bd.min)}</span>`:lo0!=null&&lo0>bd.max?` · <span class="gold">当前最低价 ${fmt(lo0)} 高于可挂范围</span>`:''}</div></div>
+    <div data-live="lwarn">${low?`<div class="warnline ${lowHold?'r':'y'}" data-a="M18">${mi('warn',16)}<span>单价比参考价低 ${Math.abs(pctVsRef(m.id,m.price))}%，可能很快被买走而少赚。${lowHold?'':`（参考价只有 ${sp} 笔成交，仅供参考）`}</span></div>`:''}${noSlot?`<div class="warnline r" role="alert">${mi('warn',16)}<span>售位已满（${slotsUsed()}/${slotMax()}），每件占 1 个售位。先下架、领回或等东西卖掉。</span></div>`:''}</div>
+    <div data-live="lbill">${billHtml(m.price,m.qty,m.id)}</div>
+    </div></div>`;
+   const okc=!noSlot&&S.player.coins>=b2.deposit;const lbl=`上架 ${m.qty} 件 · 扣保证金 ${fmt(b2.deposit)}`;
+   f=`<span class="left">${mi('info',14)} 挂牌 ${LIST_MS/60000} 分钟；到期没卖出的保证金退还，可原位重新上架</span><button class="btn" data-act="mClose" data-k="m-cancel">取消</button><span data-live="mfoot" style="display:contents">${!okc?`<button class="btn primary" aria-disabled="true" data-act="blocked" data-msg="${noSlot?'售位已满，每件占 1 个售位':'余额不足以支付保证金'}" data-k="m-go">${noSlot?'售位已满':'保证金不足'}</button>`:lowHold?holdBtn('listGo',lbl,'gold'):`<button class="btn gold" data-act="listGo" data-k="m-go" data-hint="Enter:上架">${lbl}</button>`}</span>`}
+  if(m.type==='batch'){cls='wide';t=m.done?'批量上架结果':`批量上架 · ${m.rows.length} 种`;const free=slotMax()-slotsUsed();
+   let left=free;const fit=m.rows.map(r=>{const ok=r.qty<=left;if(ok)left-=r.qty;return ok});
+   const rws=m.rows.map((r,i)=>{const bd=bounds(r.id),bb=bill(r.price,r.qty),low=r.price<bd.warn,av=r.inst!=null?1:sellable(r.id)||r.qty;return `<div class="brow">${art(r.id)}<div><b>${I[r.id].n}</b>${r.inst!=null?` <span class="chip mute" style="height:22px">耐久 ${r.dur}</span>`:''}<div class="st2">可上架 ${av} · 参考价 ${fmt(refPrice(r.id))}</div></div>
+    ${m.done?`<span class="num">×${r.qty}</span><span class="num">${fmt(r.price)}/件</span><span class="num">${fmt(bb.deposit)}</span><span></span><span class="${r.res.ok?'res-ok':'res-bad'}">${r.res.ok?'✓ 已上架':'✗ '+r.res.why}</span>`:
+    `${r.inst!=null?`<span class="num">×1</span>`:stepper('bQty:'+i,r.qty,1,av,'bq-'+i,'数量')}${stepper('bPrice:'+i,r.price,bd.min,bd.max,'bp-'+i,'单价')}<span class="num">${fmt(bb.deposit)}</span><span class="num">${fmt(bb.receive)}</span><span>${!fit[i]?'<span class="red">售位不够</span>':low?`<span class="gold">${mi('warn',14)} 比参考价低 ${Math.abs(pctVsRef(r.id,r.price))}%</span>`:'<span class="muted">—</span>'}${m.rows.length>1?` <button class="link" data-act="bRemove" data-i="${i}" data-k="brm-${i}" aria-label="把${I[r.id].n}移出本次上架">移出</button>`:''}</span>`}</div>`}).join('');
+   const okRows=m.rows.filter((r,i)=>fit[i]),tot=okRows.reduce((a,r)=>a+bill(r.price,r.qty).deposit,0),overN=m.rows.length-okRows.length,units=okRows.reduce((a,r)=>a+r.qty,0);const anyLow=okRows.some(r=>r.price<bounds(r.id).warn&&samples(r.id)>=5);
+   b=`<p class="muted" style="margin:0">每种默认全部件数，但总数不超过空售位（还剩 <b>${free}</b> 个，每件占 1 个）；价格默认参考价，可逐行调整。逐笔提交：某一笔失败不影响其他笔，结果会逐行显示。</p>
+   <div><div class="brow h"><span></span><span>物品</span><span>数量</span><span>单价</span><span>保证金</span><span>卖完能拿到</span><span>${m.done?'结果':'提醒'}</span></div>${rws}</div>
+   ${!m.done&&overN?`<div class="warnline y">${mi('warn',16)}<span>空售位只有 ${free} 个，排在后面的 ${overN} 种放不下，这次不会上架、也不扣保证金。</span></div>`:''}
+   ${m.done?'':`<dl class="kv"><dt>保证金合计（现在先扣；到期没卖出的退还，主动下架不退）</dt><dd class="num total">${fmt(tot)}</dd></dl>`}`;
+   f=m.done?`<button class="btn primary" data-act="mClose" data-k="m-go">完成</button>`:`<button class="btn" data-act="mClose" data-k="m-cancel">取消</button>${!okRows.length?`<button class="btn gold" aria-disabled="true" data-act="blocked" data-msg="没有空售位" data-k="m-go">没有空售位</button>`:anyLow?holdBtn('batchGo',`上架 ${okRows.length} 种 共 ${units} 件 · 扣 ${fmt(tot)}${overN?`（另 ${overN} 种无空售位）`:''}`,'gold'):`<button class="btn gold" data-act="batchGo" data-k="m-go">上架 ${okRows.length} 种 共 ${units} 件 · 扣 ${fmt(tot)}${overN?`（另 ${overN} 种无空售位）`:''}</button>`}`}
+  if(m.type==='delist'){const l=S.listings.find(x=>x.id===m.lid);role='alertdialog';t=`下架 ${I[l.item].n}？`;b=`<div style="display:flex;gap:16px;align-items:center">${art(l.item,'width:72px;height:72px')}<div><b>${I[l.item].n}</b> · 剩余 ${l.qty-l.sold} 件在售</div></div><div class="warnline y">${mi('warn',16)}<span>剩余 ${l.qty-l.sold} 件回到仓库；主动下架<b>不退保证金</b>（已扣的 <b class="num">${fmt(l.deposit)}</b> 作废）。到期没卖出才会退还。${l.claimable?`已成交的收益 ${fmt(l.claimable)} 仍可领取。`:''}</span></div>`;
+   f=`<button class="btn primary" data-act="mClose" data-k="m-cancel" data-safe="1">继续在售</button>${holdBtn('delistGo','下架','danger')}`}
  if(m.type==='recycle'){const s=S.stash[m.id];role='alertdialog';t=`出售给补给站`;b=`<div style="display:flex;gap:16px;align-items:center">${art(m.id,'width:72px;height:72px')}<div><b>${I[m.id].n}</b> ×${s.c}${s.b?`（绑定 ${s.b}）`:''}</div></div><dl class="kv"><dt>补给站单价（参考价 45%）</dt><dd class="num">${fmt(recyclePrice(m.id))}</dd><dt class="total">立即到账</dt><dd class="num total">${fmt(recyclePrice(m.id)*s.c)}</dd></dl><div class="warnline y">${mi('warn',16)}<span>出售后无法买回。若要用于升级，请先保留。</span></div>`;
   f=`<button class="btn primary" data-act="mClose" data-k="m-cancel" data-safe="1">保留</button>${holdBtn('recycleGo',`出售 ${s.c} 件 · ${fmt(recyclePrice(m.id)*s.c)}`,'danger')}`}
- if(m.type==='itemInfo'){const it=I[m.id];t=it.n;const uses=FAC_ORDER.filter(id=>{const u=upInfo(id);return u&&u.mats.some(x=>x[0]===m.id)}).map(id=>`${FD(id).n} Lv.${FS(id).lv+1}`);
-  b=`<div style="display:flex;gap:16px;align-items:center">${art(m.id,'width:96px;height:96px')}<div><div class="tags"><span class="chip mute"><span class="rq" style="--rc:${RC[it.r]}"></span>${RN[it.r]}</span><span class="chip mute">${it.sub}</span></div><div class="muted" style="margin-top:8px">持有 ${held(m.id)}${boundOf(m.id)?`（绑定 ${boundOf(m.id)}）`:''} · 参考价 ${fmt(refPrice(m.id))}</div></div></div>
-  <dl class="kv"><dt>当前用途</dt><dd>${uses.length?uses.join('、'):'暂无设施升级需要'}</dd><dt>获取来源</dt><dd>行动掉落（示例）${mktReachable()?' · 交易行':''}</dd></dl>`;
-  f=`${boundOf(m.id)&&held(m.id)?`<button class="btn" data-act="recycle" data-id="${m.id}" data-k="m-rc">出售给补给站</button>`:''}${mktReachable()?`<button class="btn" data-act="viewQuote" data-id="${m.id}" data-k="m-q">在交易行查看</button>`:''}<button class="btn primary" data-act="mClose" data-k="m-go">知道了</button>`}
+  if(m.type==='itemInfo'){const it=I[m.id];const tab=m.tab||'use';t=`${tab==='src'?'来源':'用途'} · ${it.n}`;
+   const uses=FAC_ORDER.filter(id=>{const u=upInfo(id);return u&&u.mats.some(x=>x[0]===m.id)}).map(id=>`${FD(id).n} 升到 Lv.${FS(id).lv+1}`);
+   const useRcp=Object.keys(RECIPES).flatMap(f=>RECIPES[f].filter(r=>r.cons.some(x=>x[0]===m.id)).map(r=>`${FD(f).n}生产 ${I[r.out].n}`));
+   const srcRcp=Object.keys(RECIPES).flatMap(f=>RECIPES[f].filter(r=>r.out===m.id).map(r=>`${FD(f).n}生产（Lv.${r.lv} 解锁）`));
+   const lo=lowest(m.id);
+   b=`<div style="display:flex;gap:16px;align-items:center">${art(m.id,'width:96px;height:96px')}<div><div class="tags"><span class="chip mute"><span class="rq" style="--rc:${RC[it.r]}"></span>${RN[it.r]}</span><span class="chip mute">${it.sub}</span></div><div class="muted" style="margin-top:8px">持有 ${held(m.id)}${boundOf(m.id)?`（绑定 ${boundOf(m.id)}）`:''} · 参考价 ${fmt(refPrice(m.id))}</div></div></div>
+   ${tab==='src'?`<dl class="kv"><dt>行动掉落</dt><dd>示例：具体掉落点由策划配置</dd>${srcRcp.map(x=>`<dt>${x}</dt><dd></dd>`).join('')}<dt>交易行</dt><dd>${lo!=null?`现在最低 ${fmt(lo)}`:'暂无在售'}</dd></dl>`:`<dl class="kv"><dt>设施升级</dt><dd>${uses.length?uses.join('、'):'现在没有设施升级需要'}</dd><dt>配方消耗</dt><dd>${useRcp.length?useRcp.join('、'):'没有配方需要'}</dd><dt>出售</dt><dd>${it.bindBuy?'买来的绑定，不能上架':'可以上架出售'}</dd></dl>`}`;
+   f=`<button class="btn" data-act="${tab==='src'?'itemUse':'itemSrc'}" data-id="${m.id}" data-k="m-sw">${tab==='src'?'看用途':'看来源'}</button>${boundOf(m.id)&&held(m.id)?`<button class="btn" data-act="recycle" data-id="${m.id}" data-k="m-rc">出售给补给站</button>`:''}${mktReachable()?`<button class="btn" data-act="viewQuote" data-id="${m.id}" data-k="m-q">在交易行查看</button>`:''}<button class="btn primary" data-act="mClose" data-k="m-go">知道了</button>`}
  if(m.type==='allLevels'){const d=FD(m.f);cls='mid';t=`${d.n} · 全部等级`;b=`<div class="lvtable">${Array.from({length:d.max},(_,i)=>i+1).map(lv=>{const u=upDef(m.f,lv);return `<div class="lvr ${lv===FS(m.f).lv?'cur':''} ${lv<=FS(m.f).lv?'got':''}"><b>Lv.${lv}${lv===FS(m.f).lv?' · 当前':''}</b><span>${u.eff.map(([n,,v])=>`${n} ${v}`).join(' · ')}</span><span class="muted">${u.req.map(reqLabel).join('、')||'—'} · ${fmt(u.cost)} · ${dur(u.time)}</span></div>`}).join('')}</div>`;f=`<button class="btn primary" data-act="mClose" data-k="m-go">关闭</button>`}
  if(m.type==='settings'){t='设置';const opt=(k,v,l)=>`<button class="btn sm ${U.settings[k]==v?'on':''}" aria-pressed="${U.settings[k]==v}" data-act="setOpt" data-id="${k}" data-v="${v}" data-k="so-${k}-${v}">${l}</button>`;
   b=`<div class="scen"><h3>界面缩放</h3><div class="row">${opt('scale',100,'100%')}${opt('scale',125,'125%')}${opt('scale',150,'150%')}</div>
@@ -1400,33 +1557,43 @@ const ANNO=[
 ['F8','facility','o','效果对比 + 全部等级 (Y)','只看下一级','保留下一级对比，Y 打开全部等级表','H7 灵活高效'],
 ['F9','facility','p','生产：每设施一单；完成后领取在主按钮位','v1 领取入口在队列卡角落','完成时主按钮变金色「领取」，选中该设施默认打开生产页；仓满时产物留在产线并说明','任务步数 / 一致的主行动位置'],
 ['F10','facility','p','可领取横幅 + 待办抽屉 (T)','v1 需要逐个设施找','页头横幅汇总可领取，T 打开待办：可领取、升级完成、可提交（含材料共用冲突提示）、到期待领回','H1 / 降低记忆负担'],
-['F11','facility','p','补齐 = 勾选清单弹窗，整单原子','v1 直接跳交易行逐个买','清单列出每项缺口、跨档价格、绑定提示；买不到的项自动取消勾选并说明；整单成功或整单不扣款；可「查看报价」再 Esc 回到清单','H5 防错 / 任务步数：3 种材料从 9 步降到 2 步'],
+['F11','facility','p','补齐 = 勾选清单弹窗，整单原子','v1 直接跳交易行逐个买','清单列出每项缺口、跨档价格、绑定提示；买不到的项自动取消勾选并说明；整单成功或整单不扣款；补齐后仍缺升级/生产费用时多一行写缺多少；可「查看价格」再 Esc 回到清单','H5 防错 / 任务步数：3 种材料从 9 步降到 4 步'],
 ['F12','facility','o','读取失败给出路','只有 toast','错误页写明影响范围、上次成功时间，提供重试和返回','H9 帮助从错误中恢复'],
 ['F13','facility','b','加速 / 取消施工','—','标注【需后端】，原型不提供','范围外'],
 ['M1','market','o','出售页签显示可领笔数','v1 只有红点','「出售 · 2 笔可领」','H1'],
 ['M2','market','p','分类含「关注」「最近购买」','v1 只有收藏','最近购买按时间排，方便复购','H7 灵活高效'],
 ['M3','market','o','品质筛选改为文字下拉','v1 只用色块区分品质','下拉写「普通/优良/精良…」，卡片名称前仍保留色点','可访问性：不只用颜色传达信息'],
 ['M4','market','o','卡片名称不截断','长名被省略号截断','名称最多两行，悬停不再是唯一看全名的方式','H6 识别优于回忆'],
-['M5','market','p','绑定在购买前就说清','v1 买完才发现不能卖','报价头部「购买后绑定」标签 + 确认弹窗说明','H5 防错'],
-['M6','market','p','参考价带样本量','只给均价','「参考价 42 · 近 7 天 12 笔成交」；样本 <5 标黄「仅供参考」；7 天走势标【需后端】','可信度可见 / 诚实标注依赖'],
-['M7','market','p','价档可折叠，显示本次买入分配','全部价档平铺','默认显示到本次买入涉及的档位（至少 4 档），其余折叠；每档写「本次买入 ×n」','H8 简约 + H1'],
-['M8','market','o','数量预设与限制原因前置','v1 点了才报错','预设 1/5/缺口/最大；写明「最多可买 N 件 · 受余额限制」；不能买时按钮直接写原因','H5 防错 / 阻断前置'],
+['M5','market','p','绑定在购买前就说清','v1 买完才发现不能卖','价格栏头部「买来不能再上架」标签 + 确认弹窗说明','H5 防错'],
+['M6','market','o','「在售最低价」大标题 + 参考价口径写明白','原设计有大标题；v3 初稿改成「报价/参考价」两行小字，样本口径没说','价格栏第一行是大字「在售最低价」（比参考价低/高 x%）；下面一行「参考价 960 · 按最近 12 笔成交（共 30 件）算」；样本 <5 标黄「只有 N 笔成交，仅供参考」。走势图已删除（没有后端数据，也不服务“买最便宜的”）','用户 2026-12-04 定 A1；H2 用玩家的话 / 可信度可见'],
+['M7','market','p','在售挂单默认展开到买够所需的档位','全部价档平铺','买 N 件时展开到最后一个会用到的档再多一档（至少 4 档），其余折叠成「展开其余 N 档」；每档写「买 n」；耐久装备每档注明全新/几乎全新/破损','用户 2026-12-04 定 A1；H8 简约 + H1'],
+['M8','market','o','数量改拖动条，限制原因前置','v1 点了才报错；预设 1/5/最大 只能跳档','拖动条 + −/+，一键「补齐缺的 N 件」；写明「最多可买 N 件 · 受单次购买上限/基地币/仓库空间限制」；不能买时按钮直接写原因。单次购买上限 10 件【需后端】','H5 防错 / 阻断前置；WCAG 2.5.7 拖动的替代（−/+ 与键盘）'],
 ['M9','market','p','跨页上下文条','v1 跳到交易行后不知道为谁买','上下文条写「为 仓库 补齐 继电器 · 还缺 2」，买齐后变金色；Esc 返回设施或补齐清单','H3 用户控制与自由 / H1'],
 ['M10','market','o','未开放页说明开放条件与用途','—','写开放等级、当前进度和开放后能做什么','新玩家认知走查'],
-['M11','market','o','售位与扩充途径','只显示数量','售位 used/max + 「升级指挥中心 → N 个」直达','H6'],
-['M12','market','p','收益横幅写明算式','v1「已扣 8% 手续费，含退还保证金」口径错','「成交额 − 手续费 = 可领」，保证金上架即扣、不退','单一账本：预览、扣款、横幅、领取同一口径'],
+['M11','market','o','售位与扩充途径','只显示数量','「售位 5/7 · 每件占 1 个」+「升级指挥中心 → N 个」直达','用户 2026-12-04 定 E5；H6'],
+['M12','market','p','收益横幅写明算式','v1「已扣 8% 手续费，含退还保证金」口径错','「成交额 − 手续费 + 退还保证金 = 可领」；保证金上架先扣，卖出的转为费用、到期没卖出的退还、主动下架不退','用户 2026-12-04 定 E6；单一账本：预览、扣款、横幅、领取同一口径'],
 ['M13','market','o','空售位引导','—','空售位卡说明从仓库选物品、带锁不可上架','空状态给出路'],
-['M14','market','o','仓库格子名称可见','名称只在 hover title','焦点/悬停时底部信息行显示名称、可上架数、参考价或补给站价','H6 / 手柄不能 hover'],
+['M14','market','o','仓库格子名称可见；可拖放上架','名称只在 hover title','焦点/悬停时底部信息行显示名称、可上架数、参考价；耐久装备每件一格；可把物品拖进「我的挂单」（回原设计），键盘/手柄用 Enter 或 X 多选代替','H6 / 手柄不能 hover / WCAG 2.5.7'],
 ['M15','market','o','连接失败页','只有 toast','写明挂单与收益不受影响，提供重试/返回','H9'],
-['M16','market','p','多选批量上架，逐笔结果','—','多选后统一表格调整，逐笔提交，逐行显示成功/失败原因','H7 + H9'],
-['M17','market','p','账单常驻','v1 只显示到手','成交额、手续费（累计向上取整）、保证金（不退）、净收益全部常驻','费用透明 / 防错'],
+['M16','market','p','多选批量上架，逐笔结果','—','多选后统一表格调整；默认数量 = 全部但总数不超过空售位；按钮写「上架 N 种 共 M 件」；逐笔提交，逐行显示成功/失败原因','用户 2026-12-04 定 E5；H7 + H9'],
+['M17','market','p','账单常驻','v1 只显示到手','成交额、手续费 8%（累计向上取整）、保证金 2%（先扣；卖出的转费用，到期没卖出的退还，主动下架不退）、净收益全部常驻','用户 2026-12-04 定 E6；费用透明 / 防错'],
 ['M18','market','p','低价需按住；样本少只提醒','—','低于参考价 80% 时按住确认；参考价样本 <5 笔时只提醒不拦截','风险分级：确认强度与损失匹配'],
+['M19','market','o','未开放的页签灰显并写明','—','「收藏」灰显，点击提示收藏室 1 级后开放','H1 / 不让玩家白点'],
+['M20','market','o','价格更新时间 + 刷新','—','页头写「价格更新于 10:28」，旁边「刷新」；下单时仍按最新价核对，变贵先提示','H1 系统状态可见'],
+['M21','market','o','装备按耐久分档','只有「头盔」一种','装备下的「头盔」「护甲」可再筛「全新 / 几乎全新 / 破损」；挂单价档注明耐久；上架时每件装备单独一格','原设计 + 防错：不同耐久不同价'],
+['M22','market','o','「来源」「用途」两个按钮','v3 初稿把来源/用途缩成一行小字','价格栏头部两个按钮：来源（行动掉落/配方/交易行）、用途（升级/配方消耗/可否出售）','用户 2026-12-04 定；H6 识别优于回忆'],
+['M23','market','o','物品属性与描述','v3 初稿没有','价格栏底部：类别、仓库持有、堆叠上限、占用格数等属性 + 一句描述；耐久装备另有耐久','用户 2026-12-04 定；H6'],
+['M24','market','o','价格拖动条（回原设计），补 5 个缺口','v3 初稿改成 −/+ 数字框，拖动条被拿掉','价格只能落在价档上（21 档），以拖动条为主；条上标「参考价」「最低价」刻度；快捷键「参考价 / 贴最低价 / 最高」；←→ 1 档，Shift+←→ 或 Q/E（手柄 LB/RB）5 档；到上下限写「已到下限/上限」；价格旁写「较参考价 +x%」；−/+ 保留，价格框只读','用户 2026-12-04 定 E7；WCAG 2.5.7；Fitts / Hick'],
+['M25','market','b','挂牌时长：原型 2 分钟，正式版 24 小时','—','为方便测试，原型挂牌 2 分钟到期；设计与验收均按「正式版 24 小时」。页头文字随 LIST_MS 变化','用户 2026-12-04 定 E11'],
+['B1','market','b','价格范围与步长待后端确认','—','原型按源码配置文档 v2.26：参考价 75%–125%，每档 2.5%（21 档）。build #39 截图是 50%–200%，两者冲突；步长 ListingPriceStepBps 数值未知。均标【需后端】','用户 2026-12-04 定 E7'],
+['B2','market','b','单次购买上限待后端确认','—','原型按源码 maxQuantity 取 10 件【需后端】','用户 2026-12-04 定 E7'],
+['B3','market','b','保证金到期退还、主动下架不退','—','需后端：上架预扣 2%；成交部分转费用；到期未售部分退入可领取；主动下架不退；重新上架重新预扣','用户 2026-12-04 定 E6'],
 ['G1','all','o','底栏三段式按键提示','v1 固定 5 条，和当前焦点无关','左：Esc/Q·E 固定；中：当前焦点可用的最多 3 个键；右：待办/标注/场景','H6 / 手柄可发现性'],
-['G2','all','p','高风险按住确认，默认焦点在安全选项','—','报价变化、下架、补给站出售、低价上架：按住约 0.8 秒，短按会抖动提示；默认焦点在「不买了/继续在售/保留」；设置里可改连按两次','风险分级 / 防误触 / 可访问性替代方案'],
+['G2','all','p','高风险按住确认，默认焦点在安全选项','—','价格变化、下架、补给站出售、低价上架：按住约 0.8 秒，短按会抖动提示；默认焦点在「不买了/继续在售/保留」；设置里可改连按两次','风险分级 / 防误触 / 可访问性替代方案'],
 ['G3','all','o','全部文字 ≥14px','v1 有 11–13px 文字','正文 ≥14px；仅数字角标 12px','可读性阈值'],
 ['G4','all','o','焦点光环加深色内圈','薄荷色页签上焦点看不清','焦点 2px 亮环 + 深色内圈，任何底色都可见','焦点可见性'],
 ['G5','all','o','提示改到右上，失败不只用 toast','toast 居中遮挡、失败一闪而过','成功用右上 toast；失败在原位置（弹窗/面板内）常驻说明','H9 / 不遮挡主操作'],
-['G6','all','b','网络与并发','—','报价变化、部分售出、网络中断用场景面板模拟；同一订单号重试不重复扣款【需后端】','幂等'],
+['G6','all','b','网络与并发','—','价格变化、部分售出、网络中断用场景面板模拟；同一订单号重试不重复扣款【需后端】','幂等'],
 ];
 
 /* ===== 渲染、动作、输入 ===== */
@@ -1442,7 +1609,7 @@ const PADMAP={'Enter':'A','Esc':'B','X':'X','Y':'Y','F':'Y','Q':'LB','E':'RB','A
 const usePad=()=>U.settings.pad==='pad'||(U.settings.pad==='auto'&&padActive);
 const K=k=>`<span class="kbd ${usePad()&&PADMAP[k]&&PADMAP[k].length<=2?'pad':''}">${usePad()?(PADMAP[k]||k):k}</span>`;
 function renderFoot(){const a=document.activeElement;const ctx=hintsFor(a);const n=bellCount();
- $('#footL').innerHTML=`<span class="hint">${K('Esc')}${U.modal?'关闭':U.mkt.ctx&&U.screen==='market'?'返回设施':'返回'}</span><span class="hint">${K('Q')}${K('E')}切换页面</span>`;
+ $('#footL').innerHTML=`<span class="hint">${K('Esc')}${U.modal?'关闭':U.mkt.ctx&&U.screen==='market'?'返回设施':'返回'}</span>${U.modal?(U.modal.type==='list'?`<span class="hint">${K('Q')}${K('E')}单价 ∓5 档</span>`:''):`<span class="hint">${K('Q')}${K('E')}切换页面</span><span class="hint">${K('A')}${K('D')}切换分区</span>`}`;
  $('#footC').innerHTML=ctx.map(([k,t])=>`<span class="hint">${K(k)}${t}</span>`).join('')||`<span class="hint dim">${K('↑↓')}移动焦点</span>`;
  $('#footR').innerHTML=`<button class="btn sm" data-act="openTodo" tabindex="-1">${K('T')}待办${n?` <b class="num gold">${n}</b>`:''}</button><button class="btn sm" data-act="anno" aria-pressed="${U.anno}" tabindex="-1">${K('H')}标注</button><button class="btn sm" data-act="openScen" tabindex="-1"><span class="kbd">\`</span>场景</button><button class="btn sm" data-act="settings" tabindex="-1" aria-label="设置">${ic('gear')}</button>`}
 function render(){const ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.k:null,sel=ae&&ae.selectionStart;const sc={};$$('[data-scroll]').forEach(e=>sc[e.dataset.scroll]=e.scrollTop);
@@ -1463,19 +1630,29 @@ function bindInputs(){const bi=(sel,fn,ev='oninput')=>{const x=$(sel);if(x)x[ev]
  bi('#ssearch',e=>{U.mkt.sq=e.target.value;render()});bi('#ssort',e=>{U.mkt.ssort=e.target.value;savePrefs();render()},'onchange');bi('#facSort',e=>{U.fac.sort=e.target.value;U.fac.order=null;savePrefs();render()},'onchange');
  bi('#rsearch',e=>{rcpState(U.fac.sel).q=e.target.value;render()});bi('#rsort',e=>{rcpState(U.fac.sel).sort=e.target.value;render()},'onchange');
  const s=$('#search');if(s)s.oninput=e=>{U.mkt.q=e.target.value;render()};const so=$('#sort');if(so)so.onchange=e=>{U.mkt.sort=e.target.value;savePrefs();render()};const rs=$('#rarSel');if(rs)rs.onchange=e=>{U.mkt.rar=+e.target.value;savePrefs();render()};
- const q=$('#qtyIn');if(q)q.onchange=e=>{U.mkt.qty=Math.max(1,parseInt(e.target.value)||1);render()};
+ $$('input[data-slide]').forEach(x=>{x.oninput=()=>slideInput(x);x.onchange=()=>{U.focusK=x.dataset.k;render()}});
  $$('[data-in]').forEach(inp=>inp.onchange=e=>{setStep(inp.dataset.in,parseInt(e.target.value)||0,true)});
- $$('.scell.has').forEach(c=>{c.onfocus=c.onmouseenter=()=>{U.mkt.cellFocus=c.dataset.id;const f=$('.stash-foot');if(f){const id=c.dataset.id;f.innerHTML=`<b>${I[id].n}</b> ×${held(id)} · ${sellable(id)?`可上架 ${sellable(id)} · 参考价 ${fmt(refPrice(id))}`:`<span class="gold">绑定，不可上架</span> · 可出售给补给站 ${fmt(recyclePrice(id))}/件`}`}}})}
+ $$('.scell.has').forEach(c=>{c.onfocus=c.onmouseenter=()=>{U.mkt.cellFocus=c.dataset.key;const f=$('.stash-foot');if(f)f.innerHTML=stashInfo(c.dataset.key)}})}
 /* stepper 统一入口：act 可能是 'lQty' / 'bPrice:2' 等 */
-function setStep(act,v,abs,shift){const m=U.modal;const [a,i]=act.split(':');
- const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
- if(a==='qty'){const b=buyLimit(U.mkt.sel);U.mkt.qty=clamp(abs?v:U.mkt.qty+v,1,Math.max(1,b.max))}
- if(a==='lQty'){const rl=m.lid&&S.listings.find(x=>x.id===m.lid);m.qty=clamp(abs?v:m.qty+v,1,rl?rl.qty-rl.sold:sellable(m.id))}
- if(a==='lPrice'){const bd=bounds(m.id);m.price=clamp(abs?v:m.price+v*bd.step*(shift?10:1),bd.min,bd.max)}
- if(a==='bQty'){const r=m.rows[i];r.qty=clamp(abs?v:r.qty+v,1,sellable(r.id))}
- if(a==='bPrice'){const r=m.rows[i],bd=bounds(r.id);r.price=clamp(abs?v:r.price+v*bd.step*(shift?10:1),bd.min,bd.max)}
- if(a==='rfQty'){const r=m.rows.find(x=>x.id===i);r.qty=clamp(abs?v:r.qty+v,r.need,Math.max(r.need,offers(r.id)))}
- render()}
+const clampN=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+/* 只改状态不重绘：拖动条拖动时用，避免打断拖动 */
+function applyStep(act,v,abs,shift){const m=U.modal;const [a,i]=act.split(':');
+ if(a==='qty'){const b=buyLimit(U.mkt.sel);U.mkt.qty=clampN(abs?v:U.mkt.qty+v,1,Math.max(1,b.max));U.mkt.buyErr=null}
+ if(a==='lQty'){const rl=m.lid&&S.listings.find(x=>x.id===m.lid);const mx=rl?rl.qty-rl.sold:m.inst!=null?1:Math.max(1,Math.min(sellable(m.id),slotMax()-slotsUsed()));m.qty=clampN(abs?v:m.qty+v,1,mx)}
+ if(a==='lPrice'||a==='lPriceIdx'){const t=bounds(m.id).tiers;const cur=tierIdx(m.id,m.price);const ix=a==='lPriceIdx'?(abs?v:cur+v):(abs?tierIdx(m.id,v):cur+v*(shift?5:1));m.price=t[clampN(ix,0,t.length-1)]}
+ if(a==='bQty'){const r=m.rows[i];r.qty=clampN(abs?v:r.qty+v,1,r.inst!=null?1:Math.max(1,sellable(r.id)))}
+ if(a==='bPrice'){const r=m.rows[i],t=bounds(r.id).tiers;const cur=tierIdx(r.id,r.price);const ix=abs?tierIdx(r.id,v):cur+v*(shift?5:1);r.price=t[clampN(ix,0,t.length-1)]}
+ if(a==='rfQty'){const r=m.rows.find(x=>x.id===i);r.qty=clampN(abs?v:r.qty+v,r.need,Math.max(r.need,offers(r.id)))}}
+function setStep(act,v,abs,shift){applyStep(act,v,abs,shift);render()}
+/* 拖动条：只刷新带 data-live 的区域和按钮状态，拖动条本身不重建 */
+function slideInput(el){applyStep(el.dataset.slide,+el.value,true);livePatch()}
+function livePatch(){const modal=!!U.modal,scope=modal?$('#modalRoot'):$('#view');if(!scope)return;
+ const tmp=document.createElement('div');if(modal)renderModal(tmp);else tmp.innerHTML=U.screen==='facility'?renderFacility():renderMarket();
+ tmp.querySelectorAll('[data-live]').forEach(z=>{const t=scope.querySelector(`[data-live="${z.dataset.live}"]`);if(t)t.innerHTML=z.innerHTML});
+ tmp.querySelectorAll('input[data-slide]').forEach(n=>{const t=scope.querySelector(`input[data-slide="${n.dataset.slide}"]`);if(!t)return;t.max=n.max;t.min=n.min;t.value=n.value;t.style.setProperty('--p',n.style.getPropertyValue('--p'));t.setAttribute('aria-valuetext',n.getAttribute('aria-valuetext'));t.disabled=n.disabled});
+ tmp.querySelectorAll('button.rnd[data-act]').forEach(n=>{const t=scope.querySelector(`button.rnd[data-k="${n.dataset.k}"]`);if(t)t.disabled=n.disabled});
+ const ts=tmp.querySelectorAll('.stepper'),ls=scope.querySelectorAll('.stepper');ts.forEach((n,i)=>{const t=ls[i];if(!t)return;const a=n.querySelector('input'),b=t.querySelector('input');if(b&&a&&document.activeElement!==b)b.value=a.value;n.querySelectorAll('button').forEach((x,j)=>{const y=t.querySelectorAll('button')[j];if(y)y.disabled=x.disabled})});
+ const st=$('#status');if(modal&&U.modal.type==='list'&&st)st.textContent=`单价 ${fmt(U.modal.price)}，较参考价 ${pctVsRef(U.modal.id,U.modal.price)}%`}
 /* ---- 动作 ---- */
 function openModal(m){if(!U.modal){const a=document.activeElement;lastFocusK=a&&a.dataset&&a.dataset.k}U.modal=m;U.modalAt=performance.now();freshGuard();render()}
 function closeModal(k){U.modal=null;U.focusK=k||lastFocusK;render()}
@@ -1516,13 +1693,16 @@ const ACT={
  setOpt:el=>{const k=el.dataset.id;let v=el.dataset.v;if(k==='scale')v=+v;if(k==='reduce')v=v==='true';U.settings[k]=v;U.focusK=el.dataset.k;render()},
  anno:()=>{U.anno=!U.anno;render()},annoCat:el=>{U.annoCat=el.dataset.id;render()},
  mktTab:el=>{U.mkt.tab=el.dataset.id;U.mkt.multi=false;U.mkt.selection=[];render()},
- cat:el=>{U.mkt.cat=el.dataset.id;U.mkt.q='';render()},rar:el=>{U.mkt.rar=+el.dataset.id;render()},
+ cat:el=>{U.mkt.cat=el.dataset.id;U.mkt.q='';U.mkt.sub='';U.mkt.dur='';render()},rar:el=>{U.mkt.rar=+el.dataset.id;render()},
+ sub:el=>{U.mkt.sub=U.mkt.sub===el.dataset.id?'':el.dataset.id;U.mkt.dur='';U.focusK=el.dataset.k;render()},
+ durF:el=>{U.mkt.dur=el.dataset.id||'';U.focusK=el.dataset.k;render()},
+ itemSrc:el=>openModal({type:'itemInfo',id:el.dataset.id,tab:'src'}),itemUse:el=>openModal({type:'itemInfo',id:el.dataset.id,tab:'use'}),
  selItem:el=>{if(U.mkt.sel!==el.dataset.id){U.mkt.sel=el.dataset.id;const c=U.mkt.ctx;U.mkt.qty=c&&c.item===el.dataset.id?Math.max(1,c.need-(held(c.item)-c.had)):1;U.mkt.ladderOpen=false;U.focusK=el.dataset.k;loadQuote()}else{U.focusK='buy';render()}},
  fav:el=>{const id=el.dataset.id;S.favs=S.favs.includes(id)?S.favs.filter(x=>x!==id):[...S.favs,id];toast(S.favs.includes(id)?`已关注 ${I[id].n}`:`已取消关注 ${I[id].n}`);render()},
  clearSearch:()=>{U.mkt.q='';U.focusK='search';render()},
- refreshQuote:()=>loadQuote(),retryQuote:()=>loadQuote(),ladderOpen:()=>{U.mkt.ladderOpen=!U.mkt.ladderOpen;render()},
+ refreshQuote:()=>{if(U.modal){U.quotedAt=now();toast('价格已刷新');render()}else loadQuote()},retryQuote:()=>loadQuote(),ladderOpen:()=>{U.mkt.ladderOpen=!U.mkt.ladderOpen;render()},
  showOos:()=>{U.mkt.hideOos=false;savePrefs();U.focusK='hideOos';render()},hideOos:()=>{U.mkt.hideOos=!U.mkt.hideOos;savePrefs();U.focusK='hideOos';render()},
- resetMktF:()=>{Object.assign(U.mkt,{rar:0,hideOos:false,sort:'def'});savePrefs();U.focusK='search';render()},
+ resetMktF:()=>{Object.assign(U.mkt,{rar:0,dur:'',hideOos:false,sort:'def'});savePrefs();U.focusK='search';render()},
  pickSug:el=>{const id=el.dataset.id,rl=[];if(U.mkt.rar&&I[id].r!==U.mkt.rar){U.mkt.rar=0;rl.push('品质')}if(U.mkt.hideOos&&lowest(id)==null){U.mkt.hideOos=false;rl.push('隐藏暂无在售')}if(rl.length)toast(`为显示 ${I[id].n}，已放宽：${rl.join('、')}`);U.mkt.q='';U.mkt.cat=I[id].cat;U.mkt.sel=id;U.mkt.qty=1;U.focusK='ic-'+el.dataset.id;render()},
  clearSSearch:()=>{U.mkt.sq='';U.focusK='ssearch';render()},
  facResort:()=>{U.fac.order=null;U.focusK='facResort';render()},
@@ -1542,23 +1722,24 @@ const ACT={
  buyGo:()=>doBuy(U.modal.maxTotal),buyNew:()=>{U.modal.maxTotal=U.modal.newTotal;doBuy(U.modal.newTotal)},buyRetry:()=>doBuy(U.modal.maxTotal),
  buyAvail:()=>{U.modal.qty=U.modal.avail;U.modal.maxTotal=U.modal.newTotal;U.modal.reqId=rid();doBuy(U.modal.newTotal)},
  mClose:()=>closeModal(),scrim:(el,e)=>{if(e.target===el)closeModal()},
- cellAct:el=>{const id=el.dataset.id;if(U.mkt.multi){if(!sellable(id))return toast(`${I[id].n} 是绑定物品，不能上架`,{err:true});toggleSel(id)}else if(sellable(id))openList(id);else openModal({type:'itemInfo',id})},
+ cellAct:el=>{const id=el.dataset.id,key=el.dataset.key||id,inst=el.dataset.i!=null?+el.dataset.i:null;const sl=cellSellable(id,inst);if(U.mkt.multi){if(!sl)return toast(`${I[id].n} 是绑定物品，不能上架`,{err:true});toggleSel(key)}else if(sl)openList(id,inst);else openModal({type:'itemInfo',id})},
  multi:()=>{U.mkt.multi=!U.mkt.multi;if(!U.mkt.multi)U.mkt.selection=[];render()},selClear:()=>{U.mkt.selection=[];render()},
  stashF:el=>{U.mkt.stashFilter=el.dataset.id;savePrefs();U.focusK=el.dataset.k&&el.dataset.k.startsWith('sf-show')?'sf-all':el.dataset.k;render()},focusStash:()=>{const c=$('.scell.has:not(.no)');c&&c.focus()},
- lQty:el=>setStep('lQty',+el.dataset.d),lPrice:(el,e)=>setStep('lPrice',+el.dataset.d,false,e&&e.shiftKey),lQtySet:el=>{U.modal.qty=+el.dataset.id;render()},lPriceSet:el=>{U.modal.price=+el.dataset.id;render()},
- listGo:()=>{const m=U.modal;const x=OP.list(m.id,m.qty,m.price,m.lid);if(x.ok){x.l.isNew=true;U.modal=null;U.mkt.tab='sell';toast(`${I[m.id].n} ×${m.qty} 已上架 · 扣保证金 ${fmt(x.dp)}`);flashCoins();U.focusK='dl-'+x.l.id;render();setTimeout(()=>{x.l.isNew=false},1600)}else{toast(x.why,{err:true})}},
+ lQty:el=>setStep('lQty',+el.dataset.d),lPrice:(el,e)=>setStep('lPrice',+el.dataset.d,false,e&&e.shiftKey),lQtySet:el=>{setStep('lQty',+el.dataset.id,true)},lPriceSet:el=>{setStep('lPrice',+el.dataset.id,true)},
+ lPriceRef:()=>{U.modal.price=refPrice(U.modal.id);U.focusK='lps';render()},lPriceLow:()=>{const p=snapLowest(U.modal.id);if(p!=null)U.modal.price=p;U.focusK='lps';render()},lPriceMax:()=>{const t=bounds(U.modal.id).tiers;U.modal.price=t[t.length-1];U.focusK='lps';render()},
+ listGo:()=>{const m=U.modal;const x=OP.list(m.id,m.qty,m.price,m.lid,m.inst);if(x.ok){x.l.isNew=true;U.modal=null;U.mkt.tab='sell';toast(`${I[m.id].n} ×${m.qty} 已上架 · 扣保证金 ${fmt(x.dp)}`);flashCoins();U.focusK='dl-'+x.l.id;render();setTimeout(()=>{x.l.isNew=false},1600)}else{toast(x.why,{err:true})}},
  relist:el=>{const l=S.listings.find(x=>x.id===+el.dataset.id);openModal({type:'list',id:l.item,qty:l.qty-l.sold,price:l.price,lid:l.id})},
  reclaim:el=>{const x=OP.reclaim(+el.dataset.id);x.ok?toast(`已领回 ${x.left} 件到仓库`):toast(x.why,{err:true});render()},
  reclaimAll:()=>{let ok=0,bad=0;S.listings.filter(l=>l.status==='expired').forEach(l=>OP.reclaim(l.id).ok?ok++:bad++);bad?toast(`${bad} 笔因仓库空间不足未领回，物品保留在挂单中`,{err:true}):toast(`已领回 ${ok} 笔`);render()},
  claim:el=>{const x=OP.claim(+el.dataset.id);if(x.ok){flashCoins();toast(`已领取 ${fmt(x.c)} 基地币`)}U.focusK='claimAll';render()},
  claimAll:()=>{const x=OP.claimAll();if(x.ok){flashCoins();toast(`已领取 ${x.n} 笔，共 ${fmt(x.c)} 基地币`)}U.focusK='emptyslot';render()},
  delist:el=>openModal({type:'delist',lid:+el.dataset.id}),
- delistGo:()=>{const x=OP.delist(U.modal.lid);if(x.ok){U.modal=null;toast(`已下架，${x.left} 件回到仓库`);U.focusK='emptyslot';render()}else{U.modal.err=x.why;toast(x.why,{err:true});closeModal()}},
+ delistGo:()=>{const x=OP.delist(U.modal.lid);if(x.ok){U.modal=null;toast(`已下架，${x.left} 件回到仓库（保证金不退）`);U.focusK='emptyslot';render()}else{U.modal.err=x.why;toast(x.why,{err:true});closeModal()}},
  recycle:el=>openModal({type:'recycle',id:el.dataset.id}),
  recycleGo:()=>{const x=OP.recycle([U.modal.id]);U.modal=null;flashCoins();toast(`已出售给补给站 ${x.n} 件 · +${fmt(x.c)}`);render()},
- batchList:()=>{const free=slotMax()-slotsUsed();openModal({type:'batch',rows:U.mkt.selection.filter(id=>sellable(id)).map(id=>({id,qty:sellable(id),price:refPrice(id)}))})},
- bRemove:el=>{const m=U.modal,i=+el.dataset.i,r=m.rows[i];if(!r||m.rows.length<2)return;m.rows.splice(i,1);U.mkt.selection=(U.mkt.selection||[]).filter(x=>x!==r.id);U.focusK=m.rows.length>1&&m.rows[i]?'brm-'+i:'bq-'+Math.min(i,m.rows.length-1);render()},
- batchGo:()=>{const m=U.modal;const free0=slotMax()-slotsUsed();m.rows.forEach((r,i)=>{r.res=i<free0?OP.list(r.id,r.qty,r.price):{ok:false,why:'没有空售位，未上架、未扣保证金'}});m.done=true;U.mkt.selection=[];U.mkt.multi=false;const ok=m.rows.filter(r=>r.res.ok).length;flashCoins();toast(`批量上架：成功 ${ok} 笔${ok<m.rows.length?`，失败 ${m.rows.length-ok} 笔`:''}`,{err:ok<m.rows.length});render()},
+ batchList:()=>{let left=slotMax()-slotsUsed();const rows=U.mkt.selection.map(k=>{const id=keyId(k),inst=String(k).includes('#')?+String(k).split('#')[1]:null;if(!cellSellable(id,inst))return null;if(inst!=null)return {id,inst,dur:stashDur(id)[inst],qty:1,price:refPrice(id),n:1};const av=sellable(id);const qty=Math.max(1,Math.min(av,left));left=Math.max(0,left-qty);return {id,qty,price:refPrice(id)}}).filter(Boolean);openModal({type:'batch',rows})},
+ bRemove:el=>{const m=U.modal,i=+el.dataset.i,r=m.rows[i];if(!r||m.rows.length<2)return;m.rows.splice(i,1);const rk=r.inst!=null?r.id+'#'+r.inst:r.id;U.mkt.selection=(U.mkt.selection||[]).filter(x=>x!==rk);U.focusK=m.rows.length>1&&m.rows[i]?'brm-'+i:'bq-'+Math.min(i,m.rows.length-1);render()},
+ batchGo:()=>{const m=U.modal;let left=slotMax()-slotsUsed();const order=m.rows.map((r,i)=>i).sort((x,y)=>{const A=m.rows[x],B=m.rows[y];return A.inst!=null&&B.inst!=null&&A.id===B.id?B.inst-A.inst:x-y});order.forEach(i=>{const r=m.rows[i];if(r.qty>left){r.res={ok:false,why:'没有空售位，未上架、未扣保证金'};return}r.res=OP.list(r.id,r.qty,r.price,undefined,r.inst);if(r.res.ok)left-=r.qty});m.done=true;U.mkt.selection=[];U.mkt.multi=false;const ok=m.rows.filter(r=>r.res.ok).length;flashCoins();toast(`批量上架：成功 ${ok} 笔${ok<m.rows.length?`，失败 ${m.rows.length-ok} 笔`:''}`,{err:ok<m.rows.length});render()},
  todoGo:el=>{const k=el.dataset.kind,id=el.dataset.id;U.drawer=null;if(k==='prod'){const x=OP.claimProd(id);x.ok?toast(`已领取 ${I[x.r.out].n} ×${x.r.n}`):toast(x.why,{err:true});render()}
   else if(k==='claim'){const x=OP.claim(+id);flashCoins();toast(`已领取 ${fmt(x.c)} 基地币`);U.drawer='todo';render()}
   else if(k==='claimAll'){const x=OP.claimAll();flashCoins();toast(`已领取 ${x.n} 笔，共 ${fmt(x.c)}`);U.drawer='todo';render()}
@@ -1568,8 +1749,9 @@ const ACT={
  scen:el=>{U.focusK=null;scenAct(el.dataset.id,el.dataset.v);if(!U.focusK)U.focusK=el.dataset.k;render()},
  resetAsk:el=>openModal({type:'reset',kind:el.dataset.v}),resetGo:()=>{const k=U.modal.kind;S=newState(k);applyRecipeSet(false);U.rcp=null;U.modal=null;U.drawer=null;U.mkt.ctx=null;U.fac.sel=null;toast('已重置示例数据');render()},
 };
-function toggleSel(id){const s=U.mkt.selection;U.mkt.selection=s.includes(id)?s.filter(x=>x!==id):[...s,id];U.focusK='sc-'+id;render()}
-function openList(id){const lo=lowest(id),bd=bounds(id);openModal({type:'list',id,qty:1,price:refPrice(id)})}
+function cellSellable(id,inst){return inst!=null?inst>=(S.stash[id]||{b:0}).b&&!!S.stash[id]:sellable(id)>0}
+function toggleSel(key){const s=U.mkt.selection;U.mkt.selection=s.includes(key)?s.filter(x=>x!==key):[...s,key];U.focusK='sc-'+String(key).replace('#','-');render()}
+function openList(id,inst){openModal({type:'list',id,qty:1,price:refPrice(id),inst})}
 function doBuy(maxTotal){const m=U.modal;const r=OP.buy(m.id,m.qty,maxTotal,m.reqId);
  if(r.ok){U.modal=null;U.mkt.buyErr=null;flashCoins();const c=U.mkt.ctx;toast(`已买入 ${I[r.id].n} ×${r.qty} · 支付 ${fmt(r.total)}${r.replay?'（已确认，之前那次已成交）':''}${r.saved>0?` · 比最高价省 ${fmt(r.saved)}`:''}`);U.mkt.qty=1;U.focusK=c&&c.item===r.id?'ctxBack':'buy';U.quotedAt=now();render();return}
  if(r.code==='price'){m.phase='price';m.newTotal=r.newTotal;m.reqId=rid()}else if(r.code==='qty'){m.phase='partial';m.avail=r.avail;m.newTotal=r.newTotal;m.reqId=rid()}else if(r.code==='network'){m.phase='network'}
@@ -1596,8 +1778,8 @@ function renderDrawer(){const d=$('#drawer');d.className='drawer '+(U.drawer==='
  d.innerHTML=`<div class="dh"><h2>场景面板（演示用）</h2><span class="kbd">\`</span><button class="iconbtn" data-act="openScen" aria-label="关闭" data-k="dr-x">${ic('x')}</button></div><div class="db scen">
  <h3>预设</h3><div class="row"><button class="btn sm" data-act="resetAsk" data-v="demo" data-k="rs-demo">完整示例</button><button class="btn sm" data-act="resetAsk" data-v="accept" data-k="rs-acc">验收场景（42→37）</button></div>
  <h3>时间</h3><div class="row">${b('clock','+10 分钟',600)}${b('clock','+1 小时',3600)}${b('finish','全部完工/完成')}${b('raid','模拟行动归来（带回材料）')}</div>
- <h3>下一次购买</h3><div class="row">${on('nextBuy','ok','正常')}${on('nextBuy','up','报价上涨')}${on('nextBuy','partial','只剩部分')}${on('nextBuy','soldout','售罄')}${on('nextBuy','full','仓库满')}${on('nextBuy','network','网络中断')}</div>
- <h3>报价加载</h3><div class="row">${on('quote','ok','即时')}${on('quote','slow','慢（骨架屏）')}${on('quote','fail','失败')}</div>
+ <h3>下一次购买</h3><div class="row">${on('nextBuy','ok','正常')}${on('nextBuy','up','价格上涨')}${on('nextBuy','partial','只剩部分')}${on('nextBuy','soldout','售罄')}${on('nextBuy','full','仓库满')}${on('nextBuy','network','网络中断')}</div>
+ <h3>价格加载</h3><div class="row">${on('quote','ok','即时')}${on('quote','slow','慢（骨架屏）')}${on('quote','fail','失败')}</div>
  <h3>页面状态</h3><div class="row">${on('facErr',!U.scen.facErr,U.scen.facErr?'✓ 设施读取失败':'设施读取失败')}${on('mktErr',!U.scen.mktErr,U.scen.mktErr?'✓ 交易行连接失败':'交易行连接失败')}${on('mktLocked',!U.scen.mktLocked,U.scen.mktLocked?'✓ 交易行未开放':'交易行未开放')}${on('full',!U.scen.full,U.scen.full?'✓ 仓库已满':'仓库已满')}</div>
  <h3>挂单</h3><div class="row">${b('fill','成交 1 件')}${b('fillAll','全部成交')}${b('expire','让一笔到期')}${b('samples','建材样本 3 笔',3)}${b('samples','样本恢复',12)}</div>
  <h3>设施解锁与列表（新范围）</h3><div class="row">${b('justBuilt','工作台刚解锁')}${b('manyRecipes','配方很多')}${b('noResult','搜索无结果')}${b('manyHidden','大量项被隐藏')}</div>
@@ -1660,7 +1842,9 @@ function handleKey(k,e,fresh){const a=document.activeElement;const typing=a&&(a.
   if(typing&&a.tagName==='SELECT'){const c=firstResult();if(c){c.focus();return}}
   if(U.modal){closeModal();return}if(U.drawer){U.drawer=null;render();return}if(U.anno){U.anno=false;render();return}if(U.screen==='market'&&U.mkt.ctx){ctxBack();return}
   if(U.mkt.multi&&U.screen==='market'){U.mkt.multi=false;U.mkt.selection=[];render();return}return}
- if(typing){if(a.dataset.in&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault();setStep(a.dataset.in,k==='ArrowLeft'?-1:1,false,e.shiftKey);return}
+ if(U.modal&&U.modal.type==='list'&&(k==='q'||k==='e'||k==='PageUp'||k==='PageDown')){e.preventDefault&&e.preventDefault();applyStep('lPrice',(k==='q'||k==='PageDown')?-5:5,false);livePatch();return}
+ if(typing){if(a.type==='range'&&(k==='ArrowLeft'||k==='ArrowRight')&&(e.shiftKey||!e.type)){e.preventDefault&&e.preventDefault();applyStep(a.dataset.slide,(k==='ArrowLeft'?-1:1)*(e.shiftKey?5:1),false);livePatch();return}
+  if(a.dataset.in&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault();setStep(a.dataset.in,k==='ArrowLeft'?-1:1,false,e.shiftKey);return}
   if(a.id==='qtyIn'&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault();setStep('qty',k==='ArrowLeft'?-1:1);return}
   if(a.tagName==='SELECT'&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault&&e.preventDefault();const i=Math.max(0,Math.min(a.options.length-1,a.selectedIndex+(k==='ArrowLeft'?-1:1)));if(i!==a.selectedIndex){a.selectedIndex=i;U.focusK=a.dataset.k;a.dispatchEvent(new Event('change'))}return}
   if(k==='ArrowUp'||k==='ArrowDown'){e.preventDefault&&e.preventDefault();moveFocus(k==='ArrowUp'?'up':'down');return}
@@ -1668,7 +1852,7 @@ function handleKey(k,e,fresh){const a=document.activeElement;const typing=a&&(a.
   if(k==='Enter'&&a.tagName==='INPUT'){a.dispatchEvent(new Event('change'));return}return}
  if(k==='Enter'||k==='Space'){if(!a||a===document.body)return;if(a.dataset.hold){e.preventDefault&&e.preventDefault();if(fresh)holdStart(a);return}
   if(k==='Space'&&a.tagName==='BUTTON'&&a.getAttribute('role')==='switch'){e.preventDefault&&e.preventDefault();if(fresh)activate(a,e);return}
-  if(k==='Space'&&a.classList.contains('scell')&&a.classList.contains('has')){e.preventDefault&&e.preventDefault();if(!sellable(a.dataset.id))return toast('绑定物品不能上架',{err:true});if(!U.mkt.multi)U.mkt.multi=true;toggleSel(a.dataset.id);return}
+  if(k==='Space'&&a.classList.contains('scell')&&a.classList.contains('has')){e.preventDefault&&e.preventDefault();if(!cellSellable(a.dataset.id,a.dataset.i!=null?+a.dataset.i:null))return toast('绑定物品不能上架',{err:true});if(!U.mkt.multi)U.mkt.multi=true;toggleSel(a.dataset.key);return}
   if(!fresh)return;if(a.dataset.act||a.getAttribute('role')==='button'){e.preventDefault&&e.preventDefault();activate(a,e)}return}
  const dirs={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};if(k==='ArrowRight'&&a&&a.classList.contains('fcard')&&!U.modal&&!U.drawer){const c=$('[data-k="cta"]');if(c){e.preventDefault&&e.preventDefault();c.focus();renderFoot();return}}if(dirs[k]){e.preventDefault&&e.preventDefault();moveFocus(dirs[k]);return}
  if(!fresh)return;
@@ -1678,7 +1862,7 @@ function handleKey(k,e,fresh){const a=document.activeElement;const typing=a&&(a.
  if(k==='t'){ACT.openTodo();return}if(k==='`'){ACT.openScen();return}if(k==='h'){ACT.anno();return}
  if((k==='y'||k==='f')&&a&&a.classList.contains('icard')){ACT.fav({dataset:{id:a.dataset.id}});return}
  if((k==='y'||k==='f')&&a&&a.classList.contains('ritem')){ACT.pinRecipe({dataset:{id:a.dataset.id,k:a.dataset.k}});return}
- if(k==='x'&&a&&a.classList.contains('scell')&&a.classList.contains('has')){if(!sellable(a.dataset.id))return toast('绑定物品不能上架',{err:true});if(!U.mkt.multi)U.mkt.multi=true;toggleSel(a.dataset.id);return}
+ if(k==='x'&&a&&a.classList.contains('scell')&&a.classList.contains('has')){if(!cellSellable(a.dataset.id,a.dataset.i!=null?+a.dataset.i:null))return toast('绑定物品不能上架',{err:true});if(!U.mkt.multi)U.mkt.multi=true;toggleSel(a.dataset.key);return}
  if(k==='y'&&U.screen==='facility'&&U.fac.sel){ACT.allLevels({dataset:{id:U.fac.sel}});return}
  if(k==='x'){const s=$('[data-k="sec"]:not([aria-disabled])')||(a&&a.classList.contains('fcard')&&prodState(a.dataset.id)&&prodState(a.dataset.id).done?null:null);if(a&&a.classList.contains('fcard')){const ps=prodState(a.dataset.id);if(ps&&ps.done){ACT.claimProd({dataset:{id:a.dataset.id}});return}}if(s)activate(s,e);return}
  if(k==='f'&&a&&a.classList.contains('icard')){ACT.fav({dataset:{id:a.dataset.id}});return}
@@ -1694,11 +1878,18 @@ function pollPad(){const ps=navigator.getGamepads?navigator.getGamepads():[];for
 window.addEventListener('mousemove',()=>{if(padActive){padActive=false;renderFoot()}},{passive:true});
 /* 启动 */
 function savePrefs(){try{localStorage.setItem(LSKEY+':prefs',JSON.stringify({mkt:{sort:U.mkt.saved&&U.mkt.saved.sort||U.mkt.sort,ssort:U.mkt.ssort}}))}catch(e){}}
-function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(LSKEY+':prefs')||'null');if(p&&p.mkt){const S1=['def','price','priced','chg','rar'],S2=['def','val','qty','rar'];if(S1.includes(p.mkt.sort))U.mkt.sort=p.mkt.sort;if(S2.includes(p.mkt.ssort))U.mkt.ssort=p.mkt.ssort}}catch(e){}}
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(LSKEY+':prefs')||'null');if(p&&p.mkt){const S1=['def','price','priced','rar'],S2=['def','val','qty','rar'];if(S1.includes(p.mkt.sort))U.mkt.sort=p.mkt.sort;if(S2.includes(p.mkt.ssort))U.mkt.ssort=p.mkt.ssort}}catch(e){}}
 window.addEventListener('resize',()=>render());
 function boot(){if(!load())S=newState('demo');applyRecipeSet(!!S.bigRecipes);if(!S.rseen)initSeen(S);S.pins=S.pins||{};S.guide=S.guide||{};loadPrefs();U.quotedAt=now();render();setInterval(()=>tick(false),1000);requestAnimationFrame(pollPad);window.__selfTest=()=>selfTest()}
 boot();
 
+/* 拖放上架：把仓库里的物品拖进左边“我的挂单”；键盘/手柄用 Enter 或 X 多选代替 */
+const dropClear=()=>{U.drag=null;$$('.dragging').forEach(x=>x.classList.remove('dragging'));$$('[data-drop]').forEach(x=>x.classList.remove('can-drop','over'))};
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.scell[draggable]');if(!c)return;U.drag={id:c.dataset.id,i:c.dataset.i!=null?+c.dataset.i:null};e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',c.dataset.key)}catch(_){}c.classList.add('dragging');const z=$('[data-drop="slots"]');z&&z.classList.add('can-drop')});
+document.addEventListener('dragend',dropClear);
+document.addEventListener('dragover',e=>{if(!U.drag)return;const z=e.target.closest&&e.target.closest('[data-drop]');if(z){e.preventDefault();z.classList.add('over')}});
+document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('[data-drop]');if(z&&!z.contains(e.relatedTarget))z.classList.remove('over')});
+document.addEventListener('drop',e=>{if(!U.drag)return;const z=e.target.closest&&e.target.closest('[data-drop]');if(!z)return;e.preventDefault();const d=U.drag;dropClear();if(slotMax()-slotsUsed()<1){toast(`售位已满（${slotsUsed()}/${slotMax()}），先下架或领回再上架`,{err:true});return}openList(d.id,d.i)});
 document.addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('.sgrid .scell');if(c&&c.dataset.k)U.lastStash=c.dataset.k});
 
 </script></body></html>
