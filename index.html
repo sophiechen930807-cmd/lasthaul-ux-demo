@@ -398,7 +398,7 @@ body.anno-on .mat{grid-template-columns:48px 1fr 110px 120px}
 .rf-row{display:grid;grid-template-columns:28px 56px 1fr 150px 120px auto;gap:var(--s3);align-items:center;padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:2px;background:#142326;margin-bottom:6px}
 .rf-row.off{opacity:.72}
 .rf-row .art{width:56px;height:56px}
-.rf-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--mint);cursor:pointer}
+.rf-row input[type=checkbox]{width:24px;height:24px;accent-color:var(--mint);cursor:pointer}
 .rf-row .tiers{font-size:14px;color:var(--text2)}
 .rf-sum{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
 .bill{display:grid;grid-template-columns:1fr auto;gap:6px var(--s4);font-size:14px}
@@ -511,7 +511,7 @@ body.reduce *{animation:none!important;transition:none!important}
 .fcard>span:nth-child(2){min-width:0}
 .fcard .ps{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rf-auto{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line2);border-radius:2px;background:#142326;cursor:pointer}
-.rf-auto input{width:20px;height:20px;accent-color:var(--mint);margin-top:1px}
+.rf-auto input{width:24px;height:24px;flex:0 0 24px;accent-color:var(--mint);margin-top:1px}
 /* ===== 新范围：筛选/排序/隐藏/搜索 + 生产设施解锁 ===== */
 #app{min-width:0}
 .lbl{display:inline-flex;align-items:center;gap:8px;font-size:14px}
@@ -750,63 +750,72 @@ const CATS=[['fav','关注','star'],['recent','最近购买','clock'],['all','�
 /* 设施定义：up[L] = 升到 L 级的需求 */
 const FACDEF={
  tech:{n:'技术中心',g:'prod',ic:'chip',max:3,desc:'加工装备配件',prod:true,
-  up:{1:{req:[{t:'fac',id:'work',need:2}],mats:[['gs5',1],['uav',1],['relay',1]],cost:3500,time:3600,eff:[['可生产配方',0,12],['配件改装槽',0,1]],unl:['scope','grip']}}},
+  up:{1:{req:[{t:'lv',need:13}],mats:[['gs5',1],['uav',1],['relay',1]],cost:3500,time:3600,eff:[['可生产配方',0,12],['配件改装槽',0,1]],unl:['scope','grip']}}},
  work:{n:'工作台',g:'prod',ic:'bench',max:3,desc:'制作基础弹药',prod:true,
-  up:{2:{req:[{t:'lv',need:21}],mats:[['battery',1],['crest',2]],cost:11200,time:7200,eff:[['可生产配方',3,4],['单次产量','×1','×1.2']],unl:['ps12a']}}},
- pharm:{n:'制药台',g:'prod',ic:'med',max:3,desc:'加工行动所需医疗补给',prod:true,
-  up:{2:{req:[{t:'lv',need:11}],mats:[['medkit',3],['material',3]],cost:4000,time:3600,eff:[['可生产配方',1,2],['医疗包单次产量',2,3]],unl:['adren']}}},
+  up:{1:{req:[{t:'lv',need:15}],mats:[['intel',1],['lcd',1]],cost:4000,time:3600,eff:[['可生产配方',0,6]],unl:['snake','jhp','flech','acp45','slug12','ps12a']},
+      2:{req:[{t:'lv',need:21}],mats:[['battery',1],['crest',2]],cost:11200,time:7200,eff:[['可生产配方',6,7],['单次产量','×1','×1.2']],unl:['blk300']}}},
+ pharm:{n:'制药台',g:'prod',ic:'med',max:3,desc:'加工行动所需的医疗补给',prod:true,
+  up:{1:{req:[{t:'lv',need:11}],mats:[['medkit',3],['material',3]],cost:4000,time:3600,eff:[['可生产配方',0,1]],unl:['medkit']},
+      2:{req:[{t:'lv',need:11}],mats:[['medkit',3],['material',3]],cost:4000,time:3600,eff:[['可生产配方',1,2],['医疗包单次产量',2,3]],unl:['adren']}}},
  armor:{n:'防具台',g:'prod',ic:'vest',max:3,desc:'制作基础护具',prod:true,
-  up:{2:{req:[{t:'lv',need:21}],mats:[['battery',1],['crest',2],['uav',2]],cost:11200,time:7200,eff:[['可生产配方',1,2]],unl:['vest']}}},
+  up:{1:{req:[{t:'lv',need:9}],mats:[['milintel',2],['lcd',1],['spypen',1]],cost:4000,time:3600,eff:[['可生产配方',0,1]],unl:['helmet']},
+      2:{req:[{t:'lv',need:21}],mats:[['battery',1],['crest',2],['uav',2]],cost:11200,time:7200,eff:[['可生产配方',1,2]],unl:['vest']}}},
  storage:{n:'仓库',g:'base',ic:'box',max:7,desc:'扩充仓库容量',
-  up:{2:{req:[{t:'lv',need:5}],mats:[['material',6],['relay',2]],cost:6000,time:5400,eff:[['仓库容量（格）',234,252],['扩容箱槽位',1,2]]}}},
+  up:{1:{req:[],mats:[['material',6],['relay',2]],cost:6000,time:5400,eff:[['仓库容量（格）',216,234]]},
+      2:{req:[{t:'lv',need:5}],mats:[['material',6],['relay',2]],cost:6000,time:5400,eff:[['仓库容量（格）',234,234],['扩容箱槽位',0,1]]}}},
  command:{n:'指挥中心',g:'base',ic:'radar',max:5,desc:'增加交易售位与行动支援',
-  up:{2:{req:[{t:'lv',need:10}],mats:[['intel',1],['milintel',1]],cost:8000,time:2700,eff:[['交易售位',7,9],['行动经验加成','0%','+5%']]}}},
+  up:{1:{req:[],mats:[['intel',1],['milintel',1]],cost:8000,time:2700,eff:[['交易售位',0,5]]},
+      2:{req:[],mats:[['intel',1],['milintel',1]],cost:8000,time:2700,eff:[['交易售位',5,7],['行动经验加成','0%','+5%']]}}},
  train:{n:'训练中心',g:'base',ic:'dumbbell',max:3,desc:'提升体力与负重',
-  up:{1:{req:[{t:'lv',need:12}],mats:[['adren',2],['medkit',2]],cost:30000,time:7200,eff:[['体力上限',100,110],['负重上限',30,33]]}}},
+  up:{1:{req:[{t:'lv',need:16}],mats:[['adren',2],['medkit',2]],cost:30000,time:7200,eff:[['体力上限',100,110],['负重上限',30,33]]}}},
  range:{n:'靶场',g:'base',ic:'target',max:3,desc:'试射与武器熟练度',
-  up:{2:{req:[{t:'lv',need:12}],mats:[['jhp',200]],cost:5000,time:3600,eff:[['武器熟练度加成','+0%','+10%']]}}},
+  up:{1:{req:[{t:'lv',need:18}],mats:[['jhp',200]],cost:5000,time:3600,eff:[['武器熟练度加成','+0%','+10%']]},
+      2:{req:[{t:'lv',need:22}],mats:[['jhp',200]],cost:5000,time:3600,eff:[['武器熟练度加成','+10%','+20%']]}}},
  coll:{n:'收藏室',g:'base',ic:'crest',max:3,desc:'陈列收集品',
-  up:{1:{req:[{t:'lv',need:10},{t:'fac',id:'storage',need:1}],mats:[['crest',1],['gs5',2]],cost:12000,time:18000,eff:[['展示台',0,6],['收藏柜',0,20]]}}},
+  up:{1:{req:[{t:'lv',need:43},{t:'fac',id:'storage',need:7}],mats:[['crest',1],['gs5',2]],cost:12000,time:18000,eff:[['展示台',0,6],['收藏柜',0,20]]}}},
 };
+/* 仓库容量：facility-02。Lv.6/7 预览被截断，暂沿用 261【示例】。未解锁保留 216 格。 */
+const CAP_BY_LV={0:216,1:234,2:234,3:234,4:261,5:261,6:261,7:261};
+/* 指挥中心售位：验收记录 Lv.1=5、Lv.2=7。Lv.3+ 为示例。下标 = 指挥中心等级。 */
+const SLOTS_BY_CMD=[0,5,7,9,11,13,15];
 const FAC_ORDER=['tech','work','pharm','armor','storage','command','train','range','coll'];
 /* 更高等级的需求按规则生成（示例数据） */
 function upDef(id,L){const d=FACDEF[id];if(d.up[L])return d.up[L];const ks=Object.keys(d.up).map(Number).sort((a,b)=>a-b);const b=d.up[ks[ks.length-1]],k=L-ks[ks.length-1];
  return {req:b.req.map(r=>r.t==='lv'?{t:'lv',need:r.need+4*k}:{...r,need:r.need+k}),mats:b.mats.map(([m,n])=>[m,Math.ceil(n*(1+.5*k))]),cost:Math.round(b.cost*Math.pow(1.6,k)/100)*100,time:Math.round(b.time*(1+.5*k)),
   eff:b.eff.map(([n,a,bb])=>{if(typeof bb==='number'&&typeof a==='number')return [n,bb+(bb-a)*(k-1),bb+(bb-a)*k];const pa=String(a).match(/-?\d+(\.\d+)?/),pb=String(bb).match(/-?\d+(\.\d+)?/);if(pa&&pb){const d=+pb[0]-+pa[0],f=v=>String(bb).replace(pb[0],String(+(v).toFixed(2))).replace('+-','-');return [n,f(+pb[0]+d*(k-1)),f(+pb[0]+d*k)]}return [n,bb,bb]}),unl:[]}}
-let WORK_BASE=null;const WORK_EXTRA=[{id:'acp45',out:'acp45',n:300,lv:1,cons:[['fuel',1]],coin:0,time:14400},{id:'fmj46',out:'fmj46',n:200,lv:1,cons:[['fuel',1],['material',1]],coin:300,time:18000},{id:'m855',out:'m855',n:240,lv:1,cons:[['fuel',1],['material',1]],coin:300,time:18000},
- {id:'ps762',out:'ps762',n:200,lv:2,cons:[['fuel',2],['material',1]],coin:400,time:21600},{id:'ap63',out:'ap63',n:200,lv:2,cons:[['fuel',2],['relay',1]],coin:600,time:21600},{id:'slug12',out:'slug12',n:120,lv:2,cons:[['fuel',2]],coin:200,time:14400},{id:'m80',out:'m80',n:150,lv:2,cons:[['fuel',2],['material',2]],coin:800,time:25200},
- {id:'bp545',out:'bp545',n:150,lv:3,cons:[['fuel',3],['relay',1]],coin:1200,time:28800},{id:'blk300',out:'blk300',n:120,lv:3,cons:[['fuel',3],['battery',1]],coin:1500,time:32400},{id:'ss190',out:'ss190',n:120,lv:3,cons:[['fuel',3],['lcd',1]],coin:1800,time:32400}];
+let WORK_BASE=null;const WORK_EXTRA=[{id:'fmj46',out:'fmj46',n:200,lv:1,cons:[['fuel',1],['material',1]],coin:300,time:18000},{id:'m855',out:'m855',n:240,lv:1,cons:[['fuel',1],['material',1]],coin:300,time:18000},
+ {id:'ps762',out:'ps762',n:200,lv:2,cons:[['fuel',2],['material',1]],coin:400,time:21600},{id:'ap63',out:'ap63',n:200,lv:2,cons:[['fuel',2],['relay',1]],coin:600,time:21600},{id:'m80',out:'m80',n:150,lv:2,cons:[['fuel',2],['material',2]],coin:800,time:25200},
+ {id:'bp545',out:'bp545',n:150,lv:3,cons:[['fuel',3],['relay',1]],coin:1200,time:28800},{id:'ss190',out:'ss190',n:120,lv:3,cons:[['fuel',3],['lcd',1]],coin:1800,time:32400}];
 function realEff(id,L){const e=(upDef(id,L).eff||[]).map(x=>x.slice());if(RECIPES[id]){const c=l=>RECIPES[id].filter(r=>r.lv<=l).length;e.forEach(x=>{if(x[0]==='可生产配方'){x[1]=c(L-1);x[2]=c(L)}})}return e}
 function applyRecipeSet(big){if(!WORK_BASE)WORK_BASE=RECIPES.work.slice();RECIPES.work=big?WORK_BASE.concat(WORK_EXTRA):WORK_BASE.slice()}
-const SLOTS_BY_CMD=[5,7,9,11,13,15];
 const RECIPES={
- work:[{id:'snake',out:'snake',n:180,lv:1,cons:[['fuel',1]],coin:0,time:27000},{id:'jhp',out:'jhp',n:180,lv:1,cons:[['fuel',1],['material',1]],coin:200,time:21600},{id:'flech',out:'flech',n:120,lv:1,cons:[['fuel',2]],coin:0,time:18000},{id:'ps12a',out:'ps12a',n:120,lv:2,cons:[['fuel',2],['material',2]],coin:600,time:28800}],
+ work:[{id:'snake',out:'snake',n:180,lv:1,cons:[['fuel',1]],coin:0,time:27000},{id:'jhp',out:'jhp',n:180,lv:1,cons:[['fuel',1],['material',1]],coin:200,time:21600},{id:'flech',out:'flech',n:120,lv:1,cons:[['fuel',2]],coin:0,time:18000},{id:'acp45',out:'acp45',n:180,lv:1,cons:[['fuel',1]],coin:0,time:14400},{id:'slug12',out:'slug12',n:120,lv:1,cons:[['fuel',2]],coin:0,time:14400},{id:'ps12a',out:'ps12a',n:120,lv:1,cons:[['fuel',2],['material',2]],coin:600,time:28800},{id:'blk300',out:'blk300',n:120,lv:2,cons:[['fuel',3],['battery',1]],coin:1500,time:32400}],
  armor:[{id:'helmet',out:'helmet',n:1,lv:1,cons:[['material',4]],coin:3000,time:14400},{id:'vest',out:'vest',n:1,lv:2,cons:[['material',6],['grip',1]],coin:5000,time:21600}],
  pharm:[{id:'medkit',out:'medkit',n:2,lv:1,cons:[['fuel',1]],coin:300,time:10800},{id:'adren',out:'adren',n:1,lv:2,cons:[['fuel',2],['medkit',1]],coin:800,time:14400}],
  tech:[{id:'scope',out:'scope',n:1,lv:1,cons:[['lcd',1]],coin:2000,time:21600}],
 };
 /* ===== 预设 ===== */
 function presetDemo(T){const H=3600e3,M=60e3;return {
- v:4,preset:'demo',clockOff:0,
+ v:5,preset:'demo',clockOff:0,
  player:{lv:15,xp:[1200,3000],coins:24600},
- otherCells:55,capBase:234,
+ otherCells:55,
  stash:{material:{c:6,b:2},intel:{c:1,b:0},milintel:{c:1,b:0},spypen:{c:1,b:0},fuel:{c:4,b:0},jhp:{c:120,b:0},medkit:{c:3,b:3},helmet:{c:2,b:0,d:[100,63]},m4:{c:1,b:0,d:[91]},battery:{c:1,b:0},lcd:{c:1,b:0},grip:{c:2,b:0},adren:{c:1,b:0}},
  fac:{
-  tech:{lv:0,seen:0,sub:{},build:null,prod:null},
+  tech:{lv:0,seen:0,sub:{},build:{to:1,start:T-30*M,end:T+30*M},prod:null},
   work:{lv:1,seen:1,sub:{},build:null,prod:{recipe:'snake',start:T-26200e3,end:T+40*M}},
   pharm:{lv:1,seen:1,sub:{},build:null,prod:null},
   armor:{lv:1,seen:1,sub:{},build:null,prod:{recipe:'helmet',start:T-5*H,end:T-H}},
   storage:{lv:1,seen:1,sub:{material:{c:2,b:0}},build:null,prod:null},
   command:{lv:1,seen:1,sub:{intel:{c:1,b:0},milintel:{c:1,b:0}},build:null,prod:null},
   train:{lv:0,seen:0,sub:{adren:{c:2,b:0},medkit:{c:2,b:2}},build:null,prod:null},
-  range:{lv:1,seen:1,sub:{jhp:{c:200,b:0}},build:{to:2,start:T-30*M,end:T+30*M},prod:null},
+  range:{lv:0,seen:0,sub:{jhp:{c:200,b:0}},build:null,prod:null},
   coll:{lv:0,seen:0,sub:{},build:null,prod:null},
  },
  listings:[
   {id:1,item:'material',qty:1,sold:1,price:42,deposit:1,gross:42,fee:4,claimable:38,status:'sold',listedAt:T-30*M,end:T+90e3},
   {id:2,item:'spypen',qty:1,sold:0,price:2780,deposit:56,gross:0,fee:0,claimable:0,status:'live',listedAt:T-10e3,end:T+110e3},
   {id:3,item:'fuel',qty:2,sold:0,price:318,deposit:0,refund:13,gross:0,fee:0,claimable:13,status:'expired',listedAt:T-3*M,end:T-M},
-  {id:4,item:'jhp',qty:4,sold:2,price:18,deposit:2,gross:36,fee:3,claimable:33,status:'live',listedAt:T-40e3,end:T+80e3},
+  {id:4,item:'jhp',qty:2,sold:2,price:18,deposit:1,gross:36,fee:3,claimable:33,status:'sold',listedAt:T-40e3,end:T+80e3},
  ],
  nextId:10,favs:['material','battery'],recent:['fuel','material'],
  records:{buy:[{at:T-3*H,item:'fuel',qty:3,total:900},{at:T-5*H,item:'material',qty:2,total:81}],sell:[{at:T-26*H,item:'lcd',qty:1,gross:2380,fee:191}]},
@@ -887,14 +896,14 @@ function newState(kind){const T=Date.now();const st=kind==='accept'?presetAccept
  if(kind==='accept'){st.market.ladders.material=[[42,3],[44,5]];}
  return st}
 function save(){try{localStorage.setItem(LSKEY,JSON.stringify({S,settings:U.settings}))}catch(e){}}
-function load(){try{const r=JSON.parse(localStorage.getItem(LSKEY)||'null');if(r&&r.S&&r.S.v===4){S=r.S;Object.assign(U.settings,r.settings||{});return true}}catch(e){}return false}
+function load(){try{const r=JSON.parse(localStorage.getItem(LSKEY)||'null');if(r&&r.S&&r.S.v===5){S=r.S;Object.assign(U.settings,r.settings||{});return true}}catch(e){}return false}
 /* ---------- 物品与仓库 ---------- */
 const held=id=>(S.stash[id]||{c:0}).c;
 const boundOf=id=>(S.stash[id]||{b:0}).b;
 const sellable=id=>{const s=S.stash[id];return s?s.c-s.b:0};
 const stackOf=id=>STACK[I[id].cat]||1;
 function cellsOf(stash){let n=0;for(const id in stash)n+=Math.ceil(stash[id].c/stackOf(id));return n}
-function cap(){return S.capBase+(S.fac.storage.lv>=2?18*(S.fac.storage.lv-1):0)}
+function cap(){return CAP_BY_LV[S.fac.storage.lv]??261}
 function usedCells(stash){return S.otherCells+cellsOf(stash||S.stash)}
 function fits(adds){const t=JSON.parse(JSON.stringify(S.stash));adds.forEach(([id,n])=>{t[id]=t[id]||{c:0,b:0};t[id].c+=n});return usedCells(t)<=cap()}
 function needCells(adds){const t=JSON.parse(JSON.stringify(S.stash));adds.forEach(([id,n])=>{t[id]=t[id]||{c:0,b:0};t[id].c+=n});return usedCells(t)-usedCells()}
@@ -906,7 +915,7 @@ function takeInst(id,i){const s=S.stash[id];const d=stashDur(id);const v=d.splic
 function takeStash(id,n,boundFirst=true){const s=S.stash[id];const fb=boundFirst?Math.min(n,s.b):Math.max(0,n-(s.c-s.b));s.c-=n;s.b-=fb;if(s.d)s.d.length=Math.max(0,s.c);if(s.c<=0)delete S.stash[id];return {c:n,b:fb}}
 /* ---------- 设施 ---------- */
 const FD=id=>FACDEF[id], FS=id=>S.fac[id];
-function upInfo(id){const f=FS(id);if(f.lv>=FD(id).max)return null;const u=upDef(id,f.lv+1);if(S.preset==='accept'&&id==='command'&&f.lv===1)return {...u,req:[{t:'lv',need:5}],cost:S.accCmdCost,time:S.accCmdTime};return u}
+function upInfo(id){const f=FS(id);if(f.lv>=FD(id).max)return null;const u=upDef(id,f.lv+1);if(S.preset==='accept'&&id==='command'&&f.lv===1)return {...u,req:[{t:'lv',need:5}],cost:S.accCmdCost,time:S.accCmdTime};if(S.chainDemo){if(id==='tech'&&f.lv===0)return {...u,req:[{t:'fac',id:'work',need:2}]};if(id==='work'&&f.lv===1)return {...u,req:[{t:'lv',need:21}]}}return u}
 function reqCur(r){return r.t==='lv'?S.player.lv:FS(r.id).lv}
 function reqLabel(r){return r.t==='lv'?`行动等级 ${r.need}`:`${FD(r.id).n} Lv.${r.need}`}
 function reqsUnmet(id){const u=upInfo(id);return u?u.req.filter(r=>reqCur(r)<r.need):[]}
@@ -987,7 +996,7 @@ const depositOf=gross=>Math.ceil(gross*.02);
 const feeCum=gross=>Math.ceil(gross*.08);
 function bill(price,qty){const gross=price*qty,deposit=depositOf(gross),fee=feeCum(gross),receive=gross-fee;return {gross,deposit,fee,receive,net:receive-deposit}}
 const recyclePrice=id=>Math.floor(refPrice(id)*.45);
-function slotMax(){return SLOTS_BY_CMD[FS('command').lv]||5}
+function slotMax(){const n=SLOTS_BY_CMD[FS('command').lv];return n==null?5:n}
 /* 每件占 1 个售位（原设计）：在售和到期未领回的物品都占位 */
 const slotsUsed=()=>S.listings.filter(l=>l.status==='live'||l.status==='expired').reduce((a,l)=>a+l.qty-l.sold,0);
 const LIST_MS=120000; /* 原型挂牌 2 分钟（方便测试）；正式版 24 小时 */
@@ -1063,7 +1072,7 @@ function selfTest(){const keep=S,keepScen={...U.scen};const out=[];
   run('到期未售：保证金退还（42×1，领取后净增 0）',()=>{S.stash.material={c:1,b:0};const a=S.player.coins;OP.list('material',1,42);const l=S.listings[0];OP.expire(l.id);const cl=l.claimable,rf=l.refund;OP.claim(l.id);return [cl,rf,S.player.coins-a,S.listings.length]},[1,1,0,1]);
   run('主动下架：保证金不退，物品回仓',()=>{S.stash.material={c:1,b:0};const a=S.player.coins;OP.list('material',1,42);const l=S.listings[0];OP.delist(l.id);return [S.player.coins-a,held('material'),S.listings.length]},[-1,1,0]);
   run('42×3 成交 1 件后到期：成交的 1 件保证金转费用，其余 2 件退还',()=>{S.stash.material={c:3,b:0};const a=S.player.coins;OP.list('material',3,42);const l=S.listings[0];OP.fill(l.id,1);OP.expire(l.id);const rf=l.refund,cl=l.claimable;OP.claim(l.id);return [rf,cl,S.player.coins-a]},[2,40,37]);
-  run('每件占 1 个售位：3 件 + 5 件超出 7 个，再上 4 件刚好满',()=>{S.stash.material={c:12,b:0};return [OP.list('material',3,42).ok,OP.list('material',5,42).ok,slotsUsed(),OP.list('material',4,42).ok,slotsUsed()]},[true,false,3,true,7]);
+  run('每件占 1 个售位：指挥中心 Lv.2 共 7 个（验收 5→7），3 件可上、再 5 件超出、再 4 件刚好满',()=>{S.fac.command.lv=2;S.stash.material={c:12,b:0};return [OP.list('material',3,42).ok,OP.list('material',5,42).ok,slotsUsed(),OP.list('material',4,42).ok,slotsUsed()]},[true,false,3,true,7]);
   run('价格只能落在价档上（98,100 不是价档，100,450 是）',()=>{S.stash.m4={c:2,b:0,d:[100,100]};return [OP.list('m4',1,98100,null,0).ok,OP.list('m4',1,100450,null,0).ok]},[false,true]);
   run('单次购买上限 10 件',()=>[buyLimit('jhp').max,buyLimit('jhp').byCap],[10,10]);
   run('带耐久的装备按实例上架，下架后耐久还在',()=>{S.stash.helmet={c:2,b:0,d:[100,63]};OP.list('helmet',1,48000,null,1);const l=S.listings[0];const dl=l.d.slice();OP.delist(l.id);return [dl,held('helmet'),S.stash.helmet.d]},[[63],2,[100,63]]);
@@ -1225,7 +1234,7 @@ function renderUpgrade(id){const d=FD(id),f=FS(id),u=upInfo(id),st=upState(id);
   <div class="fd-foot">${costBlock(upDef(id,b.to),'')}<div class="cta"><button class="btn lg" aria-disabled="true" data-act="blocked" data-msg="施工中，预计 ${clock(b.end)} 完工" data-k="cta">施工中 · ${clock(b.end)} 完工</button><div class="why">${mi('info',14)}加速与取消施工需要后端支持，本原型不提供</div></div></div>`}
  if(st.k==='max')return `<div class="fd-main scroll">${doneBar}<div class="empty"><div><div class="ico">${ic('check')}</div><h4>已达最高等级 Lv.${f.lv}</h4><p>该设施没有更高等级。</p></div></div></div>`;
  const m=matInfo(id);
- const reqs=u.req.map(r=>{const ok=reqCur(r)>=r.need;const cur=r.t==='lv'?S.player.lv:'Lv.'+reqCur(r);return `<div class="req"><span class="st ${ok?'ok':'bad'}">${ic(ok?'check':'x')}</span><span class="grow">${reqLabel(r)}${!ok&&r.t==='fac'?(()=>{const s2=upState(r.id);return s2.k==='locked'?`<br><span class="note">↳ ${FD(r.id).n} 升级还需${reqLabel(s2.r)}（当前 ${s2.r.t==='lv'?S.player.lv:'Lv.'+reqCur(s2.r)}）</span>`:`<br><span class="note">↳ ${FD(r.id).n}：${facNext(r.id)}</span>`})():''}</span><span class="num ${ok?'mint':'red'}">当前 ${cur}${ok?'':` · 差 ${r.t==='lv'?r.need-S.player.lv+' 级':(r.need-reqCur(r))+' 级'}`}</span>${!ok?(r.t==='fac'?`<button class="btn sm" data-act="gotoFac" data-id="${r.id}" data-k="req-${r.id}">查看 ${FD(r.id).n}</button>`:`<button class="btn sm" data-act="oos" data-msg="行动" data-k="req-lv">前往行动</button>`):''}</div>`}).join('');
+ const reqs=!u.req.length?`<div class="req"><span class="st ok">${ic('check')}</span><span class="grow">没有额外的行动等级或设施前置条件</span></div>`:u.req.map(r=>{const ok=reqCur(r)>=r.need;const cur=r.t==='lv'?S.player.lv:'Lv.'+reqCur(r);return `<div class="req"><span class="st ${ok?'ok':'bad'}">${ic(ok?'check':'x')}</span><span class="grow">${reqLabel(r)}${!ok&&r.t==='fac'?(()=>{const s2=upState(r.id);return s2.k==='locked'?`<br><span class="note">↳ ${FD(r.id).n} 升级还需${reqLabel(s2.r)}（当前 ${s2.r.t==='lv'?S.player.lv:'Lv.'+reqCur(s2.r)}）</span>`:`<br><span class="note">↳ ${FD(r.id).n}：${facNext(r.id)}</span>`})():''}</span><span class="num ${ok?'mint':'red'}">当前 ${cur}${ok?'':` · 差 ${r.t==='lv'?r.need-S.player.lv+' 级':(r.need-reqCur(r))+' 级'}`}</span>${!ok?(r.t==='fac'?`<button class="btn sm" data-act="gotoFac" data-id="${r.id}" data-k="req-${r.id}">查看 ${FD(r.id).n}</button>`:`<button class="btn sm" data-act="oos" data-msg="行动" data-k="req-lv">前往行动</button>`):''}</div>`}).join('');
  const mats=m.rows.map(r=>{const it=I[r.id],done=r.left<=0;return `<div class="mat ${done?'done':''}">${art(r.id)}
    <div><div class="nm"><span class="rq" style="--rc:${RC[it.r]}"></span>${it.n}</div><div class="meta">${done?'已交齐':`仓库 <b class="num">${r.h}</b>${r.hb?`（其中绑定 ${r.hb}，会先用）`:''}${r.short?` · <span class="gold">还缺 ${r.short}</span>`:''}${r.lockedInListing?` · 另有 ${r.lockedInListing} 在挂单中`:''}${(()=>{const cs=conflictOf(id,r.id,r.c);return cs.length?`<br><span class="conf">${mi('warn',14)} 与${cs.map(c=>FD(c.f).n).join('、')}共用：全部提交后${confText(cs)}</span>`:''})()}`}</div></div>
    <div class="prog"><span class="num">${r.s}/${r.n}</span><span class="b"><i style="width:${r.s/r.n*100}%"></i></span></div>
@@ -1549,7 +1558,7 @@ function renderModal(ro){const m=U.modal,root=ro||$('#modalRoot');if(!m){root.in
 const ANNO=[
 ['F1','facility','o','设施行只保留一个主状态','v1 行内多枚标签并列，新玩家不知道先看哪个','每行只有 1 个主状态标签（按 可领取>完成>可开工>可提交>施工/生产>缺钱>缺料>未满足 排序），下一步写成一句话；生产状态单独一行','H8 简约 / 视觉层级：一处只回答一个问题'],
 ['F2','facility','o','筛选带计数','v1 筛选无数量，点了才知道空不空','「全部/可操作/进行中/未满足」带数量，空结果给出原因和「查看全部」','H1 系统状态可见 / 空状态要给出路'],
-['F3','facility','o','条件写清当前值与差距','只写「需要行动等级 21」','写「当前 15 · 差 6 级」，前置设施给「查看 工作台」直达','H6 识别优于回忆 / 告诉用户差多少'],
+['F3','facility','o','条件写清当前值与差距','只写「需要行动等级 16」','写「当前 15 · 差 1 级」；若前置是另一座设施，给「查看 xx」直达，并把根因写在下一行（C8）','H6 识别优于回忆 / 告诉用户差多少'],
 ['F4','facility','p','提交前说清不可撤回；优先消耗绑定件','v1 提交后才发现取不回','材料区标题旁常驻「提交后锁定在本设施，不能取回」；提交时先用绑定件（按钮注明含绑定数）','H5 防错：不可逆操作事前告知'],
 ['F5','facility','o','完工闭环不设确认门槛','v1/v2 完工后需要再点「确认」','完工自动生效；详情顶部金色条写明新效果，列表标签「升级完成」看过即消失','任务步数最少 / H1'],
 ['F6','facility','p','主按钮状态机：一次只有一个主行动','v1 主按钮在等级不足时仍推「补齐材料」','未满足→禁用并写原因；可提交→提交；缺料→补齐清单；缺钱→写差额并指向待领收益；就绪→开工（写明扣费与工时）','H5 防错 / 主行动唯一'],
@@ -1560,6 +1569,8 @@ const ANNO=[
 ['F11','facility','p','补齐 = 勾选清单弹窗，整单原子','v1 直接跳交易行逐个买','清单列出每项缺口、跨档价格、绑定提示；买不到的项自动取消勾选并说明；整单成功或整单不扣款；补齐后仍缺升级/生产费用时多一行写缺多少；可「查看价格」再 Esc 回到清单','H5 防错 / 任务步数：3 种材料从 9 步降到 4 步'],
 ['F12','facility','o','读取失败给出路','只有 toast','错误页写明影响范围、上次成功时间，提供重试和返回','H9 帮助从错误中恢复'],
 ['F13','facility','b','加速 / 取消施工','—','标注【需后端】，原型不提供','范围外'],
+['F26','facility','o','解锁条件恢复原版，去掉编造的跨设施前置','v2/v3 曾把技术中心写成「需工作台 Lv.2」，防具台/工作台的解锁等级也和原版对不上','默认数据按原版截图恢复：技术中心行动等级 13，工作台 15，制药台 11，防具台 9，训练中心 16，靶场 18，收藏室 43 + 仓库 Lv.7；仓库和指挥中心建造没有行动等级前置。跨设施前置只放在场景面板「示例：跨设施前置」，用来演示 C8 根因展开，不是原版规则','用户 2026-12-04；facility-01 / facility-03 / 验收记录'],
+['F27','facility','b','原版里找不到的设施数值标成【示例】','部分升级材料、工时、更高一级的效果在截图和源码里对不上或被截断','保留现值并在本标注列出。工时：原版 GM 截图一律 00:01:00，像是测试加速，原型仍用小时级【示例】。工作台 Lv.2 材料截图是 Lens / Adapter 等未收录物品，仍用电池+徽章【示例】。仓库容量 Lv.6/7、指挥中心 Lv.3+ 售位、制药台 Lv.2 整级、训练/靶场的材料费用效果，均为【示例】。工作台 Lv.1 配方原版至少还有 .45 ACP RIP、.50 AE JHP、4.6x30mm Subsonic SX，原型未收全','facility-02 / facility-03b / facility-06 / 验收记录；诚实标注依赖'],
 ['M1','market','o','出售页签显示可领笔数','v1 只有红点','「出售 · 2 笔可领」','H1'],
 ['M2','market','p','分类含「关注」「最近购买」','v1 只有收藏','最近购买按时间排，方便复购','H7 灵活高效'],
 ['M3','market','o','品质筛选改为文字下拉','v1 只用色块区分品质','下拉写「普通/优良/精良…」，卡片名称前仍保留色点','可访问性：不只用颜色传达信息'],
@@ -1747,7 +1758,7 @@ const ACT={
   else if(k==='reclaim'){U.screen='market';U.mkt.tab='sell';U.focusK='rc-'+id;render()}
   else{ACT.gotoFac({dataset:{id}});}},
  scen:el=>{U.focusK=null;scenAct(el.dataset.id,el.dataset.v);if(!U.focusK)U.focusK=el.dataset.k;render()},
- resetAsk:el=>openModal({type:'reset',kind:el.dataset.v}),resetGo:()=>{const k=U.modal.kind;S=newState(k);applyRecipeSet(false);U.rcp=null;U.modal=null;U.drawer=null;U.mkt.ctx=null;U.fac.sel=null;toast('已重置示例数据');render()},
+ resetAsk:el=>openModal({type:'reset',kind:el.dataset.v}),resetGo:()=>{const k=U.modal.kind;S=newState(k);S.chainDemo=false;applyRecipeSet(false);U.rcp=null;U.modal=null;U.drawer=null;U.mkt.ctx=null;U.fac.sel=null;toast('已重置示例数据');render()},
 };
 function cellSellable(id,inst){return inst!=null?inst>=(S.stash[id]||{b:0}).b&&!!S.stash[id]:sellable(id)>0}
 function toggleSel(key){const s=U.mkt.selection;U.mkt.selection=s.includes(key)?s.filter(x=>x!==key):[...s,key];U.focusK='sc-'+String(key).replace('#','-');render()}
@@ -1782,8 +1793,8 @@ function renderDrawer(){const d=$('#drawer');d.className='drawer '+(U.drawer==='
  <h3>价格加载</h3><div class="row">${on('quote','ok','即时')}${on('quote','slow','慢（骨架屏）')}${on('quote','fail','失败')}</div>
  <h3>页面状态</h3><div class="row">${on('facErr',!U.scen.facErr,U.scen.facErr?'✓ 设施读取失败':'设施读取失败')}${on('mktErr',!U.scen.mktErr,U.scen.mktErr?'✓ 交易行连接失败':'交易行连接失败')}${on('mktLocked',!U.scen.mktLocked,U.scen.mktLocked?'✓ 交易行未开放':'交易行未开放')}${on('full',!U.scen.full,U.scen.full?'✓ 仓库已满':'仓库已满')}</div>
  <h3>挂单</h3><div class="row">${b('fill','成交 1 件')}${b('fillAll','全部成交')}${b('expire','让一笔到期')}${b('samples','建材样本 3 笔',3)}${b('samples','样本恢复',12)}</div>
- <h3>设施解锁与列表（新范围）</h3><div class="row">${b('justBuilt','工作台刚解锁')}${b('manyRecipes','配方很多')}${b('noResult','搜索无结果')}${b('manyHidden','大量项被隐藏')}</div>
- <h3>自测（经济规则）</h3><div class="row">${b('selftest','运行 14 项自测')}</div>${st.length?`<div id="stres">${st.filter(x=>x.ok).length}/${st.length} 通过${st.filter(x=>!x.ok).map(x=>`<div class="red">✗ ${x.name}：得 ${JSON.stringify(x.got)} 期望 ${JSON.stringify(x.exp)}</div>`).join('')}</div>`:''}
+ <h3>设施解锁与列表（新范围）</h3><div class="row">${b('justBuilt','工作台刚解锁')}${b('manyRecipes','配方很多')}${b('noResult','搜索无结果')}${b('manyHidden','大量项被隐藏')}${b('chainReq','示例：跨设施前置')}</div>
+ <h3>自测（经济规则）</h3><div class="row">${b('selftest','运行自测')}</div>${st.length?`<div id="stres">${st.filter(x=>x.ok).length}/${st.length} 通过${st.filter(x=>!x.ok).map(x=>`<div class="red">✗ ${x.name}：得 ${JSON.stringify(x.got)} 期望 ${JSON.stringify(x.exp)}</div>`).join('')}</div>`:''}
  <p class="note">缩放、按键提示、确认方式、减少动画在「设置」（底栏齿轮）。</p></div>`}
 function scenAct(k,v){const sc=U.scen;
  if(['nextBuy','quote'].includes(k)){sc[k]=v;if(k==='quote'&&U.screen==='market')setTimeout(loadQuote,0)}
@@ -1794,12 +1805,13 @@ function scenAct(k,v){const sc=U.scen;
  else if(k==='fill'||k==='fillAll'){const l=S.listings.find(x=>x.status==='live');if(!l)return toast('没有在售挂单',{err:true});const x=OP.fill(l.id,k==='fill'?1:l.qty-l.sold);toast(`${I[l.item].n} 成交 ${x.n} 件 · 手续费 ${x.fee}`)}
  else if(k==='expire'){const l=S.listings.find(x=>x.status==='live');l&&OP.expire(l.id)}
  else if(k==='samples'){S.market.samples.material=+v}
- else if(k==='justBuilt'){const f=FS('work');f.lv=1;f.seen=0;f.build=null;f.prod=null;f.sub={};Object.keys(S.rseen).forEach(x=>{if(x.startsWith('work:'))delete S.rseen[x]});if(S.guide)delete S.guide.work;U.rcp=null;msg('工作台 建成');
+ else if(k==='justBuilt'){S.chainDemo=false;const f=FS('work');f.lv=1;f.seen=0;f.build=null;f.prod=null;f.sub={};Object.keys(S.rseen).forEach(x=>{if(x.startsWith('work:'))delete S.rseen[x]});if(S.guide)delete S.guide.work;U.rcp=null;msg('工作台 建成');
   U.drawer=null;U.screen='facility';U.fac.sub='base';U.fac.filter='all';U.fac.sel='work';U.fac.tab=defaultTab('work');U.fac.recipe=null;U.focusK='cta';toast('工作台 建成 · 解锁生产线与 '+RECIPES.work.filter(r=>r.lv===1).length+' 个配方')}
- else if(k==='manyRecipes'){S.bigRecipes=true;applyRecipeSet(true);const f=FS('work');f.lv=1;f.seen=1;f.build=null;f.prod=null;RECIPES.work.forEach(r=>{if(r.lv<=1)S.rseen['work:'+r.id]=true});['acp45','m855'].forEach(x=>delete S.rseen['work:'+x]);S.guide=S.guide||{};S.guide.work=true;U.rcp=null;
+ else if(k==='manyRecipes'){S.chainDemo=false;S.bigRecipes=true;applyRecipeSet(true);const f=FS('work');f.lv=1;f.seen=1;f.build=null;f.prod=null;RECIPES.work.forEach(r=>{if(r.lv<=1)S.rseen['work:'+r.id]=true});['fmj46','m855'].forEach(x=>delete S.rseen['work:'+x]);S.guide=S.guide||{};S.guide.work=true;U.rcp=null;
   U.drawer=null;U.screen='facility';U.fac.sub='base';U.fac.filter='all';U.fac.sel='work';U.fac.tab='prod';U.fac.recipe=null;U.focusK='rsearch';toast(`工作台共 ${RECIPES.work.length} 个配方（示例）`)}
- else if(k==='noResult'){U.drawer=null;U.screen='market';U.mkt.tab='buy';U.mkt.ctx=null;U.mkt.q='急救针';U.focusK='search'}
- else if(k==='manyHidden'){['jhp','snake','flech','ps762','ap63','m80','bp545'].forEach(id=>S.market.ladders[id]=[]);U.drawer=null;U.screen='market';U.mkt.tab='buy';U.mkt.ctx=null;U.mkt.q='';U.mkt.cat='ammo';U.mkt.hideOos=true;U.mkt.rar=0;savePrefs();U.focusK='hideOos';toast('示例：弹药大面积售罄，并开启「隐藏暂无在售」')}
+ else if(k==='noResult'){S.chainDemo=false;U.drawer=null;U.screen='market';U.mkt.tab='buy';U.mkt.ctx=null;U.mkt.q='急救针';U.focusK='search'}
+ else if(k==='manyHidden'){S.chainDemo=false;['jhp','snake','flech','ps762','ap63','m80','bp545'].forEach(id=>S.market.ladders[id]=[]);U.drawer=null;U.screen='market';U.mkt.tab='buy';U.mkt.ctx=null;U.mkt.q='';U.mkt.cat='ammo';U.mkt.hideOos=true;U.mkt.rar=0;savePrefs();U.focusK='hideOos';toast('示例：弹药大面积售罄，并开启「隐藏暂无在售」')}
+ else if(k==='chainReq'){S.chainDemo=true;const t=FS('tech');t.lv=0;t.seen=0;t.build=null;t.prod=null;const w=FS('work');w.lv=1;w.seen=1;S.player.lv=15;U.drawer=null;U.screen='facility';U.fac.sub='base';U.fac.filter='all';U.fac.sel='tech';U.fac.tab='upgrade';U.focusK='cta';toast('示例：技术中心需工作台 Lv.2，工作台再升一级还需行动等级 21。这不是原版数据，只用来演示前置条件的根因展开。')}
  else if(k==='selftest'){U.selfTest=selfTest();toast(`自测 ${U.selfTest.filter(x=>x.ok).length}/${U.selfTest.length} 通过`,{err:U.selfTest.some(x=>!x.ok)})}}
 /* ---- 标注 ---- */
 function renderAnno(){document.body.classList.toggle('anno-on',U.anno);const a=$('#anno');if(!U.anno){a.innerHTML='';return}
